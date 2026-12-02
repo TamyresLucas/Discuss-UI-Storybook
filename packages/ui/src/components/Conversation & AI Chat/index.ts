@@ -5,6 +5,8 @@ export * from './ChatChoices';
 export * from './ChatInput';
 export * from './FileAttachment';
 export * from './ProjectSelector';
+export * from './QuoteChip';
+export * from './SelectionComment';
 export * from './Timestamp';
 export * from './TopicCard';
 export * from './UserMessageBubble';

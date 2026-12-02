@@ -16,6 +16,8 @@ export interface ChatInputProps
   'aria-label'?: string;
   /** Attached files (`FileAttachment`s) shown above the text. */
   attachments?: React.ReactNode;
+  /** Quoted references (`QuoteChip`s) stacked above the attachments and text. Count as something to send. */
+  quotes?: React.ReactNode;
   /** A `ChatChoices` block shown above the text area. */
   choices?: React.ReactNode;
   /** Slot before the send button — usually a `ProjectSelector`. */
@@ -26,6 +28,9 @@ export interface ChatInputProps
   sendLabel?: string;
   disabled?: boolean;
 }
+
+/** True when a slot holds something to render (not null, false or an empty array). */
+const hasContent = (node: React.ReactNode) => React.Children.toArray(node).length > 0;
 
 // Figma: Chat Input (56) › Chat input — a rounded card: optional choices, attachments + text, then an actions row.
 export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
@@ -39,6 +44,7 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
       placeholder = 'Add context or ask for changes...',
       'aria-label': ariaLabel = 'Message',
       attachments,
+      quotes,
       choices,
       trailing,
       onAdd,
@@ -51,10 +57,12 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
   ) => {
     const [internal, setInternal] = React.useState(defaultValue);
     const text = value ?? internal;
-    const filled = text.trim() !== '' || attachments != null;
+    const hasAttachments = hasContent(attachments);
+    const hasQuotes = hasContent(quotes);
+    const filled = text.trim() !== '' || hasAttachments || hasQuotes;
 
     const submit = () => {
-      if (!text.trim() && attachments == null) return;
+      if (!filled) return;
       onSubmit?.(text);
     };
 
@@ -70,13 +78,14 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
       >
         {choices}
         <div className="flex flex-col gap-4 p-4">
-          {attachments && <div className="flex flex-wrap gap-4">{attachments}</div>}
+          {hasQuotes && <div className="flex flex-col gap-1.5">{quotes}</div>}
+          {hasAttachments && <div className="flex flex-wrap gap-4">{attachments}</div>}
           <textarea
             rows={1}
             aria-label={ariaLabel}
             value={text}
             disabled={disabled}
-            placeholder={placeholder}
+            placeholder={hasAttachments || hasQuotes ? undefined : placeholder}
             onChange={(event) => {
               setInternal(event.target.value);
               onValueChange?.(event.target.value);
