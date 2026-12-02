@@ -85,7 +85,7 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
             aria-label={ariaLabel}
             value={text}
             disabled={disabled}
-            placeholder={hasAttachments || hasQuotes ? undefined : placeholder}
+            placeholder={placeholder}
             onChange={(event) => {
               setInternal(event.target.value);
               onValueChange?.(event.target.value);
