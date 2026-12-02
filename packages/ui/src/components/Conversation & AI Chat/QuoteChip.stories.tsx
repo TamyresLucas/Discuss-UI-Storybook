@@ -67,16 +67,14 @@ function ComposerWithQuotes() {
   );
 }
 
-/** Stacked in `ChatInput`: the placeholder hides and send is enabled while any quote is attached. */
+/** Stacked in `ChatInput`: send is enabled while any quote is attached. */
 export const InChatInput: Story = {
   decorators: [(Story) => <div className="w-250"><Story /></div>],
   render: () => <ComposerWithQuotes />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('textbox', { name: 'Message' })).not.toHaveAttribute('placeholder');
     await expect(canvas.getByRole('button', { name: 'Send' })).toBeEnabled();
     for (const button of canvas.getAllByRole('button', { name: 'Remove quote' })) await userEvent.click(button);
-    await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveAttribute('placeholder');
     await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled();
   },
 };

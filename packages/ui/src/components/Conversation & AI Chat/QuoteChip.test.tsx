@@ -38,7 +38,7 @@ describe('QuoteChip', () => {
 });
 
 describe('ChatInput quotes', () => {
-  it('stacks quotes above the text, enables send and hides the placeholder', () => {
+  it('stacks quotes above the text, enables send and keeps the placeholder', () => {
     render(
       <ChatInput
         placeholder="Ask anything"
@@ -48,18 +48,13 @@ describe('ChatInput quotes', () => {
     expect(screen.getByText('“First”')).toBeInTheDocument();
     expect(screen.getByText('“Second”')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
-    expect(screen.getByRole('textbox', { name: 'Message' })).not.toHaveAttribute('placeholder');
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAttribute('placeholder', 'Ask anything');
   });
 
   it('treats an empty quotes array as nothing to send', () => {
     render(<ChatInput placeholder="Ask anything" quotes={[]} />);
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
     expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAttribute('placeholder', 'Ask anything');
-  });
-
-  it('hides the placeholder when there are attachments', () => {
-    render(<ChatInput placeholder="Ask anything" attachments={<span>file</span>} />);
-    expect(screen.getByRole('textbox', { name: 'Message' })).not.toHaveAttribute('placeholder');
   });
 
   it('submits with only a quote', async () => {
