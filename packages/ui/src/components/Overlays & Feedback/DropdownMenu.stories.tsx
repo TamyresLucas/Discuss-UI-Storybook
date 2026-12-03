@@ -7,6 +7,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -85,4 +86,37 @@ export const WithActions: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
+};
+
+function ModeMenu() {
+  const [mode, setMode] = React.useState('auto');
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Mode</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>How should the AI build it?</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={mode} onValueChange={setMode}>
+          <DropdownMenuRadioItem value="auto" description="The AI drafts everything, you review">
+            Auto
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="manual" description="You answer a few questions first">
+            Manual
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** `DropdownMenuLabel`: a caption above a group of items. */
+export const WithLabel: Story = {
+  render: () => <ModeMenu />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Mode' }));
+    const menu = within(document.body);
+    await expect(await menu.findByText('How should the AI build it?')).toBeVisible();
+    await expect(menu.getByRole('menuitemradio', { name: /Auto/ })).toBeChecked();
+  },
 };
