@@ -11,7 +11,7 @@ import { TabNavigation, Tabs } from '../Navigation/TabNavigation';
 import { Badge } from '../Tags & Badges/Badge';
 import { Tag } from '../Tags & Badges/Tag';
 import { Pagination } from '../Utility/Pagination';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './Table';
+import { Table, TableBody, TableCell, TableCellTwoLines, TableFooter, TableHead, TableHeader, TableRow } from './Table';
 
 const projects = [
   { id: 1, name: 'User Onboarding Audit', role: 'Research', status: 'Completed', date: 'Sep 12, 2026', amount: 250 },
@@ -122,7 +122,7 @@ function ProjectsTable() {
 const meta = {
   title: 'Data Display/Table',
   component: Table,
-  subcomponents: { TableHeader, TableBody, TableRow, TableHead, TableCell },
+  subcomponents: { TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableCellTwoLines },
   parameters: {
     layout: 'centered',
     docs: {

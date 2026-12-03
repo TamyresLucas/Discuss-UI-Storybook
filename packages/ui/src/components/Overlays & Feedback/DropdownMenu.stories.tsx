@@ -5,7 +5,9 @@ import { expect, userEvent, within } from 'storybook/test';
 import { Button } from '../Buttons & Actions/Button';
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
@@ -20,7 +22,7 @@ import {
 const meta = {
   title: 'Overlays & Feedback/Dropdown Menu',
   component: DropdownMenu,
-  subcomponents: { DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioItem, DropdownMenuSubTrigger },
+  subcomponents: { DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioItem, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuRadioGroup, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator },
   parameters: {
     layout: 'centered',
     docs: {

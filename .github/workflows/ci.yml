@@ -27,6 +27,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # Every exported component has a Storybook page (meta `component` or `subcomponents`); on a PR, warn when a
+      # component changed without its story (scripts/check-story-coverage.mjs).
+      - run: node scripts/check-story-coverage.mjs ${{ github.event_name == 'pull_request' && '--since origin/main' || '' }}
       - run: pnpm --filter @discuss-ds/ui test
       # Every change to tokens or ui needs a changeset (see CLAUDE.md). Not the release PR: it is the one that consumes them.
       - name: Changeset present

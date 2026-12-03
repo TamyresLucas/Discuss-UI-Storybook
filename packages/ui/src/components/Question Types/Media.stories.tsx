@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
-import { ImagePreview, ImageThumbnails, VideoPlayer } from './Media';
+import { ImagePreview, ImageThumbnails, MediaInfo, VideoPlayer, VolumeControl } from './Media';
 
 const meta = {
   title: 'Question Types/Media',
   component: VideoPlayer,
-  subcomponents: { ImagePreview, ImageThumbnails },
+  subcomponents: { ImagePreview, ImageThumbnails, MediaInfo, VolumeControl },
   parameters: {
     layout: 'centered',
     docs: {

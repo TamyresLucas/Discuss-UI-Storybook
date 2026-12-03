@@ -30,6 +30,7 @@ function ToastDemo({ variant, withAction }: { variant: ToastVariant; withAction?
 const meta = {
   title: 'Overlays & Feedback/Toast (Sonner)',
   component: ToastDemo,
+  subcomponents: { Toast, ToastAction, ToastInline, ToastProvider, ToastViewport },
   parameters: {
     layout: 'centered',
     docs: {

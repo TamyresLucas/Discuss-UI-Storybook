@@ -89,6 +89,16 @@ components" is a one-click filter, not a search through this doc.
 - Callback props (`onClick`, `onOpenChange`, …) are wired with `fn()` from
   `storybook/test` in `args`, so invocations show up in the Actions panel.
 
+## Coverage check (CI)
+
+`pnpm stories:check` (`scripts/check-story-coverage.mjs`, run in CI) fails when
+a component the package exports has no Storybook page: every exported component
+must be a story's meta `component` or be listed in a story's `subcomponents`
+(both give it a props table on the autodocs page; rendering it inside another
+story is not enough). Exports that aren't components with props (a React
+context, a helper) go in the script's `NOT_STORIES` list with a reason. On a
+PR it also warns when a component file changed but none of its story files did.
+
 ## Autodocs
 
 `tags: ['autodocs']` on every component's `meta` once it's implemented (not on

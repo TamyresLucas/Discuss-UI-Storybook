@@ -8,6 +8,7 @@ import { NavRail, NavRailItem } from './NavRail';
 const meta = {
   title: 'Navigation/Nav Rail (App Sidebar)',
   component: NavRail,
+  subcomponents: { NavRailItem },
   parameters: {
     layout: 'fullscreen',
     docs: {

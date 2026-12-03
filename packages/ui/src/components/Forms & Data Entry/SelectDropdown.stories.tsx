@@ -4,11 +4,12 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { Gear } from '@phosphor-icons/react';
 
 import { Field } from './Field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from './Select';
 
 const meta = {
   title: 'Forms & Data Entry/Select (Dropdown)',
   component: Select,
+  subcomponents: { SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup },
   parameters: {
     layout: 'centered',
     docs: {
