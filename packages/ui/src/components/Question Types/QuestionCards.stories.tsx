@@ -40,7 +40,7 @@ function States({ render }: { render: (state: QuestionState) => React.ReactNode 
 }
 
 const meta = {
-  title: 'Question Types/Question Cards',
+  title: 'Patterns/Question Types/Question Card',
   component: QuestionCard,
   parameters: {
     layout: 'centered',

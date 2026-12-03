@@ -16,7 +16,7 @@ function Controlled() {
 }
 
 const meta = {
-  title: 'Question Types/Rank List',
+  title: 'Patterns/Question Types/Rank List',
   component: RankList,
   parameters: {
     layout: 'centered',

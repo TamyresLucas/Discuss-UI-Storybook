@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DiffText } from './DiffText';
 
 const meta = {
-  title: 'Data Display/Diff Text',
+  title: 'Components/Data Display/Diff Text',
   component: DiffText,
   parameters: {
     layout: 'centered',

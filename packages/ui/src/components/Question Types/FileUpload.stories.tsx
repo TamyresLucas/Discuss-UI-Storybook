@@ -6,7 +6,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { FileUploadItem, FileUploadZone } from './FileUpload';
 
 const meta = {
-  title: 'Question Types/File Upload',
+  title: 'Patterns/Question Types/File Upload',
   component: FileUploadItem,
   subcomponents: { FileUploadZone },
   parameters: {

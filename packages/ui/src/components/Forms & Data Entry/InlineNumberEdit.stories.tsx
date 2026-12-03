@@ -6,7 +6,7 @@ import { Tag } from '../Tags & Badges/Tag';
 import { InlineNumberEdit } from './InlineNumberEdit';
 
 const meta = {
-  title: 'Forms & Data Entry/Inline Number Edit',
+  title: 'Components/Forms/Inline Number Edit',
   component: InlineNumberEdit,
   parameters: {
     layout: 'centered',

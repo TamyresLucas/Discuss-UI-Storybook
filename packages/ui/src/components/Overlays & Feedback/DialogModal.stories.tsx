@@ -26,7 +26,7 @@ const Required = ({ children }: { children: string }) => (
 );
 
 const meta = {
-  title: 'Overlays & Feedback/Dialog (Modal)',
+  title: 'Components/Overlays & Feedback/Dialog',
   component: Dialog,
   subcomponents: { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogTrigger, DialogClose },
   parameters: {
@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Modal dialog on Radix Dialog: header, body and footer sections on a scrim. Focus is trapped and Escape closes it. Source: shadcn. Figma: Dialog / Modal (48).',
+          'Also called: Modal. A dialog on Radix Dialog: header, body and footer sections on a scrim. Focus is trapped and Escape closes it. Source: shadcn. Figma: Dialog / Modal (48).',
       },
     },
   },

@@ -5,14 +5,14 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { Input } from './Input';
 
 const meta = {
-  title: 'Forms & Data Entry/Text Input',
+  title: 'Components/Forms/Input',
   component: Input,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          'Standard single-line input field. Pass `label`, `description` and `message` to render the full field with helper text and success / error states. Source: shadcn. Figma: Text Input (19).',
+          'Also called: Text Input. Standard single-line input field. Pass `label`, `description` and `message` to render the full field with helper text and success / error states. Source: shadcn. Figma: Text Input (19).',
       },
     },
   },

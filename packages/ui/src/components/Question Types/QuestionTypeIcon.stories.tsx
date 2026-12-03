@@ -5,7 +5,7 @@ import { QuestionTypeIcon, type QuestionType } from './QuestionTypeIcon';
 const types: QuestionType[] = ['select-one', 'select-multiple', 'ranking', 'upload', 'upload-video', 'upload-photo', 'upload-document', 'rating', 'open-end', 'screen-recording'];
 
 const meta = {
-  title: 'Question Types/Question Type Icons',
+  title: 'Patterns/Question Types/Question Type Icon',
   component: QuestionTypeIcon,
   parameters: {
     layout: 'centered',

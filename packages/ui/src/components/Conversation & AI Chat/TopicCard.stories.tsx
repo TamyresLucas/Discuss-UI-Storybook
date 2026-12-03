@@ -6,7 +6,7 @@ import { Badge } from '../Tags & Badges/Badge';
 import { TopicActivityRow, TopicCard, TopicCardMetaItem, TopicCardTag } from './TopicCard';
 
 const meta = {
-  title: 'Conversation & AI Chat/Topic Card',
+  title: 'Patterns/AI Chat/Topic Card',
   component: TopicCard,
   subcomponents: { TopicCardMetaItem, TopicCardTag, TopicActivityRow },
   parameters: {

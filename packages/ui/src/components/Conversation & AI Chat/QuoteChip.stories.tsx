@@ -6,7 +6,7 @@ import { ChatInput } from './ChatInput';
 import { QuoteChip } from './QuoteChip';
 
 const meta = {
-  title: 'Conversation & AI Chat/Quote Chip',
+  title: 'Patterns/AI Chat/Quote Chip',
   component: QuoteChip,
   parameters: {
     layout: 'centered',

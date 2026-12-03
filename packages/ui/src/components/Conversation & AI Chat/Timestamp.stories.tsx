@@ -7,7 +7,7 @@ import { Timestamp } from './Timestamp';
 const icon = (Icon: typeof Copy) => <Icon size={16} aria-hidden />;
 
 const meta = {
-  title: 'Conversation & AI Chat/Timestamp',
+  title: 'Patterns/AI Chat/Timestamp',
   component: Timestamp,
   parameters: {
     layout: 'centered',

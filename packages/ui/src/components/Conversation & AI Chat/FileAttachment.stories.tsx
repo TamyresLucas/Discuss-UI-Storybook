@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { FileAttachment } from './FileAttachment';
 
 const meta = {
-  title: 'Conversation & AI Chat/File Attachment',
+  title: 'Patterns/AI Chat/File Attachment',
   component: FileAttachment,
   parameters: {
     layout: 'centered',

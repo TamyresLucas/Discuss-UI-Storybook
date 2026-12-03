@@ -7,7 +7,7 @@ import { Button } from '../Buttons & Actions/Button';
 import { SelectionComment } from './SelectionComment';
 
 const meta = {
-  title: 'Conversation & AI Chat/Selection Comment',
+  title: 'Patterns/AI Chat/Selection Comment',
   component: SelectionComment,
   parameters: {
     layout: 'centered',

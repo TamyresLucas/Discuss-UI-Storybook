@@ -17,7 +17,7 @@ function PickableProject() {
 }
 
 const meta = {
-  title: 'Conversation & AI Chat/Chat Input',
+  title: 'Patterns/AI Chat/Chat Input',
   component: ChatInput,
   subcomponents: { AskAiInput, ProjectSelector, ChatChoices, ChatOption },
   parameters: {

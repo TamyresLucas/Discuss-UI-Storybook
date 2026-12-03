@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { MotionDemo, TokenTable } from '../TokenDocs';
+import { tokensOf } from '../tokens';
+
+export const durations = tokensOf('motion', '--sys-motion-duration-');
+export const easings = tokensOf('motion', '--sys-motion-easing-');
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+**Proposed.** These are starter tokens; the real motion spec isn't in Figma yet. Use them instead
+of a hardcoded duration or easing, and expect values to change. See
+[design.md §4](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/design.md#4-motion--micro-interactions-proposed).
+
+- Short durations only: fast for hover and press, base for open/close and expand/collapse, slow
+  for large surfaces like a dialog entrance.
+- Standard easing for most transitions; decelerate for things entering the screen. No bounce or
+  spring: the product's tone is calm and data-dense.
+- Open/close on Radix components (Dialog, Popover, Dropdown Menu, Tooltip) animates off Radix's
+  `data-state` attributes, not a separate animation library.
+- Respect `prefers-reduced-motion`.
+
+## Durations
+
+Hover or focus a preview to play it (standard easing).
+
+<TokenTable tokens={durations} preview={(t) => <MotionDemo duration={t} easing={easings[0]} />} />
+
+## Easings
+
+Played at the base duration.
+
+<TokenTable
+  tokens={easings}
+  preview={(t) => <MotionDemo duration={durations.find((d) => d.endsWith('-base')) ?? durations[0]} easing={t} />}
+/>

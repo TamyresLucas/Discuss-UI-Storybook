@@ -12,8 +12,7 @@ each app re-implementing them.
 ## Who consumes it
 
 - **Internal React apps at Discuss** — the primary consumer today is
-  the research platform product itself (see the "Conversation & AI Chat" and
-  "Research-Specific" sections in
+  the research platform product itself (see the Patterns sections — AI Chat, Question Types, Research — in
   [COMPONENT_STATUS.md](./COMPONENT_STATUS.md) — `Session Card`, `Sentiment
   Card`, `Research Plan Panel`, `AI Response Container`, etc. are named for
   that product's domain, even though the components themselves stay

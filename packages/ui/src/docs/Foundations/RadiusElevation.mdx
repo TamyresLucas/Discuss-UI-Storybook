@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { LightAndDark, TokenTable, TokenTiles } from '../TokenDocs';
+import { tokensOf } from '../tokens';
+
+<Meta title="Foundations/Radius & Elevation" />
+
+# Radius & Elevation
+
+Both communicate a surface's weight and layer, not decoration. Pick the step that matches the
+component's role; never an in-between value. Why:
+[design.md §2](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/design.md#2-layout-grid--spatial-harmony).
+
+## Radius
+
+`sm` for tight controls, table cells and small chips; `md` for dropdowns and badges; `lg` (the
+most used) for buttons, cards and form controls; `xl` / `2xl` for large cards and hero sections;
+`full` for pills and avatars. Tailwind: `rounded-sm`, `rounded-lg`, `rounded-full`…
+
+<TokenTiles tokens={tokensOf('radius').filter((t) => t !== '--sys-radius')} property="borderRadius" />
+
+## Shadow
+
+Elevation comes from the shadow tier, not z-index alone: `sm` for a resting card, `md` for a
+hover card or popover, `lg` for a dialog or sheet above the whole page. Tailwind: `shadow-sm`,
+`shadow-md`, `shadow-lg`.
+
+<LightAndDark>
+  <TokenTiles tokens={tokensOf('shadow')} property="boxShadow" />
+</LightAndDark>
+
+## Layering
+
+The z-index scale, for code parity (Figma has no equivalent). Overlays rendered through Radix
+portals already stack correctly; reach for these only for custom fixed or sticky elements.
+
+<TokenTable tokens={tokensOf('z')} />
+
+## Focus ring
+
+Always visible and never suppressed by a component: applied globally to `:focus-visible`.
+
+<TokenTable tokens={tokensOf('focus')} />

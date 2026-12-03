@@ -28,7 +28,7 @@ function ToastDemo({ variant, withAction }: { variant: ToastVariant; withAction?
 }
 
 const meta = {
-  title: 'Overlays & Feedback/Toast (Sonner)',
+  title: 'Components/Overlays & Feedback/Toast',
   component: ToastDemo,
   subcomponents: { Toast, ToastAction, ToastInline, ToastProvider, ToastViewport },
   parameters: {
@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Transient notification built on Radix Toast (info / success / warning / destructive), plus `ToastInline` for single-line in-page banners. Source: shadcn. Figma: Toast / Sonner (52).',
+          'Also called: Sonner (Figma name; the component is built on Radix Toast, not the `sonner` package). Transient notification (info / success / warning / destructive), plus `ToastInline` for single-line in-page banners. Source: shadcn. Figma: Toast / Sonner (52).',
       },
     },
   },

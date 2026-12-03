@@ -5,7 +5,7 @@ import { TabItem } from './TabItem';
 import { TabNavigation, Tabs, TabsContent } from './TabNavigation';
 
 const meta = {
-  title: 'Navigation/Tab Navigation',
+  title: 'Components/Navigation/Tab Navigation',
   component: TabNavigation,
   subcomponents: { Tabs, TabItem, TabsContent },
   parameters: {
@@ -62,6 +62,21 @@ export const Underline: Story = {
       <TabNavigation variant="underline" aria-label="Sections" className="h-16 border-b border-border">
         <TabItem value="design">Design</TabItem>
         <TabItem value="launch">Launch</TabItem>
+      </TabNavigation>
+    </Tabs>
+  ),
+};
+
+/** A `TabItem` on its own: selected, unselected and disabled in one tab list (the shape follows the parent's variant). Figma: Tab Item (08). */
+export const ItemStates: Story = {
+  render: () => (
+    <Tabs defaultValue="tab">
+      <TabNavigation aria-label="Example">
+        <TabItem value="tab">Selected</TabItem>
+        <TabItem value="other">Unselected</TabItem>
+        <TabItem value="off" disabled>
+          Disabled
+        </TabItem>
       </TabNavigation>
     </Tabs>
   ),

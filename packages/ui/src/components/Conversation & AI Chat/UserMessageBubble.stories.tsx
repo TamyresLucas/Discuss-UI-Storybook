@@ -11,7 +11,7 @@ import { UserMessageBubble } from './UserMessageBubble';
 const fileName = '_712020a30cd77748de4da1bbf42cf9fbf1d622-Design MD Research-110826-200546 (1).pdf';
 
 const meta = {
-  title: 'Conversation & AI Chat/User Message Bubble',
+  title: 'Patterns/AI Chat/User Message Bubble',
   component: UserMessageBubble,
   subcomponents: { FileAttachment, AskAiToggle },
   parameters: {

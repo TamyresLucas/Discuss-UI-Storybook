@@ -5,14 +5,14 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { Toggle } from './Toggle';
 
 const meta = {
-  title: 'Buttons & Actions/Toggle (Menu)',
+  title: 'Components/Actions/Toggle',
   component: Toggle,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          'Icon toggle button that fills when pressed (e.g. the AI assistant menu). Built on Radix Toggle. Source: shadcn. Figma: Toggle / Switch (17) › Toggle menu.',
+          'Also called: Toggle Menu. Icon toggle button that fills when pressed (e.g. the AI assistant menu). Built on Radix Toggle. Source: shadcn. Figma: Toggle / Switch (17) › Toggle menu.',
       },
     },
   },

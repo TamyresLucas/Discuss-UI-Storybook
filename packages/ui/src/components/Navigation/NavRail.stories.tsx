@@ -6,7 +6,7 @@ import { OrgMonogram } from '../Identity & People/OrgMonogram';
 import { NavRail, NavRailItem } from './NavRail';
 
 const meta = {
-  title: 'Navigation/Nav Rail (App Sidebar)',
+  title: 'Components/Navigation/Nav Rail',
   component: NavRail,
   subcomponents: { NavRailItem },
   parameters: {
@@ -14,11 +14,11 @@ const meta = {
     docs: {
       description: {
         component:
-          'A narrow vertical rail on the edge of the page that switches what the panel beside it shows: an icon on a 36px square with a caption, the selected one filled. An optional footer sits at the bottom (e.g. an avatar). Figma: "Design rail". The consumer owns the selection. Source: Custom.',
+          'Also called: App Sidebar, Org Rail. A narrow vertical rail on the edge of the page that switches what the panel beside it shows: an icon on a 36px square with a caption, the selected one filled. An optional footer sits at the bottom (e.g. an avatar). Figma: "Design rail". The consumer owns the selection. Source: Custom.',
       },
     },
   },
-  tags: ['autodocs', 'status:done', 'source-custom'],
+  tags: ['autodocs', 'status:review', 'source-custom'],
   args: { 'aria-label': 'Panels' },
 } satisfies Meta<typeof NavRail>;
 

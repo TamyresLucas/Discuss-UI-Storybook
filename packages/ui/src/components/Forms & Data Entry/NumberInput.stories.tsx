@@ -4,14 +4,14 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { NumberInput } from './NumberInput';
 
 const meta = {
-  title: 'Forms & Data Entry/Numerical Input',
+  title: 'Components/Forms/Number Input',
   component: NumberInput,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          'Stepper for numeric values with a unit (e.g. 60 minutes). Arrow keys and the −/+ buttons change the value. Source: Custom. Figma: Numerical (23).',
+          'Also called: Numerical Input. Stepper for numeric values with a unit (e.g. 60 minutes). Arrow keys and the −/+ buttons change the value. Source: Custom. Figma: Numerical (23).',
       },
     },
   },

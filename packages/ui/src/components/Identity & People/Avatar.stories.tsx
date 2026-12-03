@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from './Avatar';
 
 const meta = {
-  title: 'Identity & People/Avatar',
+  title: 'Components/Identity/Avatar',
   component: Avatar,
   parameters: {
     layout: 'centered',
@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:done', 'source-custom'],
+  tags: ['autodocs', 'status:review', 'source-custom'],
   args: { name: 'Tamyres Lucas' },
 } satisfies Meta<typeof Avatar>;
 

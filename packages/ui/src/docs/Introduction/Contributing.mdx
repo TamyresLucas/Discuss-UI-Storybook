@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Contributing" />
+
+# Contributing
+
+The full rules live in the repository's
+[`.context`](https://github.com/TamyresLucas/Discuss-UI-Storybook/tree/main/.context) folder. In short:
+
+## Does it belong here?
+
+A component goes into the design system only if it is **free of product content**, there is a
+**shared need** (used in more than one place), and it is **unique** (not a variant of an existing
+component). Otherwise it stays in the product as a recipe or a one-off. See
+[Contribution criteria](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/.context/CONTRIBUTION_CRITERIA.md).
+
+## What a component change includes
+
+- **The component, its story, its test and its `index.ts` export, together.** Nothing lands
+  "to be documented later." A component that is only planned has no story; it is tracked on
+  [Component Status](?path=/docs/introduction-component-status--docs).
+- **Tokens only.** No hardcoded colors, pixel spacing, radii or shadows. If a value is missing,
+  add the token first. See [Foundations](?path=/docs/foundations-color--docs).
+- **Radix for behavior.** Dialogs, popovers, menus, tooltips, tabs and similar wrap the matching
+  Radix primitive instead of hand-rolled keyboard and ARIA logic.
+- **No business logic.** Components never fetch data, read app state or know about routing.
+- **A changeset** (`pnpm changeset`) for any change to `@discuss-ds/ui` or `@discuss-ds/tokens`.
+
+## Stories
+
+- One page per component, titled with the component's exported name.
+- A `Default` story for the Controls panel, plus one `Variants` or `States` grid instead of one
+  story per prop value.
+- A `play` function for every interaction (open, toggle, validate, keyboard).
+- Status and source tags on every page (`status:review`, `source-shadcn` …), filterable from the
+  sidebar.
+
+See [Storybook rules](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/.context/STORYBOOK_RULES.md)
+and [Accessibility guidelines](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/.context/ACCESSIBILITY_GUIDELINES.md).

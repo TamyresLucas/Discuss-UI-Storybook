@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Welcome" />
+
+# Discuss Design System
+
+`@discuss-ds/ui` is the shared React component library for Discuss products, built on the
+design tokens in `@discuss-ds/tokens`. Every component here is free of product logic: it takes
+data and callbacks as props and renders UI. Components that need focus management, portals or
+keyboard navigation wrap a [Radix](https://www.radix-ui.com/primitives) primitive.
+
+## Using it
+
+```bash
+pnpm add @discuss-ds/ui
+```
+
+Load the styles once, at the root of the app, then import components by name:
+
+```tsx
+import '@discuss-ds/ui/styles.css';
+import { Button } from '@discuss-ds/ui';
+
+<Button onClick={save}>Save</Button>;
+```
+
+Light and dark themes come from the tokens: set `data-theme="dark"` on any ancestor to switch
+everything inside it. In this Storybook, use the theme switch in the toolbar.
+
+## How this Storybook is organized
+
+- **Introduction** — this page, how to contribute, and the build status of every component.
+- **Foundations** — the design tokens: color, typography, spacing, radius and elevation,
+  motion, and icons. Components use only these values.
+- **Components** — the core, product-agnostic library, grouped by purpose: Actions, Forms,
+  Data Display, Tags & Badges, Identity, Overlays & Feedback, Navigation.
+- **Patterns** — larger pieces built from those components for Discuss's research product:
+  AI Chat, Question Types, Research.
+
+Each component has one page, named after the component you import (`Dialog`, `Select`,
+`Number Input`). The page's **Docs** tab lists its props; its stories show the default,
+the variants and states side by side, and the interactions it supports.
+
+## More
+
+- [Design language](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/design.md) — the reasoning behind the tokens.
+- [Repository](https://github.com/TamyresLucas/Discuss-UI-Storybook) — source, contribution rules and changelogs.

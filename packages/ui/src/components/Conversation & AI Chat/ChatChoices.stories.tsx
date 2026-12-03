@@ -6,7 +6,7 @@ import { RadioGroup } from '../Forms & Data Entry/RadioGroup';
 import { ChatChoices, ChatOption } from './ChatChoices';
 
 const meta = {
-  title: 'Conversation & AI Chat/Chat Choices',
+  title: 'Patterns/AI Chat/Chat Choices',
   component: ChatChoices,
   subcomponents: { ChatOption },
   parameters: {

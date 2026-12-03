@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StatusTag, Tag } from './Tag';
 
 const meta = {
-  title: 'Tags & Badges/Tag (Status Badge)',
+  title: 'Components/Tags & Badges/Tag',
   component: Tag,
   subcomponents: { StatusTag },
   parameters: {
@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Status labels (Live Interview, Self-paced, AI Interview). `Tag` is the system tag; `StatusTag` adds a coloured status dot. Source: Custom. Figma: Tag / Status Badge (41).',
+          'Also called: Status Badge. Status labels (Live Interview, Self-paced, AI Interview). `Tag` is the system tag; `StatusTag` adds a coloured status dot. Source: Custom. Figma: Tag / Status Badge (41).',
       },
     },
   },

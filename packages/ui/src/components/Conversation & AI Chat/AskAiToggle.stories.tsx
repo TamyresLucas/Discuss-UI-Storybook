@@ -5,7 +5,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { AskAiToggle } from './AskAiToggle';
 
 const meta = {
-  title: 'Conversation & AI Chat/Ask AI Toggle',
+  title: 'Patterns/AI Chat/Ask AI Toggle',
   component: AskAiToggle,
   parameters: {
     layout: 'centered',

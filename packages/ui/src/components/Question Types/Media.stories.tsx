@@ -4,7 +4,7 @@ import * as React from 'react';
 import { ImagePreview, ImageThumbnails, MediaInfo, VideoPlayer, VolumeControl } from './Media';
 
 const meta = {
-  title: 'Question Types/Media',
+  title: 'Patterns/Question Types/Media',
   component: VideoPlayer,
   subcomponents: { ImagePreview, ImageThumbnails, MediaInfo, VolumeControl },
   parameters: {

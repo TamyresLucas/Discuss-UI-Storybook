@@ -30,34 +30,52 @@ throughout, so args are type-checked against the component's real props.
 
 ## File location and `title`
 
-Stories live next to their component:
-`packages/ui/src/components/<Section>/<Component>/<Component>.stories.tsx`
-(see [COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md) for the full folder
-shape). `title` is always `'<Section>/<Component display name>'` — the section
-must exactly match one of the 12 top-level sections below (Storybook treats
-`/` as a folder separator, so a component's *display name* itself must never
-contain a literal `/`; use parentheses instead — e.g. `'Toggle (Switch)'`, not
-`'Toggle / Switch'`).
+Stories live next to their component in
+`packages/ui/src/components/<Folder>/` (see
+[COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md) for the full folder
+shape). **The `title`, not the folder, sets the sidebar**: folders keep their
+historical names (`Buttons & Actions/`, `Forms & Data Entry/`, …) while titles
+follow the tree below, so a regroup never moves files or imports.
 
-The 12 sections, fixed, in this order (enforced by `storySort` in
-`apps/storybook/.storybook/preview.tsx` — update that array's nested
-per-section arrays whenever a component is added, renamed, or reordered):
+The sidebar has four top-level groups, in this order (enforced by `storySort`
+in `apps/storybook/.storybook/preview.tsx`):
 
-`Navigation`, `Buttons & Actions`, `Forms & Data Entry`, `Data Display`,
-`Tags & Badges`, `Identity & People`, `Overlays & Feedback`,
-`Conversation & AI Chat`, `Files & Documents`, `Layout & Structure`, `Utility`,
-`Research-Specific`.
+```
+Introduction/   Welcome · Contributing · Component Status
+Foundations/    Color · Typography · Spacing · Radius & Elevation · Motion · Icons
+Components/     the core system, by purpose:
+                Actions · Forms · Data Display · Tags & Badges · Identity ·
+                Overlays & Feedback · Navigation
+Patterns/       Discuss-specific compositions built from the core:
+                AI Chat · Question Types · Research
+```
 
-A section appears in the sidebar only once it holds an implemented component:
-`Files & Documents` and `Layout & Structure` have none yet, so they have no
-folder, `Overview.mdx` or `storySort` entry. Add all three with the section's
-first component.
+A component goes in `Components/` when it is generic (it would make sense in
+another product) and in `Patterns/` when it is named for Discuss's domain
+(questions, research, the AI assistant). Introduction and Foundations are MDX
+pages in `packages/ui/src/docs/`; Foundations read the token names from
+`tokens.css`, so they never restate values.
 
-Each section folder carries one `Overview.mdx` (title `'<Section>/Overview'`)
-that always sorts first in that section — a one-paragraph description of what
-belongs there, not a full doc page. Don't turn it into a kitchen-sink guide;
-if a section needs real documentation, that's a separate Storybook Docs page,
-still filed under that section.
+**Naming.** `title` is `'<Group>/<Section>/<Component>'`, and the last part is
+the exported component's name in words: `Dialog`, `Select`, `Number Input`,
+`Data Table`, `Editable Tag`. No aliases or Figma frame names in the title
+(`Dialog (Modal)`, `Toast (Sonner)`): put "Also called …" and the Figma frame
+in the description. Never use a literal `/` in the last part.
+
+**One page per component.** A component that is one import gets one page,
+even when Figma splits it into several frames: `Button` covers primary,
+secondary, icon-only and reaction buttons as stories. Its parts (`TableRow`,
+`TabItem`, `SidebarNavItem`) go in `subcomponents` and get stories on the
+parent's page, not pages of their own.
+
+Inside a section, `storySort` puts `Overview` first and the rest
+alphabetically, so adding a component needs no `preview.tsx` change; a new
+section does. A section appears only once it holds an implemented component;
+planned-only areas (Files & Documents, Layout & Structure) have no section yet.
+
+Each section folder carries one `Overview.mdx` (title
+`'<Group>/<Section>/Overview'`) — a one-paragraph description of what belongs
+there, not a full doc page.
 
 ## Tags — the source/status vocabulary
 
@@ -140,7 +158,7 @@ component is built:
 1. Add `<Component>.tsx`, `.test.tsx`, `.stories.tsx` and `index.ts` together
    (component-first documentation).
 2. Give the story the status tag and source tag, and `tags: ['autodocs']`.
-3. Add its name to the section's `storySort` array in `preview.tsx`.
+3. Title it per the naming rule above (no `preview.tsx` change unless it opens a new section).
 4. Update its row in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md).
 
 The tag, the story and the tracker move together.

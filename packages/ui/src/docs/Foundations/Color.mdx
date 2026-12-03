@@ -1,0 +1,48 @@
+import { ColorItem, ColorPalette, Meta } from '@storybook/addon-docs/blocks';
+
+import { ThemeColorTable } from '../TokenDocs';
+import { darkTokens, groupsOf, shortName } from '../tokens';
+
+export const colorGroups = groupsOf('color');
+export const palettes = colorGroups.filter((g) => g.tokens.every((t) => !darkTokens.has(t)));
+export const themed = colorGroups.filter((g) => g.tokens.some((t) => darkTokens.has(t)));
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Components reason about **roles** (`foreground`, `card`, `accent`, `destructive`), never about a
+raw palette step. Roles are what change between light and dark; the brand palettes underneath
+stay the same. Why the palette is built this way:
+[design.md §1 and §3](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/design.md#3-visual-foundation--theming).
+
+Every swatch below is drawn from the token itself (`var(--sys-color-…)`), and the lists are read
+from `@discuss-ds/tokens`, so this page always matches the code. In Tailwind, use the role name:
+`bg-card`, `text-muted-foreground`, `border-input`.
+
+## Theme roles
+
+These are redefined under `[data-theme='dark']`. Use them in components.
+
+{themed.map((group) => (
+  <div key={group.label}>
+    <h3>{group.label}</h3>
+    {group.description && <p>{group.description}</p>}
+    <ThemeColorTable group={group} />
+  </div>
+))}
+
+## Brand palettes
+
+Mode-independent primitives. Roles point at these; components should not use them directly.
+
+<ColorPalette>
+  {palettes.map((group) => (
+    <ColorItem
+      key={group.label}
+      title={group.label}
+      subtitle={group.description}
+      colors={Object.fromEntries(group.tokens.map((t) => [shortName(t, '--sys-color-'), `var(${t})`]))}
+    />
+  ))}
+</ColorPalette>

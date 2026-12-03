@@ -6,7 +6,7 @@ import { QuestionNavItem } from './QuestionNavItem';
 const label = 'What do you enjoy most about our coffee?';
 
 const meta = {
-  title: 'Question Types/Question Nav Item',
+  title: 'Patterns/Question Types/Question Nav Item',
   component: QuestionNavItem,
   parameters: {
     layout: 'centered',

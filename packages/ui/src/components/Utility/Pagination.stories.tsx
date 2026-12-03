@@ -10,7 +10,7 @@ function Controlled(props: Partial<React.ComponentProps<typeof Pagination>>) {
 }
 
 const meta = {
-  title: 'Utility/Pagination',
+  title: 'Components/Navigation/Pagination',
   component: Pagination,
   parameters: {
     layout: 'centered',

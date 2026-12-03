@@ -10,7 +10,7 @@ const sampleImage =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
 const meta = {
-  title: 'Question Types/Stimulus Card',
+  title: 'Patterns/Question Types/Stimulus Card',
   component: StimulusCard,
   parameters: {
     layout: 'centered',

@@ -5,7 +5,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { Checkbox, CheckboxField } from './Checkbox';
 
 const meta = {
-  title: 'Forms & Data Entry/Checkbox',
+  title: 'Components/Forms/Checkbox',
   component: Checkbox,
   subcomponents: { CheckboxField },
   parameters: {

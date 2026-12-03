@@ -4,7 +4,7 @@ import { Button } from '../Buttons & Actions/Button';
 import { ActivityStructure } from './ActivityStructure';
 
 const meta = {
-  title: 'Research-Specific/Activity Structure',
+  title: 'Patterns/Research/Activity Structure',
   component: ActivityStructure,
   parameters: {
     layout: 'centered',

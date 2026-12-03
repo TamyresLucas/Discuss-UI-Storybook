@@ -314,3 +314,29 @@ values and delete this entry's "placeholder" status in `tokens.css` and
 `DESIGN_TOKENS.md`.
 
 **Status:** Deferred — blocked on a Figma motion spec.
+
+---
+
+## Storybook grouped as Introduction / Foundations / Components / Patterns
+
+**Decision:** The sidebar has four top-level groups: Introduction (welcome,
+contributing, component status), Foundations (token pages read from
+`tokens.css`), Components (the generic core, by purpose) and Patterns
+(Discuss-specific compositions: AI Chat, Question Types, Research). Titles
+use the exported component name with no aliases, one page per component
+(Figma frames like Button (Primary) / (Icon-only) are stories on one page),
+and titles, not folders, set the sidebar. See
+[STORYBOOK_RULES.md](./STORYBOOK_RULES.md).
+
+**Why:** Mature systems (Polaris, Primer, Carbon, Atlassian) open with
+foundations and keep the core separate from the product layer built on it.
+Before this, tokens weren't in Storybook, one import was spread over up to four
+pages, and core and domain components sat side by side.
+
+**Alternatives considered:** Moving source folders to match the new tree
+(rejected for now — every cross-folder import and barrel would change for no
+runtime gain); keeping the flat 12 sections and only adding Foundations
+(rejected — leaves core and product components mixed).
+
+**Status:** Settled (2026-12-03). Story IDs changed with the titles, so
+Chromatic baselines and saved Storybook links were reset.

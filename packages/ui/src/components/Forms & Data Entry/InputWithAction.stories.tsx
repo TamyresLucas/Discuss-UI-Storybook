@@ -6,7 +6,7 @@ import { EditableTag } from '../Tags & Badges/EditableTag';
 import { InputWithAction } from './InputWithAction';
 
 const meta = {
-  title: 'Forms & Data Entry/Input with Action',
+  title: 'Components/Forms/Input With Action',
   component: InputWithAction,
   parameters: {
     layout: 'centered',

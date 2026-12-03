@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Progress } from './Progress';
 
 const meta = {
-  title: 'Data Display/Progress',
+  title: 'Components/Data Display/Progress',
   component: Progress,
   parameters: {
     layout: 'centered',

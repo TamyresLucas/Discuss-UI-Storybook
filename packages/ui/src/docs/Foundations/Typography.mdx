@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { LightAndDark, TextStyles, TokenTable } from '../TokenDocs';
+import { tokensOf } from '../tokens';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+`Inter` for all UI and body text, at a modest scale: 14px is the default UI size and inputs use
+16px so typing stays readable. `Bricolage Grotesque` (display) is reserved for hero headings and
+`JetBrains Mono` for code and technical values. Why:
+[design.md §1](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/design.md#1-design-intent--philosophy).
+
+## Text styles
+
+Use these composite styles rather than combining size, weight and line height by hand. Each is a
+Tailwind utility of the same name (`text-heading-h4`, `text-body-small`, `text-ui-caption`) and is
+rendered below with its own tokens.
+
+<LightAndDark>
+  <TextStyles />
+</LightAndDark>
+
+## Families
+
+<TokenTable
+  tokens={tokensOf('font', '--sys-font-family-')}
+  preview={(t) => <span style={{ fontFamily: `var(${t})`, fontSize: 'var(--sys-font-size-lg)' }}>Research, analysed.</span>}
+/>
+
+## Sizes
+
+<TokenTable
+  tokens={tokensOf('font', '--sys-font-size-')}
+  preview={(t) => <span style={{ fontSize: `var(${t})` }}>Aa</span>}
+/>
+
+## Weights
+
+<TokenTable
+  tokens={tokensOf('font', '--sys-font-weight-')}
+  preview={(t) => <span style={{ fontWeight: `var(${t})` }}>Research, analysed.</span>}
+/>
+
+## Line height and letter spacing
+
+<TokenTable tokens={[...tokensOf('line-height'), ...tokensOf('tracking')]} />

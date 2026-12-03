@@ -8,7 +8,7 @@ import { QuestionOption, QuestionOptionEditor, QuestionOtherOption } from './Que
 const roles = ['Product Designer / UI UX', 'Software Engineer', 'Product Manager', 'Other / General'];
 
 const meta = {
-  title: 'Question Types/Question Option',
+  title: 'Patterns/Question Types/Question Option',
   component: QuestionOption,
   subcomponents: { QuestionOtherOption, QuestionOptionEditor },
   parameters: {

@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { RatingScale } from './RatingScale';
 
 const meta = {
-  title: 'Question Types/Rating Scale',
+  title: 'Patterns/Question Types/Rating Scale',
   component: RatingScale,
   parameters: {
     layout: 'centered',

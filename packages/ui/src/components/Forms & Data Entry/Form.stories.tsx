@@ -41,7 +41,7 @@ function SignupForm({ onSubmit }: { onSubmit: (values: SignupValues) => void }) 
 }
 
 const meta = {
-  title: 'Forms & Data Entry/Form',
+  title: 'Components/Forms/Form',
   component: SignupForm,
   subcomponents: { Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage },
   parameters: {

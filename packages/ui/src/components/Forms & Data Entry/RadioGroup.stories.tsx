@@ -5,7 +5,7 @@ import { Label } from './Label';
 import { RadioGroup, RadioGroupFieldItem, RadioGroupItem } from './RadioGroup';
 
 const meta = {
-  title: 'Forms & Data Entry/Radio Group',
+  title: 'Components/Forms/Radio Group',
   component: RadioGroup,
   subcomponents: { RadioGroupItem, RadioGroupFieldItem },
   parameters: {
