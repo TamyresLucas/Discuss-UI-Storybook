@@ -5,6 +5,7 @@ export * from './Field';
 export * from './Form';
 export * from './formatDateTime';
 export * from './InlineEdit';
+export * from './InlineNumberEdit';
 export * from './Input';
 export * from './InputWithAction';
 export * from './Label';

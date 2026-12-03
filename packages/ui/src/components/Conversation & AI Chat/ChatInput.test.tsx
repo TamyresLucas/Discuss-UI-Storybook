@@ -9,6 +9,24 @@ import { AskAiInput, ChatInput } from './ChatInput';
 import { ProjectSelector } from './ProjectSelector';
 
 describe('ChatInput', () => {
+  it('shows an attach button with a visible label only when onAttach is given', async () => {
+    const user = userEvent.setup();
+    const onAttach = vi.fn();
+    const { rerender } = render(<ChatInput />);
+    expect(screen.queryByRole('button', { name: /Attach/ })).toBeNull();
+
+    rerender(<ChatInput onAttach={onAttach} />);
+    const attach = screen.getByRole('button', { name: 'Attach' });
+    await user.click(attach);
+    expect(onAttach).toHaveBeenCalledTimes(1);
+
+    rerender(<ChatInput onAttach={onAttach} attachLabel="Attach a brief" />);
+    expect(screen.getByRole('button', { name: 'Attach a brief' })).toHaveTextContent('Attach a brief');
+
+    rerender(<ChatInput onAttach={onAttach} attachAriaLabel="Attach a file" disabled />);
+    expect(screen.getByRole('button', { name: 'Attach a file' })).toBeDisabled();
+  });
+
   it('disables send until there is text, then submits on click', async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
