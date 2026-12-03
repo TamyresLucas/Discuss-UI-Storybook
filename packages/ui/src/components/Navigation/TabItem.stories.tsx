@@ -31,9 +31,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Selected: Story = { args: { value: 'tab', children: 'Tab' } };
-export const Unselected: Story = { args: { value: 'other', children: 'Tab' } };
-export const Disabled: Story = { args: { value: 'off', children: 'Tab', disabled: true } };
+export const Default: Story = { args: { value: 'tab', children: 'Tab' } };
+/** Selected, unselected and disabled items side by side in one tab list. */
+export const States: Story = {
+  args: { value: 'tab', children: 'Selected' },
+  render: (args) => (
+    <>
+      <TabItem {...args} />
+      <TabItem value="other">Unselected</TabItem>
+      <TabItem value="off" disabled>
+        Disabled
+      </TabItem>
+    </>
+  ),
+};
 export const ModeToggleItem: Story = {
   args: { value: 'chat', 'aria-label': 'Chat', children: <ChatsCircle size={16} aria-hidden /> },
   decorators: [

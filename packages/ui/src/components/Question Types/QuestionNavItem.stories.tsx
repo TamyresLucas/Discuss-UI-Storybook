@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { QuestionNavItem } from './QuestionNavItem';
 
 const label = 'What do you enjoy most about our coffee?';
@@ -24,13 +25,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const OpenEnd: Story = { args: { questionType: 'open-end', children: 'What do you enjoy most about our coffee?' } };
-export const ScreenRecording: Story = { args: { questionType: 'screen-recording', children: 'Show us how you usually plan your week' } };
-export const Selected: Story = { args: { selected: true } };
-export const Error: Story = { args: { error: true } };
-export const SelectedWithError: Story = { args: { selected: true, error: true } };
-export const Warning: Story = { args: { warning: true } };
-export const SelectedWithWarning: Story = { args: { selected: true, warning: true } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      direction="column"
+      variants={[
+        { name: 'Open end', args: { questionType: 'open-end' } },
+        { name: 'Screen recording', args: { questionType: 'screen-recording', children: 'Show us how you usually plan your week' } },
+        { name: 'Selected', args: { selected: true } },
+        { name: 'Error', args: { error: true } },
+        { name: 'Selected with error', args: { selected: true, error: true } },
+        { name: 'Warning', args: { warning: true } },
+        { name: 'Selected with warning', args: { selected: true, warning: true } },
+      ]}
+      render={(a) => <QuestionNavItem {...a} />}
+    />
+  ),
+};
 
 export const List: Story = {
   render: () => (

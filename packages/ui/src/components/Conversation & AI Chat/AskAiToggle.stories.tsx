@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { AskAiToggle } from './AskAiToggle';
 
 const meta = {
@@ -25,13 +26,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Menu: Story = { args: { type: 'menu' } };
+export const Default: Story = {};
 
-export const Action: Story = { args: { type: 'action' } };
-
-export const Pressed: Story = { args: { type: 'menu', defaultPressed: true } };
-
-export const Disabled: Story = { args: { disabled: true } };
+export const Variants: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Menu', args: { type: 'menu' } },
+        { name: 'Action', args: { type: 'action' } },
+        { name: 'Pressed', args: { type: 'menu', defaultPressed: true } },
+        { name: 'Disabled', args: { disabled: true } },
+      ]}
+      render={(a) => <AskAiToggle {...a} />}
+    />
+  ),
+};
 
 export const Toggles: Story = {
   play: async ({ args, canvasElement }) => {

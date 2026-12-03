@@ -113,10 +113,8 @@ repo happens to develop against.
 
 ## What's deliberately not here yet
 
-- No component is implemented — every story in `packages/ui/src/components/**`
-  (besides the `Example/` folder, the original Storybook scaffold) renders the
-  shared `Placeholder` component. See
-  [COMPONENT_STATUS.md](./COMPONENT_STATUS.md).
+- Not every planned component is implemented: those still `Planned` have no
+  story yet. See [COMPONENT_STATUS.md](./COMPONENT_STATUS.md).
 - No per-component Radix packages are installed preemptively — `radix-ui` is
   there, used component-by-component as each one is actually built.
 - No CI config, no Chromatic wiring, no published npm registry target. Add

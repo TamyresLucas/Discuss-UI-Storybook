@@ -48,6 +48,11 @@ per-section arrays whenever a component is added, renamed, or reordered):
 `Conversation & AI Chat`, `Files & Documents`, `Layout & Structure`, `Utility`,
 `Research-Specific`.
 
+A section appears in the sidebar only once it holds an implemented component:
+`Files & Documents` and `Layout & Structure` have none yet, so they have no
+folder, `Overview.mdx` or `storySort` entry. Add all three with the section's
+first component.
+
 Each section folder carries one `Overview.mdx` (title `'<Section>/Overview'`)
 that always sorts first in that section — a one-paragraph description of what
 belongs there, not a full doc page. Don't turn it into a kitchen-sink guide;
@@ -56,12 +61,11 @@ still filed under that section.
 
 ## Tags — the source/status vocabulary
 
-Every story's `meta.tags` carries exactly one status tag and, once the
-component is implemented, one source tag:
+Every story's `meta.tags` carries exactly one status tag and one source tag:
 
-- **Status:** `status:todo` (not implemented — currently every non-Example
-  component), `status:in-progress`, `status:review`, `status:stable`,
-  `status:deprecated`. Keep this in sync with
+- **Status:** `status:in-progress`, `status:review`, `status:stable`,
+  `status:deprecated`. (There is no `status:todo` story: a planned component
+  has no story yet — see below.) Keep this in sync with
   [COMPONENT_STATUS.md](./COMPONENT_STATUS.md) — the tag and the tracker
   should never disagree about a component's stage.
 - **Source:** `source-shadcn` (adapted from a shadcn/ui primitive) or
@@ -70,7 +74,7 @@ component is implemented, one source tag:
   column for that component.
 
 Tags are filterable from the sidebar's funnel icon — this is deliberate, so
-"show me everything still `status:todo`" or "show me only `source-shadcn`
+"show me everything still `status:review`" or "show me only `source-shadcn`
 components" is a one-click filter, not a search through this doc.
 
 ## Default `argTypes` and controls
@@ -101,9 +105,7 @@ PR it also warns when a component file changed but none of its story files did.
 
 ## Autodocs
 
-`tags: ['autodocs']` on every component's `meta` once it's implemented (not on
-placeholder-only stories — an autodocs page for a component that's just a
-"coming soon" box is noise). Autodocs pulls the component's TSDoc comments
+`tags: ['autodocs']` on every component's `meta`. Autodocs pulls the component's TSDoc comments
 (see the `/** Is this the principal call to action? */`-style comments in the
 Example `Button.tsx` for the expected density) — write real prop comments,
 not restating the prop name.
@@ -117,19 +119,28 @@ resulting DOM state — this is what `@storybook/addon-vitest` runs as part of
 `apps/storybook`'s component tests. A component with zero interactive
 behavior (a static `Badge`, a `Divider`) doesn't need one.
 
-## The placeholder convention (today's state)
+## Variants and states: one grid, not one story each
 
-Every one of the 76 tracked components currently renders
-`packages/ui/src/components/shared/Placeholder.tsx` instead of a real
-implementation — this is intentional scaffolding, not a mistake to "fix" by
-deleting the story. When a component's real implementation lands:
+Don't add a story per value of one arg (`Ghost`, `Outline`, `Subtle`, …):
+Controls already covers that. A file has a `Default` story (the Controls
+playground) plus, when the component has several visual variants or states,
+one `Variants` / `States` story that shows them side by side with
+`components/shared/VariantGrid.tsx` (story-only, not exported). Give a case
+its own story only when a grid can't show it: it has a `play` function, needs
+its own decorator or layout, or is a distinct composition (a list, a
+controlled demo).
 
-1. Add `<Component>.tsx` (and `.test.tsx`, and `index.ts`) next to the
-   existing `.stories.tsx`.
-2. Rewrite the story to import and render the real component instead of
-   `Placeholder`, with real `argTypes`/variants per the rules above.
-3. Swap `status:todo` → the appropriate status tag, add `tags: ['autodocs']`.
+## Planned components have no story
+
+A component that is only `Planned` in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md)
+has no story — the tracker is the build queue, and Storybook shows only what
+exists. (The earlier "coming soon" `Placeholder` stories were removed.) When a
+component is built:
+
+1. Add `<Component>.tsx`, `.test.tsx`, `.stories.tsx` and `index.ts` together
+   (component-first documentation).
+2. Give the story the status tag and source tag, and `tags: ['autodocs']`.
+3. Add its name to the section's `storySort` array in `preview.tsx`.
 4. Update its row in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md).
 
-Don't leave a mix of "real component, still tagged status:todo" or vice versa
-— the tag, the story content, and the tracker move together.
+The tag, the story and the tracker move together.

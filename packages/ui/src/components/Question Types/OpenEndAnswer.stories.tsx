@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { OpenEndAnswer } from './OpenEndAnswer';
 
 const meta = {
@@ -31,13 +32,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
 
-export const Filled: Story = {
-  args: { defaultValue: 'I stay because the recipes change every week and I never have to plan dinner.' },
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Filled', args: { defaultValue: 'I stay because the recipes change every week and I never have to plan dinner.' } },
+        { name: 'Short limit (140)', args: { maxLength: 140 } },
+        { name: 'Disabled', args: { disabled: true } },
+      ]}
+      render={(a) => (
+        <div className="self-stretch">
+          <OpenEndAnswer {...a} />
+        </div>
+      )}
+    />
+  ),
 };
-
-export const ShortLimit: Story = { args: { maxLength: 140 } };
-
-export const Disabled: Story = { args: { disabled: true } };
 
 export const CountsCharacters: Story = {
   args: { maxLength: 200 },

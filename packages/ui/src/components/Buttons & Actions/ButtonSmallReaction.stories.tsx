@@ -2,6 +2,7 @@ import { Plus } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Button } from './Button';
 
 const meta = {
@@ -27,21 +28,30 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const WithLabel: Story = {
+const renderWithLabel: Story['render'] = ({ children, ...args }) => (
+  <Button {...args}>
+    <Plus size={16} aria-hidden />
+    {children}
+  </Button>
+);
+
+export const Default: Story = { args: { children: 'Outline' }, render: renderWithLabel };
+export const Variants: Story = {
   args: { children: 'Outline' },
   render: ({ children, ...args }) => (
-    <Button {...args}>
-      <Plus size={16} aria-hidden />
-      {children}
-    </Button>
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'With label', args: {} },
+        { name: 'Icon-only', args: { size: 'icon-sm', variant: 'ghost', 'aria-label': 'Add' } },
+        { name: 'Disabled', args: { disabled: true } },
+      ]}
+      render={(a) => (
+        <Button {...a}>
+          <Plus size={16} aria-hidden />
+          {a.size === 'icon-sm' ? null : children}
+        </Button>
+      )}
+    />
   ),
 };
-export const IconOnly: Story = {
-  args: { size: 'icon-sm', 'aria-label': 'Add', variant: 'ghost' },
-  render: (args) => (
-    <Button {...args}>
-      <Plus size={16} aria-hidden />
-    </Button>
-  ),
-};
-export const Disabled: Story = { args: { children: 'Outline', disabled: true } };

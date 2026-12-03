@@ -69,8 +69,8 @@ signals predict the level before anyone reads the component closely.
 - Generic markup built by hand: a styled raw `<button>`, a row, a chip, a list
   of steps.
 - Used in two or more places, or the same pattern exists in another product.
-- Fills a gap the system already plans: one of the `status:todo` placeholder
-  stories (Breadcrumb, Sheet, Popover, ...).
+- Fills a gap the system already plans: a `Planned` row in
+  [COMPONENT_STATUS.md](./COMPONENT_STATUS.md) (Breadcrumb, Sheet, Popover, ...).
 - A product file marked as a local stand-in until a design-system component is
   released.
 - Mostly restyles an existing design-system component through `className`:

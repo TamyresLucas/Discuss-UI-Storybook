@@ -23,6 +23,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {};
 export const AllVariants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
@@ -38,11 +39,6 @@ export const AllVariants: Story = {
     </div>
   ),
 };
-export const Primary: Story = { args: { type: 'primary', children: 'Primary' } };
-export const Secondary: Story = { args: { type: 'secondary' } };
-export const QuestionType: Story = { args: { type: 'question', children: 'Select One' } };
-export const Id: Story = { args: { type: 'id', children: '721347' } };
-export const Count: Story = { args: { type: 'count', children: '3' } };
 export const Interactable: Story = {
   args: { type: 'interactable' },
   play: async ({ args, canvasElement }) => {
@@ -50,4 +46,3 @@ export const Interactable: Story = {
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
 };
-export const InteractableSelected: Story = { args: { type: 'interactable', selected: true } };

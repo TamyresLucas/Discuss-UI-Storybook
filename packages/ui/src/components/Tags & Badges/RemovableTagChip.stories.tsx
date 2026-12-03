@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { EditableTag } from './EditableTag';
 
 const meta = {
@@ -31,5 +32,17 @@ export const Editable: Story = {
     await expect(args.onRemove).toHaveBeenCalledTimes(1);
   },
 };
-export const Add: Story = { args: { type: 'add', children: 'Recommendation' } };
-export const Multiple: Story = { args: { type: 'multiple', children: '+3 more' } };
+export const Types: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Default', args: { type: 'default', onRemove: undefined } },
+        { name: 'Editable', args: { type: 'editable', children: 'Feedlot Operator' } },
+        { name: 'Add', args: { type: 'add', children: 'Recommendation' } },
+        { name: 'Multiple', args: { type: 'multiple', children: '+3 more' } },
+      ]}
+      render={(a) => <EditableTag {...a} />}
+    />
+  ),
+};

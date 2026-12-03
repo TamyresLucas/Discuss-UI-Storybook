@@ -11,8 +11,8 @@ screen-reader testing requirement in
 [ACCESSIBILITY_GUIDELINES.md](./ACCESSIBILITY_GUIDELINES.md), not just
 automated a11y checks.
 
-**Current summary:** 40 / 76 components at `Planned` (story scaffolded with
-the shared `Placeholder`, no implementation yet). 0 `In Progress`, 36
+**Current summary:** 40 / 76 components at `Planned` (not built yet, and no
+story until it is — see [STORYBOOK_RULES.md](./STORYBOOK_RULES.md)). 0 `In Progress`, 36
 `Review` (the Button family, Badge, ID Badge, Count Badge, Toggle (Switch), Label, Text Input, Checkbox,
 Radio Group, Search Bar, Textarea, Select (Dropdown), Slider, Form, Tab
 Navigation, Tab Item, Progress, Tag (Status Badge), Removable Tag (Chip), Table, Table Header Row, Table Row, Pagination, Dialog (Modal), Dropdown Menu, Tooltip, Toast (Sonner), User Message Bubble, AI Response Container, Chat Input, AI Mini Avatar, Timestamp —

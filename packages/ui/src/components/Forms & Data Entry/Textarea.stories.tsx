@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Textarea } from './Textarea';
 
 const meta = {
@@ -31,13 +32,28 @@ export const Default: Story = {
     await expect(textarea).toHaveValue('Line one\nLine two');
   },
 };
-export const Disabled: Story = { args: { disabled: true } };
-
 const field = { label: 'Description', description: 'Add a short description', 'aria-label': undefined, placeholder: 'Enter a description...' };
 const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.';
-export const WithLabel: Story = { args: field };
-export const Filled: Story = { args: { ...field, defaultValue: lorem } };
-export const Success: Story = { args: { ...field, defaultValue: lorem, status: 'success', message: 'Add a short description' } };
-export const Error: Story = {
-  args: { ...field, defaultValue: 'Lorem ipsum dolor sit amet, consect', status: 'error', message: 'Enter a valid description' },
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Disabled', args: { disabled: true } },
+        { name: 'With label', args: field },
+        { name: 'Filled', args: { ...field, defaultValue: lorem } },
+        { name: 'Success', args: { ...field, defaultValue: lorem, status: 'success', message: 'Add a short description' } },
+        {
+          name: 'Error',
+          args: { ...field, defaultValue: 'Lorem ipsum dolor sit amet, consect', status: 'error', message: 'Enter a valid description' },
+        },
+      ]}
+      render={(a) => (
+        <div className="self-stretch">
+          <Textarea {...a} />
+        </div>
+      )}
+    />
+  ),
 };

@@ -25,11 +25,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutral: Story = { args: { variant: 'neutral' } };
 export const Default: Story = { args: { variant: 'default' } };
-export const Success: Story = { args: { variant: 'success' } };
-export const Warning: Story = { args: { variant: 'warning' } };
-export const Destructive: Story = { args: { variant: 'destructive' } };
 
 export const AllSystemTags: Story = {
   render: () => (

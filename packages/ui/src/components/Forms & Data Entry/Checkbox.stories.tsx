@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Checkbox, CheckboxField } from './Checkbox';
 
 const meta = {
@@ -33,10 +34,19 @@ export const Default: Story = {
     await expect(args.onCheckedChange).toHaveBeenCalledWith(true);
   },
 };
-export const CheckedByDefault: Story = { args: { defaultChecked: true } };
-export const Disabled: Story = { args: { disabled: true } };
-
-export const Indeterminate: Story = { args: { checked: 'indeterminate' } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Checked', args: { defaultChecked: true } },
+        { name: 'Disabled', args: { disabled: true } },
+        { name: 'Indeterminate', args: { checked: 'indeterminate' } },
+      ]}
+      render={(a) => <Checkbox {...a} />}
+    />
+  ),
+};
 export const WithLabel: Story = {
   render: () => <CheckboxField label="Accept terms and conditions" />,
 };

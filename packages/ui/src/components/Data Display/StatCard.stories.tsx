@@ -1,6 +1,7 @@
 import { Warning } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { StatCard } from './StatCard';
 
 const meta = {
@@ -18,15 +19,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Warning_: Story = {
-  name: 'Warning',
-  args: { variant: 'warning', value: '38', icon: <Warning size={24} className="text-warning-soft-foreground" /> },
+/** `warning` tints the card yellow; `success` / `destructive` / `subtle` are tinted cards with no border, for stats on a white panel; `caption` adds small text under the value saying what it refers to. */
+export const Variants: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Warning', args: { variant: 'warning', value: '38', icon: <Warning size={24} className="text-warning-soft-foreground" /> } },
+        { name: 'Success', args: { variant: 'success', label: 'Issues', value: 'None' } },
+        { name: 'Destructive', args: { variant: 'destructive', label: 'Issues', value: '3' } },
+        { name: 'Subtle', args: { variant: 'subtle' } },
+        { name: 'With caption', args: { variant: 'subtle', label: 'Questions', value: '16', caption: '11 open-ended · 5 closed-ended' } },
+      ]}
+      render={(a) => <StatCard {...a} />}
+    />
+  ),
 };
-
-/** A tinted card with no border, for stats on a white panel. */
-export const Success: Story = { args: { variant: 'success', label: 'Issues', value: 'None' } };
-export const Destructive: Story = { args: { variant: 'destructive', label: 'Issues', value: '3' } };
-export const Subtle: Story = { args: { variant: 'subtle' } };
-
-/** Small text under the value says what it refers to. */
-export const WithCaption: Story = { args: { variant: 'subtle', label: 'Questions', value: '16', caption: '11 open-ended · 5 closed-ended' } };

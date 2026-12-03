@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { AskAiInput } from './ChatInput';
 
 const meta = {
@@ -29,13 +30,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Empty: Story = {};
+export const Default: Story = {};
 
-export const Filled: Story = { args: { defaultValue: 'Make it shorter' } };
-
-export const CustomPlaceholder: Story = { args: { placeholder: 'What should change?' } };
-
-export const Disabled: Story = { args: { disabled: true } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Empty', args: {} },
+        { name: 'Filled', args: { defaultValue: 'Make it shorter' } },
+        { name: 'Custom placeholder', args: { placeholder: 'What should change?' } },
+        { name: 'Disabled', args: { disabled: true } },
+      ]}
+      render={(a) => <AskAiInput {...a} />}
+    />
+  ),
+};
 
 export const Submits: Story = {
   play: async ({ args, canvasElement }) => {
