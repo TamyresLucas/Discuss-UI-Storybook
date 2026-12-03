@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.43.1
+
+### Patch Changes
+
+- [#165](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/165) [`12d48dc`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/12d48dce84bee02ffe7dcd56f07c24788457ff72) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `QuoteChip` now sits on the page background colour (`bg-background`) instead of the secondary purple, so a quote above the `ChatInput` text reads as neutral context rather than a highlighted element.
+
 ## 0.43.0
 
 ### Minor Changes
