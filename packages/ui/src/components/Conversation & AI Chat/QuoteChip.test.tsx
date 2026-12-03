@@ -14,6 +14,12 @@ describe('QuoteChip', () => {
     expect(text).toHaveAttribute('title', 'How often do you cook at home?');
   });
 
+  it('sits on the page background colour, not the secondary (purple) one', () => {
+    const { container } = render(<QuoteChip quote="Q1" />);
+    expect(container.firstChild).toHaveClass('bg-background');
+    expect(container.firstChild).not.toHaveClass('bg-secondary');
+  });
+
   it('shows the "With reply" tag only when there is a comment', () => {
     const { rerender } = render(<QuoteChip quote="Q1" />);
     expect(screen.queryByText('With reply')).not.toBeInTheDocument();
