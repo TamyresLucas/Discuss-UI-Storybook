@@ -19,6 +19,25 @@ function renderWithTrigger(onSubmit = vi.fn(), onOpenChange = vi.fn()) {
 }
 
 describe('SelectionComment', () => {
+  it('with requireComment, keeps Send disabled until a comment is typed and sends it trimmed', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(
+      <SelectionComment onSubmit={onSubmit} requireComment>
+        <Button>Ask AI</Button>
+      </SelectionComment>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }));
+    const send = await screen.findByRole('button', { name: 'Send' });
+    expect(send).toBeDisabled();
+    await user.keyboard('{Enter}');
+    expect(onSubmit).not.toHaveBeenCalled();
+    await user.type(screen.getByRole('textbox', { name: 'Comment' }), '  Shorter  ');
+    expect(send).toBeEnabled();
+    await user.click(send);
+    expect(onSubmit).toHaveBeenCalledWith('Shorter');
+  });
+
   it('opens from its trigger with the comment field focused', async () => {
     const user = userEvent.setup();
     renderWithTrigger();

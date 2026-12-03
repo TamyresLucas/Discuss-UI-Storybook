@@ -14,6 +14,11 @@ export interface SelectionCommentProps {
   /** Called with the comment (may be empty) when the user presses send or Enter. The popover then closes. */
   onSubmit: (comment: string) => void;
   /**
+   * Send stays disabled (outlined, as `ChatInput`'s send) until a comment is typed, and `onSubmit` gets the trimmed comment.
+   * Off by default: an empty comment can be sent.
+   */
+  requireComment?: boolean;
+  /**
    * Where to anchor when there is no trigger element, e.g. a text selection:
    * `() => window.getSelection()!.getRangeAt(0).getBoundingClientRect()`.
    * A function is read each time the popover positions itself.
@@ -43,6 +48,7 @@ export function SelectionComment({
   defaultOpen = false,
   onOpenChange,
   onSubmit,
+  requireComment = false,
   anchorRect,
   children,
   placeholder = 'Add a comment',
@@ -56,6 +62,7 @@ export function SelectionComment({
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
   const [comment, setComment] = React.useState('');
   const open = openProp ?? internalOpen;
+  const blocked = requireComment && comment.trim() === '';
   const rectRef = React.useRef(anchorRect);
   React.useLayoutEffect(() => {
     rectRef.current = anchorRect;
@@ -92,7 +99,8 @@ export function SelectionComment({
             className="flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface py-1 pr-1 pl-3 focus-within:border-input-accent"
             onSubmit={(event) => {
               event.preventDefault();
-              onSubmit(comment);
+              if (blocked) return;
+              onSubmit(requireComment ? comment.trim() : comment);
               setOpen(false);
             }}
           >
@@ -103,7 +111,14 @@ export function SelectionComment({
               onChange={(event) => setComment(event.target.value)}
               className="min-w-0 flex-1 bg-transparent text-body-small text-surface-foreground outline-none placeholder:text-muted-foreground"
             />
-            <Button type="submit" variant="default" size="icon-sm" aria-label={sendLabel} className="rounded-full">
+            <Button
+              type="submit"
+              variant={blocked ? 'outline' : 'default'}
+              size="icon-sm"
+              aria-label={sendLabel}
+              disabled={blocked}
+              className={cn('rounded-full', blocked && 'disabled:opacity-100 disabled:border-border disabled:text-muted-foreground')}
+            >
               <ArrowUp size={14} aria-hidden />
             </Button>
           </form>

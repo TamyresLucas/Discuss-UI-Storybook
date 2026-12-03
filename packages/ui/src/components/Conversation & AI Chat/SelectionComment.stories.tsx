@@ -83,3 +83,9 @@ export const Open: Story = {
   args: { open: true, anchorRect: { x: 200, y: 120, top: 120, left: 200, right: 320, bottom: 140, width: 120, height: 20 } },
   render: (args) => <div className="h-40 w-120"><SelectionComment {...args} /></div>,
 };
+
+/** `requireComment`: Send stays disabled (outlined) until a comment is typed, and the comment is sent trimmed. */
+export const RequireComment: Story = {
+  args: { open: true, requireComment: true, anchorRect: { x: 200, y: 120, top: 120, left: 200, right: 320, bottom: 140, width: 120, height: 20 } },
+  render: (args) => <div className="h-40 w-120"><SelectionComment {...args} /></div>,
+};
