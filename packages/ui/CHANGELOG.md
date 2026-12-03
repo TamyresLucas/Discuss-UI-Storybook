@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.44.0
+
+### Minor Changes
+
+- [#167](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/167) [`292d2b5`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/292d2b5e7cf7b5625429fbab9f65719d64ba0f26) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `SelectionComment` gets an optional `requireComment` prop: Send stays disabled, outlined like `ChatInput`'s send, until a comment is typed, and `onSubmit` receives the trimmed comment. Without it nothing changes: an empty comment can still be sent.
+
 ## 0.43.1
 
 ### Patch Changes
