@@ -37,9 +37,10 @@ proposal check (is it worth building?); the last three are checked on the PR
    a new one, or show that the new one clearly replaces it.
 
 **On the PR**
-4. **Designed.** There is a Figma design for it (components here cite their
-   Figma source). Without one it stays `status:in-progress` and is reviewed by
-   a designer before it moves to `status:review`.
+4. **Reviewable design.** Figma is optional: components are often designed
+   directly in code. The Storybook page is the design to review; if a Figma
+   design exists, cite it in the component's comment and the PR. A missing
+   Figma file never blocks a PR, a merge or a release.
 5. **Consistent and general.** It reuses tokens and existing components
    ([COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md),
    [DESIGN_TOKENS.md](./DESIGN_TOKENS.md)), and its API is cut down to what is
