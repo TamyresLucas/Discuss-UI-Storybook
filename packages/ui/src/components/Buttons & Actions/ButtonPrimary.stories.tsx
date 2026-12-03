@@ -2,6 +2,7 @@ import { Plus } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Button } from './Button';
 
 const meta = {
@@ -43,11 +44,25 @@ export const Default: Story = {
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
 };
-export const Destructive: Story = {
-  args: { children: 'Destructive', variant: 'destructive' },
-  render: Default.render,
+export const Variants: Story = {
+  args: { children: 'New activity' },
+  render: ({ children, ...args }) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Primary', args: { variant: 'default' } },
+        { name: 'Destructive', args: { variant: 'destructive' } },
+        { name: 'Link', args: { variant: 'link' } },
+      ]}
+      render={(a) => (
+        <Button {...a}>
+          {a.variant !== 'link' && <Plus size={16} aria-hidden />}
+          {children}
+        </Button>
+      )}
+    />
+  ),
 };
-export const Link: Story = { args: { children: 'Link', variant: 'link' } };
 export const Disabled: Story = {
   args: { children: 'New activity', disabled: true },
   render: Default.render,

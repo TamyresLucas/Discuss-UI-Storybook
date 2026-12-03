@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Switch } from './Switch';
 
 const meta = {
@@ -31,6 +32,16 @@ export const Default: Story = {
     await expect(args.onCheckedChange).toHaveBeenCalledWith(true);
   },
 };
-export const CheckedByDefault: Story = { args: { defaultChecked: true } };
-export const Disabled: Story = { args: { disabled: true } };
-export const CheckedDisabled: Story = { args: { defaultChecked: true, disabled: true } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Checked', args: { defaultChecked: true } },
+        { name: 'Disabled', args: { disabled: true } },
+        { name: 'Checked disabled', args: { defaultChecked: true, disabled: true } },
+      ]}
+      render={(a) => <Switch {...a} />}
+    />
+  ),
+};

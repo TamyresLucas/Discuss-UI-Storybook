@@ -2,6 +2,7 @@ import { Plus } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Button } from './Button';
 
 const meta = {
@@ -34,7 +35,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Subtle: Story = { args: { children: 'Subtle' } };
-export const Outline: Story = { args: { children: 'Outline', variant: 'outline' } };
-export const Ghost: Story = { args: { children: 'Ghost', variant: 'ghost' } };
-export const OutlineDisabled: Story = { args: { children: 'Outline', variant: 'outline', disabled: true } };
+export const Default: Story = { args: { children: 'Subtle' } };
+export const Variants: Story = {
+  args: { children: 'Label' },
+  render: ({ children, ...args }) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Subtle', args: { variant: 'subtle' } },
+        { name: 'Outline', args: { variant: 'outline' } },
+        { name: 'Ghost', args: { variant: 'ghost' } },
+        { name: 'Outline disabled', args: { variant: 'outline', disabled: true } },
+      ]}
+      render={(a) => (
+        <Button {...a}>
+          <Plus size={16} aria-hidden />
+          {children}
+        </Button>
+      )}
+    />
+  ),
+};

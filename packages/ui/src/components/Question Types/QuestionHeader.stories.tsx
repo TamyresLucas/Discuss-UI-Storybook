@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
 import { Button } from '../Buttons & Actions/Button';
+import { VariantGrid } from '../shared/VariantGrid';
 import { QuestionHeader } from './QuestionHeader';
 
 const title = 'Which of the following best describes your primary role?';
@@ -28,9 +29,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Required: Story = { args: { required: true } };
-export const WithError: Story = { args: { required: true, error: true } };
-export const WithCustomError: Story = { args: { required: true, error: 'Please choose at least two options.' } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      direction="column"
+      variants={[
+        { name: 'Required', args: { required: true } },
+        { name: 'With error', args: { required: true, error: true } },
+        { name: 'With custom error', args: { required: true, error: 'Please choose at least two options.' } },
+      ]}
+      render={(a) => (
+        <div className="w-full">
+          <QuestionHeader {...a} />
+        </div>
+      )}
+    />
+  ),
+};
 
 function EditorHeader() {
   const [text, setText] = React.useState(title);

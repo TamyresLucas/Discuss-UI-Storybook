@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { QuestionNumberTag } from './QuestionNumberTag';
 
 const meta = {
@@ -22,6 +23,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Active: Story = { args: { active: true } };
-export const WithType: Story = { args: { questionType: 'open-end' } };
-export const NotMovable: Story = { args: { number: 12, showDragHandle: false } };
+export const Variants: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Active', args: { active: true } },
+        { name: 'With type', args: { questionType: 'open-end' } },
+        { name: 'Not movable', args: { number: 12, showDragHandle: false } },
+      ]}
+      render={(a) => <QuestionNumberTag {...a} />}
+    />
+  ),
+};

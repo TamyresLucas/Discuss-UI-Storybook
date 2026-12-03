@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { AIMiniAvatar } from './AIMiniAvatar';
 
 const meta = {
@@ -21,7 +22,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Idle: Story = { args: { status: 'idle' } };
-export const Thinking: Story = { args: { status: 'thinking' } };
-export const Executing: Story = { args: { status: 'executing' } };
-export const WorkingOnIt: Story = { args: { status: 'working', elapsed: '45 s' } };
+export const Default: Story = {};
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Idle', args: { status: 'idle' } },
+        { name: 'Thinking', args: { status: 'thinking' } },
+        { name: 'Executing', args: { status: 'executing' } },
+        { name: 'Working on it', args: { status: 'working', elapsed: '45 s' } },
+      ]}
+      render={(a) => <AIMiniAvatar {...a} />}
+    />
+  ),
+};

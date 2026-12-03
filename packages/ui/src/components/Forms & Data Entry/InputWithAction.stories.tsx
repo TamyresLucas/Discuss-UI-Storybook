@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { EditableTag } from '../Tags & Badges/EditableTag';
 import { InputWithAction } from './InputWithAction';
 
@@ -48,6 +49,21 @@ export const Default: Story = {
     await expect(args.onAction).toHaveBeenCalledTimes(1);
   },
 };
-export const WithSupportText: Story = { args: { description: 'Support text' } };
-export const WithTags: Story = { args: { tags } };
-export const Error: Story = { args: { tags, status: 'error', message: 'Error message' } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'With support text', args: { description: 'Support text' } },
+        { name: 'With tags', args: { tags } },
+        { name: 'Error', args: { tags, status: 'error', message: 'Error message' } },
+      ]}
+      render={(a) => (
+        <div className="self-stretch">
+          <InputWithAction {...a} />
+        </div>
+      )}
+    />
+  ),
+};

@@ -147,18 +147,6 @@ const preview: Preview = {
             'Chat Choices',
             'File Attachment',
           ],
-          'Files & Documents',
-          ['Overview', 'File List Item', 'Storage Info'],
-          'Layout & Structure',
-          [
-            'Overview',
-            'Page Header',
-            'Section Header',
-            'Card Container',
-            'Divider (Separator)',
-            'Accordion',
-            'Resizable',
-          ],
           'Utility',
           [
             'Overview',

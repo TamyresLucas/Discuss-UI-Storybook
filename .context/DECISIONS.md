@@ -229,7 +229,10 @@ name" — that question gets settled once, at scaffold time.
 upfront scaffold (rejected — leads to inconsistent section/naming decisions
 made ad hoc, and no visibility into total scope or progress).
 
-**Status:** Settled, currently in effect — 76/76 at `Planned`.
+**Status:** Superseded (2026-12-03). Once the taxonomy was fixed, the
+remaining placeholder stories were removed: they were empty sidebar entries.
+Planned components now live only in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md)
+and get a story when they are built.
 
 ---
 

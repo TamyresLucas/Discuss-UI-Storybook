@@ -2,6 +2,7 @@ import { VideoCamera } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { StimulusCard } from './StimulusCard';
 
 // A 1x1 PNG so the "with image" story works offline; the thumbnail crops any image to fill.
@@ -40,13 +41,26 @@ type Story = StoryObj<typeof meta>;
 /** No thumbnail yet: the image icon on a neutral fill. */
 export const Default: Story = {};
 
-export const WithImage: Story = { args: { thumbnail: sampleImage, thumbnailAlt: 'Meal kit box' } };
-
-/** For a video, pass its own icon (or a frame as `thumbnail`). */
-export const Video: Story = { args: { icon: <VideoCamera size={24} aria-hidden />, caption: 'Watch this video' } };
-
-/** The stimulus could not be loaded: broken-image icon on the destructive soft fill. */
-export const ErrorState: Story = { args: { status: 'error' } };
+/** With an image; a video passes its own icon (or a frame as `thumbnail`); `status="error"` (could not load) shows the broken-image icon on the destructive soft fill; without `onRemove` there is no trash button. */
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      direction="column"
+      variants={[
+        { name: 'With image', args: { thumbnail: sampleImage, thumbnailAlt: 'Meal kit box' } },
+        { name: 'Video', args: { icon: <VideoCamera size={24} aria-hidden />, caption: 'Watch this video' } },
+        { name: 'Error', args: { status: 'error' } },
+        { name: 'Read-only', args: { onRemove: undefined } },
+      ]}
+      render={(a) => (
+        <div className="w-full">
+          <StimulusCard {...a} />
+        </div>
+      )}
+    />
+  ),
+};
 
 function Editable() {
   const [caption, setCaption] = React.useState('Look at this image');
@@ -55,5 +69,3 @@ function Editable() {
 
 /** `onCaptionChange` turns the caption into an inline editor: click it, type, Enter saves. `maxLength` adds the limit; the "n/2000 characters" counter shows only when the caption is over it (turn it off with `showCounter={false}`). */
 export const EditableCaption: Story = { render: () => <Editable /> };
-
-export const ReadOnly: Story = { args: { onRemove: undefined } };

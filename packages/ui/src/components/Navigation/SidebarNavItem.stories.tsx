@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { House, PencilRuler } from '@phosphor-icons/react';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { SidebarNavItem } from './SidebarNavItem';
 
 const meta = {
@@ -16,14 +17,29 @@ const meta = {
     },
   },
   tags: ['autodocs', 'status:done', 'source-custom'],
-  decorators: [(Story) => <ul className="w-54"><Story /></ul>],
   args: { icon: <House />, label: 'Overview' },
 } satisfies Meta<typeof SidebarNavItem>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-export const Selected: Story = { args: { selected: true, icon: <House weight="fill" /> } };
-export const Expandable: Story = { args: { icon: <PencilRuler />, label: 'Research Design', expandable: true } };
-export const Expanded: Story = { args: { icon: <PencilRuler />, label: 'Research Design', expandable: true, expanded: true } };
+export const Default: Story = {
+  decorators: [(Story) => <ul className="w-54"><Story /></ul>],
+};
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      variants={[
+        { name: 'Selected', args: { selected: true, icon: <House weight="fill" /> } },
+        { name: 'Expandable', args: { icon: <PencilRuler />, label: 'Research Design', expandable: true } },
+        { name: 'Expanded', args: { icon: <PencilRuler />, label: 'Research Design', expandable: true, expanded: true } },
+      ]}
+      render={(a) => (
+        <ul className="w-54">
+          <SidebarNavItem {...a} />
+        </ul>
+      )}
+    />
+  ),
+};

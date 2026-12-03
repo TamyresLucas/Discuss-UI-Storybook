@@ -2,6 +2,7 @@ import { VideoCamera } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { FileUploadItem, FileUploadZone } from './FileUpload';
 
 const meta = {
@@ -25,9 +26,25 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Uploading: Story = { args: { status: 'uploading', progress: 44, timeLeft: '2 seconds left' } };
-export const Complete: Story = { args: { status: 'complete' } };
-export const Error: Story = { args: { status: 'error' } };
+export const Default: Story = { args: { status: 'uploading', progress: 44, timeLeft: '2 seconds left' } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Uploading', args: { status: 'uploading', progress: 44, timeLeft: '2 seconds left' } },
+        { name: 'Complete', args: { status: 'complete' } },
+        { name: 'Error', args: { status: 'error' } },
+      ]}
+      render={(a) => (
+        <div className="self-stretch">
+          <FileUploadItem {...a} />
+        </div>
+      )}
+    />
+  ),
+};
 
 function Zone() {
   const [files, setFiles] = React.useState<File[]>([]);

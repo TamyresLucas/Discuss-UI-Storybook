@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { InlineEdit } from './InlineEdit';
 
 const meta = {
@@ -34,7 +35,21 @@ export const Default: Story = {
     await expect(canvas.getByRole('button')).toHaveTextContent('Renamed');
   },
 };
-export const Empty: Story = { args: { defaultValue: '', placeholder: 'Add a title' } };
+/** Empty, heading-sized and disabled fields side by side. */
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Empty', args: { defaultValue: '', placeholder: 'Add a title' } },
+        { name: 'Heading', args: { textClassName: 'text-heading-h4', 'aria-label': 'Section title', defaultValue: 'Target Audience' } },
+        { name: 'Disabled', args: { disabled: true } },
+      ]}
+      render={(a) => <InlineEdit {...a} />}
+    />
+  ),
+};
 /** Longer text: no pencil, and the text fills the full width of the box. */
 export const Multiline: Story = {
   args: {
@@ -45,34 +60,48 @@ export const Multiline: Story = {
   },
 };
 const questionText = 'Which of the following best describes your primary role?';
-/** Question text: square corners and a bottom border on hover. */
+const questionArgs = {
+  variant: 'question',
+  multiline: true,
+  'aria-label': 'Question title',
+  defaultValue: questionText,
+  textClassName: 'text-heading-h4',
+  className: 'w-120',
+} satisfies Story['args'];
+/** Question text: square corners and a bottom border on hover; the border stays while the question is selected. */
 export const Question: Story = {
-  args: { variant: 'question', multiline: true, 'aria-label': 'Question title', defaultValue: questionText, textClassName: 'text-heading-h4', className: 'w-120' },
+  args: questionArgs,
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Default', args: {} },
+        { name: 'Selected', args: { selected: true } },
+        { name: 'Empty', args: { defaultValue: '', placeholder: 'Click to write the question text' } },
+      ]}
+      render={(a) => <InlineEdit {...a} />}
+    />
+  ),
 };
 /** A recommendation about specific words (wording that could be clearer): a warning underline, and a card that says why above Dismiss and Apply. A typo mark keeps the destructive underline and a card without a message. */
 export const WarningMark: Story = {
   args: {
-    ...Question.args,
+    ...questionArgs,
     defaultValue: 'Overall, how satisfied are you with our product/service?',
     marks: [{ start: 36, end: 55, tone: 'warning', message: 'Asks about two things at once, so answers can’t be told apart. Name the one you mean.', suggestions: ['our subscription box'] }],
     onMarkApply: fn(),
     onMarkDismiss: fn(),
   },
 };
-/** The bottom border stays while the question is selected. */
-export const QuestionSelected: Story = { args: { ...Question.args, selected: true } };
 /** `editing` opens the field from outside, as when a question card is selected: the text is ready to edit without a second click. */
 export const OpenedByParent: Story = {
-  args: { ...Question.args, selected: true, editing: true },
+  args: { ...questionArgs, selected: true, editing: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('textbox')).toHaveFocus();
   },
 };
-export const QuestionEmpty: Story = {
-  args: { ...Question.args, defaultValue: '', placeholder: 'Click to write the question text' },
-};
-export const Heading: Story = { args: { textClassName: 'text-heading-h4', 'aria-label': 'Section title', defaultValue: 'Target Audience' } };
 /** A longer text with a length range: leaving it too short (or empty) is refused with a message instead of saved. The allowed length and the live count show only while the text is too short or too long. */
 export const Validated: Story = {
   args: {
@@ -85,7 +114,6 @@ export const Validated: Story = {
     defaultValue: 'Understand why subscribers stay with the service.',
   },
 };
-export const Disabled: Story = { args: { disabled: true } };
 function ControlledExample(args: React.ComponentProps<typeof InlineEdit>) {
   const [value, setValue] = React.useState('Controlled value');
   return (

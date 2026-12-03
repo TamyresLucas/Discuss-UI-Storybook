@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { VariantGrid } from '../shared/VariantGrid';
 import { Input } from './Input';
 
 const meta = {
@@ -34,14 +35,24 @@ export const Default: Story = {
     await expect(input).toHaveValue('hello@discuss.io');
   },
 };
-export const Disabled: Story = { args: { disabled: true } };
-
 const field = { label: 'Email', description: 'Enter your email address', 'aria-label': undefined, placeholder: 'Email address' };
-export const WithLabel: Story = { args: field };
-export const Filled: Story = { args: { ...field, defaultValue: 'pietro@email.com' } };
-export const Success: Story = {
-  args: { ...field, defaultValue: 'pietro@email.com', status: 'success', message: 'Enter your email address' },
-};
-export const Error: Story = {
-  args: { ...field, defaultValue: 'pietro@email', status: 'error', message: 'Enter your email address' },
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      direction="column"
+      args={args}
+      variants={[
+        { name: 'Disabled', args: { disabled: true } },
+        { name: 'With label', args: field },
+        { name: 'Filled', args: { ...field, defaultValue: 'pietro@email.com' } },
+        { name: 'Success', args: { ...field, defaultValue: 'pietro@email.com', status: 'success', message: 'Enter your email address' } },
+        { name: 'Error', args: { ...field, defaultValue: 'pietro@email', status: 'error', message: 'Enter your email address' } },
+      ]}
+      render={(a) => (
+        <div className="self-stretch">
+          <Input {...a} />
+        </div>
+      )}
+    />
+  ),
 };

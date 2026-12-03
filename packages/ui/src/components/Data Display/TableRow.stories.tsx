@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Button } from '../Buttons & Actions/Button';
 import { Checkbox } from '../Forms & Data Entry/Checkbox';
+import { VariantGrid } from '../shared/VariantGrid';
 import { Table, TableBody, TableCell, TableRow, type TableRowProps } from './Table';
 
 interface RowExampleProps extends Pick<TableRowProps, 'selected' | 'className'> {
@@ -62,8 +63,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Hover: Story = { args: { className: 'bg-accent-soft' } };
-export const Selected: Story = { args: { selected: true } };
-export const WithCheckbox: Story = { args: { withCheckbox: true } };
-export const WithCheckboxSelected: Story = { args: { withCheckbox: true, selected: true } };
-export const Striped: Story = { args: { striped: true, withCheckbox: true } };
+export const States: Story = {
+  render: (args) => (
+    <VariantGrid
+      args={args}
+      direction="column"
+      variants={[
+        { name: 'Hover', args: { className: 'bg-accent-soft' } },
+        { name: 'Selected', args: { selected: true } },
+        { name: 'With checkbox', args: { withCheckbox: true } },
+        { name: 'With checkbox, selected', args: { withCheckbox: true, selected: true } },
+        { name: 'Striped', args: { striped: true, withCheckbox: true } },
+      ]}
+      render={(a) => <RowExample {...a} />}
+    />
+  ),
+};
