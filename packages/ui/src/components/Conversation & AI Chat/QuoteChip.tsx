@@ -25,7 +25,7 @@ export const QuoteChip = React.forwardRef<HTMLDivElement, QuoteChipProps>(
     <div
       ref={ref}
       className={cn(
-        'flex w-full min-w-0 items-center gap-2 rounded-md border border-border bg-secondary py-1 pr-1 pl-2.5 text-body-small text-surface-foreground',
+        'flex w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background py-1 pr-1 pl-2.5 text-body-small text-surface-foreground',
         !onRemove && 'pr-2.5',
         className,
       )}
