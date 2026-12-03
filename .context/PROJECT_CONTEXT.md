@@ -62,6 +62,7 @@ touches:
 
 | Task | Read |
 |---|---|
+| Deciding whether a component (or a new variant) belongs here | [CONTRIBUTION_CRITERIA.md](./CONTRIBUTION_CRITERIA.md) |
 | Building/editing a component | [COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md), [DESIGN_TOKENS.md](./DESIGN_TOKENS.md), [ACCESSIBILITY_GUIDELINES.md](./ACCESSIBILITY_GUIDELINES.md) |
 | Adding/changing a token | [DESIGN_TOKENS.md](./DESIGN_TOKENS.md), [ARCHITECTURE.md](./ARCHITECTURE.md) |
 | Writing/updating a story | [STORYBOOK_RULES.md](./STORYBOOK_RULES.md) |

@@ -10,6 +10,7 @@ Before touching anything under `packages/ui` or `packages/tokens`, read:
 
 - [.context/PROJECT_CONTEXT.md](.context/PROJECT_CONTEXT.md) — who consumes this system, what it deliberately is not, and how to route a task to the right doc below.
 - [.context/DESIGN_TOKENS.md](.context/DESIGN_TOKENS.md) — the token taxonomy and how CSS vars map to Tailwind.
+- [.context/CONTRIBUTION_CRITERIA.md](.context/CONTRIBUTION_CRITERIA.md) — whether a component or variant belongs here at all (component / recipe / snowflake, the checklist, outcomes).
 - [.context/COMPONENT_CONTRACTS.md](.context/COMPONENT_CONTRACTS.md) — the required prop API, file shape, ref/slot rules.
 - [.context/ACCESSIBILITY_GUIDELINES.md](.context/ACCESSIBILITY_GUIDELINES.md) — WCAG target, required ARIA patterns, testing bar.
 - [.context/STORYBOOK_RULES.md](.context/STORYBOOK_RULES.md) — CSF3 conventions, tags, the placeholder-swap workflow.
