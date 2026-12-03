@@ -19,7 +19,7 @@ function Editable(props: Partial<React.ComponentProps<typeof QuestionEditorCard>
 const choices = ['Choice 1', 'Choice 2', 'Choice 3', 'Choice 4'];
 
 const meta = {
-  title: 'Question Types/Question Editor Card',
+  title: 'Patterns/Question Types/Question Editor Card',
   component: QuestionEditorCard,
   parameters: {
     layout: 'padded',

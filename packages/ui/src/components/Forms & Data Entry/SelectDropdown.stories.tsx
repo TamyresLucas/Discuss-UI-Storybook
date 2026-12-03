@@ -7,7 +7,7 @@ import { Field } from './Field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from './Select';
 
 const meta = {
-  title: 'Forms & Data Entry/Select (Dropdown)',
+  title: 'Components/Forms/Select',
   component: Select,
   subcomponents: { SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup },
   parameters: {
@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Full select with dropdown (timezone, language). Compose with `Field` for a label, and pass `icon` to `SelectTrigger` for the leading glyph. Source: shadcn. Figma: Select / Dropdown (22).',
+          'Also called: Dropdown. Full select with dropdown (timezone, language). Compose with `Field` for a label, and pass `icon` to `SelectTrigger` for the leading glyph. Source: shadcn. Figma: Select / Dropdown (22).',
       },
     },
   },

@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { SpacingScale } from '../TokenDocs';
+import { tokensOf } from '../tokens';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+A **4px grid**. Every step is a multiple of 4px, expressed in `rem`, and maps 1:1 to Tailwind's
+spacing utilities: `gap-4` is `--sys-space-4`, `p-1.5` is `--sys-space-1-5`. Density leans toward
+showing more information per screen, but never below the accessible minimum for touch targets
+and text. Why:
+[design.md §2](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/design.md#2-layout-grid--spatial-harmony).
+
+Never use a value off this scale (no `mt-[13px]`). If a layout needs a step that doesn't exist,
+add it to `@discuss-ds/tokens` first.
+
+<SpacingScale tokens={tokensOf('space').filter((t) => t !== '--sys-space-unit')} />

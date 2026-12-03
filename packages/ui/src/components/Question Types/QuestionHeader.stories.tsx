@@ -9,7 +9,7 @@ import { QuestionHeader } from './QuestionHeader';
 const title = 'Which of the following best describes your primary role?';
 
 const meta = {
-  title: 'Question Types/Question Header',
+  title: 'Patterns/Question Types/Question Header',
   component: QuestionHeader,
   parameters: {
     layout: 'centered',

@@ -4,7 +4,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { QuestionNumberTag } from './QuestionNumberTag';
 
 const meta = {
-  title: 'Question Types/Question Number Tag',
+  title: 'Patterns/Question Types/Question Number Tag',
   component: QuestionNumberTag,
   parameters: {
     layout: 'centered',

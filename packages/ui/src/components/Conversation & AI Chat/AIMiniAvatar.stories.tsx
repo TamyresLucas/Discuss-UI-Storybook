@@ -4,7 +4,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { AIMiniAvatar } from './AIMiniAvatar';
 
 const meta = {
-  title: 'Conversation & AI Chat/AI Mini Avatar',
+  title: 'Patterns/AI Chat/AI Mini Avatar',
   component: AIMiniAvatar,
   parameters: {
     layout: 'centered',

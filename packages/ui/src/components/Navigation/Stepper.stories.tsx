@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Step, StepPath, Stepper } from './Stepper';
 
 const meta = {
-  title: 'Navigation/Stepper',
+  title: 'Components/Navigation/Stepper',
   component: Stepper,
   subcomponents: { Step, StepPath },
   parameters: {

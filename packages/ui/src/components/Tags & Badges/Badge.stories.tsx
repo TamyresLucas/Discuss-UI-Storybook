@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { Badge } from './Badge';
 
 const meta = {
-  title: 'Tags & Badges/Badge',
+  title: 'Components/Tags & Badges/Badge',
   component: Badge,
   parameters: {
     layout: 'centered',

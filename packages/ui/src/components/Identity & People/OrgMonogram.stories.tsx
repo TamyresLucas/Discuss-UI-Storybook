@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { OrgMonogram } from './OrgMonogram';
 
 const meta = {
-  title: 'Identity & People/Org Monogram',
+  title: 'Components/Identity/Org Monogram',
   component: OrgMonogram,
   parameters: {
     layout: 'centered',
@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:done', 'source-custom'],
+  tags: ['autodocs', 'status:review', 'source-custom'],
   args: { children: 'D' },
 } satisfies Meta<typeof OrgMonogram>;
 

@@ -5,7 +5,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { OpenEndAnswer } from './OpenEndAnswer';
 
 const meta = {
-  title: 'Question Types/Open End Answer',
+  title: 'Patterns/Question Types/Open End Answer',
   component: OpenEndAnswer,
   parameters: {
     layout: 'centered',

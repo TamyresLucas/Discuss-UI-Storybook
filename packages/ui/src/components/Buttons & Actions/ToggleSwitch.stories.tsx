@@ -5,13 +5,13 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { Switch } from './Switch';
 
 const meta = {
-  title: 'Buttons & Actions/Toggle (Switch)',
+  title: 'Components/Actions/Switch',
   component: Switch,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
-        component: 'On/off toggle with label (Translate, Autotranslate). 44×24 track. Source: shadcn. Figma: Toggle / Switch (17).',
+        component: 'Also called: Toggle (Switch). On/off toggle with label (Translate, Autotranslate). 44×24 track. Source: shadcn. Figma: Toggle / Switch (17).',
       },
     },
   },

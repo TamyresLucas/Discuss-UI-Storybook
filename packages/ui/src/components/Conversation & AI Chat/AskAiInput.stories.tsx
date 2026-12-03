@@ -5,7 +5,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { AskAiInput } from './ChatInput';
 
 const meta = {
-  title: 'Conversation & AI Chat/Ask AI Input',
+  title: 'Patterns/AI Chat/Ask AI Input',
   component: AskAiInput,
   parameters: {
     layout: 'centered',

@@ -6,7 +6,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { InlineEdit } from './InlineEdit';
 
 const meta = {
-  title: 'Forms & Data Entry/Inline Edit',
+  title: 'Components/Forms/Inline Edit',
   component: InlineEdit,
   parameters: {
     layout: 'centered',

@@ -20,7 +20,7 @@ function Demo({ side = 'top', ...content }: Partial<TooltipContentProps>) {
 }
 
 const meta = {
-  title: 'Overlays & Feedback/Tooltip',
+  title: 'Components/Overlays & Feedback/Tooltip',
   component: TooltipContent,
   subcomponents: { Tooltip, TooltipTrigger, TooltipProvider },
   parameters: {

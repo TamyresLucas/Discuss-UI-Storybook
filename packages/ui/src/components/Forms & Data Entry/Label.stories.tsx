@@ -4,7 +4,7 @@ import { Input } from './Input';
 import { Label } from './Label';
 
 const meta = {
-  title: 'Forms & Data Entry/Label',
+  title: 'Components/Forms/Label',
   component: Label,
   parameters: {
     layout: 'centered',

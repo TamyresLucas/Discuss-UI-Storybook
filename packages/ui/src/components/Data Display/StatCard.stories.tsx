@@ -5,7 +5,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { StatCard } from './StatCard';
 
 const meta = {
-  title: 'Data Display/Stat Card',
+  title: 'Components/Data Display/Stat Card',
   component: StatCard,
   parameters: {
     layout: 'centered',

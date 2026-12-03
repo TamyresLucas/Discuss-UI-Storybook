@@ -1,0 +1,54 @@
+import { IconGallery, IconItem, Meta } from '@storybook/addon-docs/blocks';
+import {
+  CaretDown,
+  CaretRight,
+  Check,
+  Copy,
+  DotsSixVertical,
+  DotsThree,
+  MagnifyingGlass,
+  PencilSimple,
+  Plus,
+  ShareNetwork,
+  Sparkle,
+  Trash,
+  Warning,
+  WarningCircle,
+  X,
+} from '@phosphor-icons/react';
+
+export const examples = { CaretDown, CaretRight, Check, Copy, DotsSixVertical, DotsThree, MagnifyingGlass, PencilSimple, Plus, ShareNetwork, Sparkle, Trash, Warning, WarningCircle, X };
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Icons come from [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`), the set the
+Figma library uses. Don't mix in other icon sets or inline SVGs for something Phosphor has.
+
+## Rules
+
+- **Size 16** in buttons, menus, table cells and inline with text (the default almost
+  everywhere). 20 or 24 only for larger standalone icons, such as an empty state.
+- **Regular weight** by default; **fill** marks a selected or active state (a selected nav item,
+  a pressed reaction).
+- **Color follows text.** Icons inherit `currentColor`; set the color on the parent with a role
+  class (`text-muted-foreground`), never on the icon.
+- **Decorative icons are hidden** from assistive technology with `aria-hidden`. An icon-only
+  control (a `Button` with `size="icon"`) must have an `aria-label`.
+
+```tsx
+<Button variant="ghost" size="icon" aria-label="Delete">
+  <Trash size={16} aria-hidden />
+</Button>
+```
+
+## Most used in the library
+
+<IconGallery>
+  {Object.entries(examples).map(([name, Icon]) => (
+    <IconItem key={name} name={name}>
+      <Icon size={24} aria-hidden />
+    </IconItem>
+  ))}
+</IconGallery>

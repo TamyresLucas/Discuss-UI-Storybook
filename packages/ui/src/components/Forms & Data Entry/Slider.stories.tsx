@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { Slider } from './Slider';
 
 const meta = {
-  title: 'Forms & Data Entry/Slider',
+  title: 'Components/Forms/Slider',
   component: Slider,
   parameters: {
     layout: 'centered',

@@ -20,7 +20,7 @@ import {
 } from './DropdownMenu';
 
 const meta = {
-  title: 'Overlays & Feedback/Dropdown Menu',
+  title: 'Components/Overlays & Feedback/Dropdown Menu',
   component: DropdownMenu,
   subcomponents: { DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioItem, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuRadioGroup, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator },
   parameters: {

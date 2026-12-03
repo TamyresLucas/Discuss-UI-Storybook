@@ -5,7 +5,7 @@ import { DatePicker, DateTimePicker } from './DateTimePicker';
 import { TimeItem, TimePicker } from './TimePicker';
 
 const meta = {
-  title: 'Forms & Data Entry/Date & Time Picker',
+  title: 'Components/Forms/Date Time Picker',
   component: DateTimePicker,
   subcomponents: { DatePicker, TimePicker, TimeItem },
   parameters: {

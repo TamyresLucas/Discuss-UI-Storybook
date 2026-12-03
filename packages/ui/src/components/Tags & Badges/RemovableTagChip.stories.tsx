@@ -5,14 +5,14 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { EditableTag } from './EditableTag';
 
 const meta = {
-  title: 'Tags & Badges/Removable Tag (Chip)',
+  title: 'Components/Tags & Badges/Editable Tag',
   component: EditableTag,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          'Compact chip for removable / addable values (Feedlot Operator ×, + Recommendation, +3 more). Source: Custom. Figma: Editable tags (41).',
+          'Also called: Removable Tag, Chip. Compact chip for removable / addable values (Feedlot Operator ×, + Recommendation, +3 more). Source: Custom. Figma: Editable tags (41).',
       },
     },
   },

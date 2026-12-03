@@ -33,7 +33,7 @@ const researchGoal = (
 );
 
 const meta = {
-  title: 'Conversation & AI Chat/AI Response Container',
+  title: 'Patterns/AI Chat/AI Response Container',
   component: AIResponseContainer,
   subcomponents: { TopicCard, TopicActivityRow },
   parameters: {

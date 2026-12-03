@@ -6,7 +6,7 @@ import { Input } from './Input';
 import { NumberInput } from './NumberInput';
 
 const meta = {
-  title: 'Forms & Data Entry/Field',
+  title: 'Components/Forms/Field',
   component: Field,
   parameters: {
     layout: 'centered',

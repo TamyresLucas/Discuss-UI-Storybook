@@ -5,7 +5,7 @@ import { VariantGrid } from '../shared/VariantGrid';
 import { Textarea } from './Textarea';
 
 const meta = {
-  title: 'Forms & Data Entry/Textarea',
+  title: 'Components/Forms/Textarea',
   component: Textarea,
   parameters: {
     layout: 'centered',

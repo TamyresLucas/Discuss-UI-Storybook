@@ -5,7 +5,7 @@ import * as React from 'react';
 import { Calendar } from './Calendar';
 
 const meta = {
-  title: 'Forms & Data Entry/Calendar',
+  title: 'Components/Forms/Calendar',
   component: Calendar,
   parameters: {
     layout: 'centered',
@@ -34,7 +34,9 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /September 10th, 2026/ }));
-    await expect(canvas.getByRole('button', { name: /September 10th, 2026/ })).toHaveAttribute('aria-selected', 'true');
+    // react-day-picker puts `aria-selected` on the day's grid cell, not on its button.
+    const day = canvas.getByRole('button', { name: /September 10th, 2026/ });
+    await expect(day.closest('[role="gridcell"]')).toHaveAttribute('aria-selected', 'true');
   },
 };
 

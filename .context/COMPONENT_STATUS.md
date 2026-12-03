@@ -11,9 +11,9 @@ screen-reader testing requirement in
 [ACCESSIBILITY_GUIDELINES.md](./ACCESSIBILITY_GUIDELINES.md), not just
 automated a11y checks.
 
-**Current summary:** 40 / 76 components at `Planned` (not built yet, and no
-story until it is — see [STORYBOOK_RULES.md](./STORYBOOK_RULES.md)). 0 `In Progress`, 36
-`Review` (the Button family, Badge, ID Badge, Count Badge, Toggle (Switch), Label, Text Input, Checkbox,
+**Current summary:** 36 / 76 components at `Planned` (not built yet, and no
+story until it is — see [STORYBOOK_RULES.md](./STORYBOOK_RULES.md)). 0 `In Progress`, 40
+`Review` (Nav Rail, Project Sidebar, Sidebar Nav Item, Avatar, Org Monogram, the Button family, Badge, ID Badge, Count Badge, Toggle (Switch), Label, Text Input, Checkbox,
 Radio Group, Search Bar, Textarea, Select (Dropdown), Slider, Form, Tab
 Navigation, Tab Item, Progress, Tag (Status Badge), Removable Tag (Chip), Table, Table Header Row, Table Row, Pagination, Dialog (Modal), Dropdown Menu, Tooltip, Toast (Sonner), User Message Bubble, AI Response Container, Chat Input, AI Mini Avatar, Timestamp —
 implemented, passes automated a11y checks, not yet screen-reader tested), 0
@@ -32,14 +32,14 @@ recorded rationale.
 
 ---
 
-## Navigation (12)
+## Components / Navigation (12)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
-| 1 | Org Rail (App Sidebar): `NavRail` | Custom | Done |
+| 1 | Org Rail (App Sidebar): `NavRail` | Custom | Review |
 | 2 | Icon Button | shadcn | Planned |
-| 3 | Project Sidebar | Custom | Planned |
-| 4 | Sidebar Nav Item | Custom | Planned |
+| 3 | Project Sidebar | Custom | Review |
+| 4 | Sidebar Nav Item | Custom | Review |
 | 5 | Project Switcher | Custom | Planned |
 | 6 | Breadcrumb | shadcn | Planned |
 | 7 | Tab Navigation | shadcn | Review |
@@ -49,7 +49,7 @@ recorded rationale.
 | 11 | Sheet | shadcn | Planned |
 | 12 | Scroll Area | shadcn | Planned |
 
-## Buttons & Actions (5)
+## Components / Actions (5)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -59,7 +59,7 @@ recorded rationale.
 | 16 | Button (Small – Reaction) | shadcn | Review |
 | 17 | Toggle (Switch) | shadcn | Review |
 
-## Forms & Data Entry (9)
+## Components / Forms (9)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -73,7 +73,7 @@ recorded rationale.
 | 25 | Form | shadcn | Review |
 | 26 | Slider | shadcn | Review |
 
-## Data Display (13)
+## Components / Data Display (13)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -91,7 +91,7 @@ recorded rationale.
 | 38 | Skeleton | shadcn | Planned |
 | 39 | Aspect Ratio | shadcn | Planned |
 
-## Tags & Badges (5)
+## Components / Tags & Badges (5)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -101,15 +101,15 @@ recorded rationale.
 | 43 | Count Badge (Badge `count` type) | Custom | Review |
 | 44 | Removable Tag (Chip) | Custom | Review |
 
-## Identity & People (3)
+## Components / Identity (3)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
-| 45 | Avatar | shadcn | Planned |
+| 45 | Avatar | shadcn | Review |
 | 46 | Avatar Group | Custom | Planned |
-| 47 | Org Monogram | Custom | Planned |
+| 47 | Org Monogram | Custom | Review |
 
-## Overlays & Feedback (6)
+## Components / Overlays & Feedback (6)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -120,7 +120,7 @@ recorded rationale.
 | 52 | Toast (Sonner) | shadcn | Review |
 | 53 | Alert Dialog | shadcn | Planned |
 
-## Conversation & AI Chat (5)
+## Patterns / AI Chat (5)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -130,14 +130,14 @@ recorded rationale.
 | 57 | AI Mini Avatar | Custom | Review |
 | 58 | Timestamp | Custom | Review |
 
-## Files & Documents (2)
+## Files & Documents — planned, no Storybook section yet (2)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
 | 59 | File List Item | Custom | Planned |
 | 60 | Storage Info | Custom | Planned |
 
-## Layout & Structure (6)
+## Layout & Structure — planned, no Storybook section yet (6)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -148,7 +148,7 @@ recorded rationale.
 | 65 | Accordion | shadcn | Planned |
 | 66 | Resizable | shadcn | Planned |
 
-## Utility (6)
+## Utility — planned; Pagination is under Components / Navigation (6)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -159,7 +159,7 @@ recorded rationale.
 | 71 | Pagination | shadcn | Review |
 | 72 | Skeleton Line | Custom | Planned |
 
-## Research-Specific (4)
+## Patterns / Research (4)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
@@ -169,6 +169,10 @@ recorded rationale.
 | 76 | Project Tags Section | Custom | Planned |
 
 ---
+
+Section headings follow the Storybook sidebar (`Components / …` for the core,
+`Patterns / …` for Discuss-specific); Question Types and the other additions
+listed above are in `Patterns / Question Types`.
 
 ## Updating this file
 

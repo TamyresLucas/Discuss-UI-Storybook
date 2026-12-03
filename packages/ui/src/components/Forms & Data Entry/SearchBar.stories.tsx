@@ -4,7 +4,7 @@ import { expect, userEvent, within } from 'storybook/test';
 import { SearchBar } from './SearchBar';
 
 const meta = {
-  title: 'Forms & Data Entry/Search Bar',
+  title: 'Components/Forms/Search Bar',
   component: SearchBar,
   parameters: {
     layout: 'centered',
