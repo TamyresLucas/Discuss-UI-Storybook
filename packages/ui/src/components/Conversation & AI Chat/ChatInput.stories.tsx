@@ -102,6 +102,17 @@ function MethodChoices() {
   );
 }
 
+export const WithAttach: Story = {
+  args: { onAdd: undefined, onAttach: fn(), attachAriaLabel: 'Attach a file', trailing: undefined },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Attach a file' }));
+    await expect(args.onAttach).toHaveBeenCalled();
+  },
+};
+
+export const WithAttachLabel: Story = { args: { onAdd: undefined, onAttach: fn(), attachLabel: 'Attach a brief', trailing: undefined } };
+
 export const RadioChoices: Story = { render: () => <MethodChoices /> };
 
 export const CheckboxChoices: Story = {

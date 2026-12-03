@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ArrowUp, Plus } from '@phosphor-icons/react';
+import { ArrowUp, Paperclip, Plus } from '@phosphor-icons/react';
 
 import { cn } from '../../lib/utils';
 import { Button } from '../Buttons & Actions/Button';
@@ -25,6 +25,15 @@ export interface ChatInputProps
   /** Called when the add (+) button is pressed. Hides the button when omitted. */
   onAdd?: () => void;
   addLabel?: string;
+  /**
+   * Called when the attach button is pressed: a paperclip with a visible word (`attachLabel`) at the left of the actions row, as tall and
+   * round as Send. Easier to find than the bare add (+) button. Hidden when omitted.
+   */
+  onAttach?: () => void;
+  /** Visible text of the attach button, e.g. "Attach a brief". Default "Attach". */
+  attachLabel?: string;
+  /** Accessible name of the attach button when it should say more than its text, e.g. "Attach a file". Defaults to `attachLabel`. */
+  attachAriaLabel?: string;
   sendLabel?: string;
   disabled?: boolean;
 }
@@ -49,6 +58,9 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
       trailing,
       onAdd,
       addLabel = 'Add',
+      onAttach,
+      attachLabel = 'Attach',
+      attachAriaLabel,
       sendLabel = 'Send',
       disabled,
       ...props
@@ -103,6 +115,20 @@ export const ChatInput = React.forwardRef<HTMLDivElement, ChatInputProps>(
           {onAdd && (
             <Button type="button" variant="ghost" size="icon" aria-label={addLabel} disabled={disabled} onClick={onAdd}>
               <Plus size={16} aria-hidden />
+            </Button>
+          )}
+          {onAttach && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              aria-label={attachAriaLabel}
+              disabled={disabled}
+              onClick={onAttach}
+              className="gap-1.25 rounded-full px-3"
+            >
+              <Paperclip size={20} aria-hidden />
+              {attachLabel}
             </Button>
           )}
           <div className="flex flex-1 items-center justify-end gap-1.5">
