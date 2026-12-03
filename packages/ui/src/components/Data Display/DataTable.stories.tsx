@@ -208,6 +208,8 @@ const narrow = (Story: () => React.ReactElement) => (
 
 /** Stick columns to the start or end edge while the rest scrolls. Pin with `initialState.columnPinning` or `column.pin()`. */
 export const ColumnPinning: Story = {
+  // Known accessibility issue (scrollable-region-focusable): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   name: 'Column Pinning',
   decorators: [narrow],
   args: {
@@ -261,6 +263,8 @@ const filterColumns: DataTableColumnDef<Project>[] = [
 
 /** A filter row under the header. Choose each column's control with `meta.filterVariant`: `text`, `select` or `range`. */
 export const ColumnFiltering: Story = {
+  // Known accessibility issue (empty-table-header): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   name: 'Column Filtering',
   args: {
     columns: filterColumns,
@@ -297,6 +301,8 @@ export const GlobalFiltering: Story = {
 
 /** `select` filters list the values found in the data with a count, and the counts follow the other active filters. */
 export const ColumnFaceting: Story = {
+  // Known accessibility issue (empty-table-header): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   name: 'Column Faceting',
   args: {
     columns: filterColumns,
@@ -484,6 +490,8 @@ const groupedHeaderColumns: DataTableColumnDef<Project>[] = [
 
 /** Multi-level headers: nest `columns` inside a group column definition. */
 export const GroupedHeaders: Story = {
+  // Known accessibility issue (empty-table-header): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   name: 'Grouped Headers',
   args: { columns: groupedHeaderColumns, enableSorting: true, pageSize: 6 },
 };
@@ -586,6 +594,8 @@ function InfiniteExample(args: React.ComponentProps<typeof DataTable<Project>>) 
 
 /** More rows load as the end of the table scrolls into view: `onLoadMore`, `hasMore` and `loadingMore`. */
 export const InfiniteScrolling: Story = {
+  // Known accessibility issue (scrollable-region-focusable): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   name: 'Infinite Scrolling',
   render: (args) => <InfiniteExample {...args} />,
 };

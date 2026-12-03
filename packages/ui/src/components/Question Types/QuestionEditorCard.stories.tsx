@@ -90,6 +90,8 @@ export const Rate: Story = {
 };
 
 export const OpenEnd: Story = {
+  // Known accessibility issue (label-title-only): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <Editable
       active

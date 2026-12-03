@@ -37,3 +37,19 @@ jobs:
         run: pnpm exec changeset status --since=origin/main
       # Builds tokens, ui (type-checked via tsup), Storybook and the playground.
       - run: pnpm build
+
+  # Storybook interaction tests (every story's `play` function) and accessibility checks (axe on every story,
+  # WCAG A/AA; a violation fails unless the story is a listed known issue), in headless Chromium via
+  # @storybook/addon-vitest. Runs beside `check` so neither waits on the other.
+  storybook-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @discuss-ds/storybook exec playwright install --with-deps chromium
+      - run: pnpm --filter @discuss-ds/storybook test

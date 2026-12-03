@@ -137,6 +137,11 @@ resulting DOM state — this is what `@storybook/addon-vitest` runs as part of
 `apps/storybook`'s component tests. A component with zero interactive
 behavior (a static `Badge`, a `Divider`) doesn't need one.
 
+CI runs these on every PR (the `storybook-tests` job in
+`.github/workflows/ci.yml`), together with the accessibility check on every
+story; locally, `pnpm --filter @discuss-ds/storybook test` (first time:
+`pnpm --filter @discuss-ds/storybook exec playwright install chromium`).
+
 ## Variants and states: one grid, not one story each
 
 Don't add a story per value of one arg (`Ghost`, `Outline`, `Subtle`, …):

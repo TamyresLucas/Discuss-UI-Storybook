@@ -6,7 +6,8 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build": "storybook build",
-    "lint": "oxlint .storybook"
+    "lint": "oxlint .storybook",
+    "test": "vitest run --project storybook"
   },
   "dependencies": {
     "@discuss-ds/tokens": "workspace:*",

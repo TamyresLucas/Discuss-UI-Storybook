@@ -114,6 +114,8 @@ function ModeMenu() {
 
 /** `DropdownMenuLabel`: a caption above a group of items. */
 export const WithLabel: Story = {
+  // Known accessibility issue (aria-hidden-focus): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => <ModeMenu />,
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Mode' }));

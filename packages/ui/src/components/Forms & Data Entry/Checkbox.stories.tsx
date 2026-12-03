@@ -59,6 +59,8 @@ export const IndeterminateWithDescription: Story = {
   render: () => <CheckboxField checked="indeterminate" label="Select all" description="Some items are selected." />,
 };
 export const DisabledWithDescription: Story = {
+  // Known accessibility issue (color-contrast): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <CheckboxField disabled defaultChecked label="Accept terms and conditions" description="You agree to our Terms of Service and Privacy Policy." />
   ),

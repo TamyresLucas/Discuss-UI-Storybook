@@ -25,6 +25,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const DateAndTime: Story = {
+  // Known accessibility issue (aria-valid-attr-value, color-contrast): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /September 10th, 2026/ }));
@@ -32,7 +34,11 @@ export const DateAndTime: Story = {
     await expect(args.onApply).toHaveBeenCalledTimes(1);
   },
 };
-export const DateOnly: Story = { args: { showTime: false } };
+export const DateOnly: Story = {
+  // Known accessibility issue (color-contrast): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
+  args: { showTime: false },
+};
 
 export const Trigger: Story = {
   render: () => <DatePicker label="Select date and time" defaultValue={new Date(2026, 8, 23, 11, 30)} />,

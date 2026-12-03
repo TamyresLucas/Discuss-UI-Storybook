@@ -349,6 +349,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => <ProjectsTable />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -380,6 +382,8 @@ export const RowStates: Story = {
 
 /** The header row: plain, with a select-all checkbox, and sortable columns with `aria-sort`. Figma: Table Header Row (28). */
 export const HeaderRowStates: Story = {
+  // Known accessibility issue (scrollable-region-focusable): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <VariantGrid
       args={{} as HeaderRowProps}

@@ -12,11 +12,42 @@ contrast (7:1) where it doesn't conflict with the token palette, since research
 participants and long-form reading are a core use case of this product — but
 AA is the hard gate, AAA is the reach goal.
 
-Storybook's `@storybook/addon-a11y` runs on every story via the `a11y`
-parameter in `apps/storybook/.storybook/preview.tsx` (currently `test: 'todo'`
-— violations surface in the Accessibility panel without failing CI yet). Move
-that to `test: 'error'` once the first batch of real components lands, so a11y
-regressions fail the build instead of just warning.
+Storybook's `@storybook/addon-a11y` runs axe on every story, and the `a11y`
+parameter in `apps/storybook/.storybook/preview.tsx` is `test: 'error'`: a
+violation fails the Storybook tests (`pnpm --filter @discuss-ds/storybook test`),
+which CI runs on every PR (the `storybook-tests` job). The only exceptions are
+the stories under **Known issues** below, which set `parameters: { a11y: { test:
+'todo' } }` with a comment naming the rule. A new story never joins that list:
+fix the violation instead. CI runs the light theme only; check dark too before
+promoting a component (the DesignOps `ds-a11y-review` skill scans both).
+
+### Known issues
+
+Violations that were already there when the check started failing CI
+(2026-12-03). Fixing one means removing the story's `a11y: { test: 'todo' }`
+line and its row here, in the same PR.
+
+| Story | Rule | Likely fix |
+|---|---|---|
+| `components-data-display-data-table--column-faceting` | empty-table-header | component: a header cell with no text (selection or action column) needs visually hidden text |
+| `components-data-display-data-table--column-filtering` | empty-table-header | component: a header cell with no text (selection or action column) needs visually hidden text |
+| `components-data-display-data-table--column-pinning` | scrollable-region-focusable | component: the scroll container needs `tabIndex={0}` and a label |
+| `components-data-display-data-table--grouped-headers` | empty-table-header | component: a header cell with no text (selection or action column) needs visually hidden text |
+| `components-data-display-data-table--infinite-scrolling` | scrollable-region-focusable | component: the scroll container needs `tabIndex={0}` and a label |
+| `components-data-display-table--default` | aria-valid-attr-value | story or component: a tab trigger's `aria-controls` points at a panel the story doesn't render |
+| `components-data-display-table--header-row-states` | scrollable-region-focusable | component: the scroll container needs `tabIndex={0}` and a label |
+| `components-forms-calendar--default` | color-contrast | token pair: muted caption/description text on white is about 2.2–2.3:1 (needs 4.5:1) |
+| `components-forms-checkbox--disabled-with-description` | color-contrast | token pair: muted caption/description text on white is about 2.2–2.3:1 (needs 4.5:1) |
+| `components-forms-date-time-picker--date-and-time` | aria-valid-attr-value, color-contrast | story or component: a tab trigger's `aria-controls` points at a panel the story doesn't render; token pair: muted caption/description text on white is about 2.2–2.3:1 (needs 4.5:1) |
+| `components-forms-date-time-picker--date-only` | color-contrast | token pair: muted caption/description text on white is about 2.2–2.3:1 (needs 4.5:1) |
+| `components-forms-inline-edit--warning-mark` | nested-interactive | component: the warning mark is a control inside the edit button |
+| `components-forms-radio-group--with-descriptions` | color-contrast | token pair: muted caption/description text on white is about 2.2–2.3:1 (needs 4.5:1) |
+| `components-navigation-tab-navigation--item-states` | aria-valid-attr-value | story or component: a tab trigger's `aria-controls` points at a panel the story doesn't render |
+| `components-navigation-tab-navigation--mode-toggle` | aria-valid-attr-value | story or component: a tab trigger's `aria-controls` points at a panel the story doesn't render |
+| `components-navigation-tab-navigation--table-filter` | aria-valid-attr-value | story or component: a tab trigger's `aria-controls` points at a panel the story doesn't render |
+| `components-navigation-tab-navigation--underline` | aria-valid-attr-value | story or component: a tab trigger's `aria-controls` points at a panel the story doesn't render |
+| `components-overlays-feedback-dropdown-menu--with-label` | aria-hidden-focus | check: a focusable element inside an `aria-hidden` region while the menu is open |
+| `patterns-question-types-question-editor-card--open-end` | label-title-only | component: a field labelled only by `title`; give it a visible or `aria-label` label |
 
 ## Primitive-first — this is an accessibility rule, not just a DX one
 

@@ -30,6 +30,8 @@ function SelectableCalendar() {
 }
 
 export const Default: Story = {
+  // Known accessibility issue (color-contrast): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => <SelectableCalendar />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
