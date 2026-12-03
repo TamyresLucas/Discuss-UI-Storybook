@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.45.1
+
+### Patch Changes
+
+- [#171](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/171) [`e671f81`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/e671f818a4488cd393858437953fb96d3219a74d) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Storybook cleanup: remove the 36 placeholder-only stories (and the shared `Placeholder` and the empty `Files & Documents` / `Layout & Structure` sections), and collapse one-story-per-arg variants into a single `Variants` / `States` grid story per component using a new story-only `VariantGrid` helper. No component API changes.
+
 ## 0.45.0
 
 ### Minor Changes
