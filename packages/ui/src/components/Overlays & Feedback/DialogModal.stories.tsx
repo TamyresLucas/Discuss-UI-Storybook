@@ -28,7 +28,7 @@ const Required = ({ children }: { children: string }) => (
 const meta = {
   title: 'Overlays & Feedback/Dialog (Modal)',
   component: Dialog,
-  subcomponents: { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter },
+  subcomponents: { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogTrigger, DialogClose },
   parameters: {
     layout: 'centered',
     docs: {

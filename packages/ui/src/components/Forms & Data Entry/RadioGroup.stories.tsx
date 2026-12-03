@@ -7,6 +7,7 @@ import { RadioGroup, RadioGroupFieldItem, RadioGroupItem } from './RadioGroup';
 const meta = {
   title: 'Forms & Data Entry/Radio Group',
   component: RadioGroup,
+  subcomponents: { RadioGroupItem, RadioGroupFieldItem },
   parameters: {
     layout: 'centered',
     docs: {

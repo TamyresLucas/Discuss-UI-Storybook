@@ -6,6 +6,7 @@ import { Checkbox, CheckboxField } from './Checkbox';
 const meta = {
   title: 'Forms & Data Entry/Checkbox',
   component: Checkbox,
+  subcomponents: { CheckboxField },
   parameters: {
     layout: 'centered',
     docs: {

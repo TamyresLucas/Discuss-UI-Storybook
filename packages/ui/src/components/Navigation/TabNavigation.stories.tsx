@@ -2,12 +2,12 @@ import { ChatsCircle, Code } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { TabItem } from './TabItem';
-import { TabNavigation, Tabs } from './TabNavigation';
+import { TabNavigation, Tabs, TabsContent } from './TabNavigation';
 
 const meta = {
   title: 'Navigation/Tab Navigation',
   component: TabNavigation,
-  subcomponents: { Tabs, TabItem },
+  subcomponents: { Tabs, TabItem, TabsContent },
   parameters: {
     layout: 'centered',
     docs: {
