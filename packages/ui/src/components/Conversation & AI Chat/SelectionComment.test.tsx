@@ -19,6 +19,12 @@ function renderWithTrigger(onSubmit = vi.fn(), onOpenChange = vi.fn()) {
 }
 
 describe('SelectionComment', () => {
+  it('is a pill, like the field inside it', async () => {
+    const user = userEvent.setup();
+    renderWithTrigger();
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }));
+    expect(await screen.findByRole('dialog')).toHaveClass('rounded-full');
+  });
   it('with requireComment, keeps Send disabled until a comment is typed and sends it trimmed', async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
