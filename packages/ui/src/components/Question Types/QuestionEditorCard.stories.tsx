@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 
 import { Tag } from '../Tags & Badges/Tag';
+import { AskAiToggle } from '../Conversation & AI Chat/AskAiToggle';
 import { OpenEndAnswer } from './OpenEndAnswer';
 import { QuestionEditorCard } from './QuestionEditorCard';
 import { QuestionOption } from './QuestionOption';
@@ -109,6 +110,11 @@ export const OpenEnd: Story = {
 
 export const WithError: Story = {
   render: () => <Editable error="Not available in Self-Paced" />,
+};
+
+/** A toggle among the header actions that is on (here Ask AI) keeps the actions showing when the card is not hovered, so its state stays visible. */
+export const WithPressedAction: Story = {
+  render: () => <Editable actions={<AskAiToggle type="action" defaultPressed />} />,
 };
 
 export const WithMeta: Story = {
