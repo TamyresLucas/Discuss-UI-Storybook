@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.47.1
+
+### Patch Changes
+
+- [#186](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/186) [`d6add6d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/d6add6d9c52d9454e1da8157a6d551041a342207) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `DropdownMenuItem`: when an item has a description, its icon lines up with the label instead of the middle of the label and description. Items without a description are unchanged.
+
 ## 0.47.0
 
 ### Minor Changes
