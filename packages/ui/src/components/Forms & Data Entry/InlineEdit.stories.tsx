@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Text that turns into a field on click. Enter or blur saves, Escape cancels. A short single-line label hugs its text and shows a pencil on hover. `multiline` (longer text) swaps in a textarea (Cmd/Ctrl+Enter saves), hides the pencil and fills the width. `variant="question"` is for question text: full width, no pencil, square corners, and a bottom border that uses the input border colour on hover and turns accent while `selected`; Enter saves and Shift+Enter adds a line break. There is no shadcn or Figma original, so this is built from the Input tokens. Source: Custom.',
+          'Text that turns into a field on click. Enter or blur saves, Escape cancels. A short single-line label hugs its text and shows a pencil on hover. `multiline` (longer text) swaps in a textarea (Cmd/Ctrl+Enter saves), hides the pencil, fills the width and uses the body text style (16px, 28px line height). `variant="question"` is for question text: full width, no pencil, square corners, and a bottom border that uses the input border colour on hover and turns accent while `selected`; Enter saves and Shift+Enter adds a line break. There is no shadcn or Figma original, so this is built from the Input tokens. Source: Custom.',
       },
     },
   },
@@ -51,11 +51,12 @@ export const States: Story = {
   ),
 };
 /** Longer text: no pencil, and the text fills the full width of the box. */
+/** Longer text wraps in the body style: 16px with a 28px line height, while showing and while editing. */
 export const Multiline: Story = {
   args: {
     multiline: true,
     'aria-label': 'Research goal',
-    defaultValue: 'Understand why subscribers stay subscribed rather than switching to a competitor.',
+    defaultValue: 'Understand why subscribers stay subscribed rather than switching to a competitor, and which factors (price, recipe variety, ingredient quality, convenience) matter most to that decision.',
     className: 'w-96',
   },
 };
