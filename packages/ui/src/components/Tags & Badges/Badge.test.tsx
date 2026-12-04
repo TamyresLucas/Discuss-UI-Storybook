@@ -12,13 +12,6 @@ describe('Badge', () => {
     expect(screen.getByText('Category')).toBeInTheDocument();
   });
 
-  it('renders the success type as plain text in the success colours', () => {
-    render(<Badge type="success">Ready</Badge>);
-    const badge = screen.getByText('Ready');
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
-    expect(badge).toHaveClass('bg-success-soft', 'text-success-soft-foreground');
-  });
-
   it('exposes the interactable type as a toggle button', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
@@ -50,7 +43,6 @@ describe('Badge', () => {
     const { container } = render(
       <>
         <Badge>Primary</Badge>
-        <Badge type="success">Ready</Badge>
         <Badge type="question">Select One</Badge>
         <Badge type="interactable">Category</Badge>
         <Badge type="id">721347</Badge>

@@ -11,6 +11,8 @@ const tagVariants = cva(
       variant: {
         neutral: 'border-accent-soft-border bg-accent-soft text-accent-soft-foreground',
         default: 'border-border bg-surface text-surface-foreground',
+        // Oat, the warm neutral (secondary token): a state that is neither good nor bad (Draft). The 5% dark border keeps it visible on the oat page and in dark mode.
+        secondary: 'border-overlay-dark-5 bg-secondary text-secondary-foreground',
         success: 'border-success-soft-border bg-success-soft text-success-soft-foreground',
         warning: 'border-warning-soft-border bg-warning-soft text-warning-soft-foreground',
         destructive: 'border-destructive-soft-border bg-destructive-soft text-destructive-soft-foreground',

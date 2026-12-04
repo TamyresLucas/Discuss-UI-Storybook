@@ -17,7 +17,7 @@ const meta = {
   },
   tags: ['autodocs', 'status:review', 'source-custom'],
   argTypes: {
-    variant: { control: 'select', options: ['neutral', 'default', 'success', 'warning', 'destructive'] },
+    variant: { control: 'select', options: ['neutral', 'default', 'secondary', 'success', 'warning', 'destructive'] },
   },
   args: { children: 'Label' },
 } satisfies Meta<typeof Tag>;
@@ -30,7 +30,7 @@ export const Default: Story = { args: { variant: 'default' } };
 export const AllSystemTags: Story = {
   render: () => (
     <div className="flex gap-4">
-      {(['neutral', 'destructive', 'default', 'success', 'warning'] as const).map((variant) => (
+      {(['neutral', 'destructive', 'default', 'secondary', 'success', 'warning'] as const).map((variant) => (
         <Tag key={variant} variant={variant}>
           Label
         </Tag>
