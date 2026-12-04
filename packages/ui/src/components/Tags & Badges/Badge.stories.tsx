@@ -16,7 +16,7 @@ const meta = {
     },
   },
   tags: ['autodocs', 'status:review', 'source-custom'],
-  argTypes: { type: { control: 'select', options: ['primary', 'secondary', 'question', 'interactable', 'id', 'count'] } },
+  argTypes: { type: { control: 'select', options: ['primary', 'secondary', 'success', 'question', 'interactable', 'id', 'count'] } },
   args: { children: 'Category', onClick: fn() },
 } satisfies Meta<typeof Badge>;
 
@@ -29,6 +29,7 @@ export const AllVariants: Story = {
     <div className="flex flex-wrap items-center gap-3">
       <Badge type="primary">Primary</Badge>
       <Badge type="secondary">Secondary</Badge>
+      <Badge type="success">Success</Badge>
       <Badge type="question">Select One</Badge>
       <Badge type="interactable">Interactable</Badge>
       <Badge type="interactable" selected>

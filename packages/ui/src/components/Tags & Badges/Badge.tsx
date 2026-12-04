@@ -13,6 +13,9 @@ const roleTagVariants = cva(
         primary: 'bg-primary-soft px-2.5 text-primary-soft-foreground',
         secondary:
           'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 px-2.5 text-secondary-muted-foreground',
+        // A positive state (Ready, Approved): the secondary badge's shape and 5% overlay in the success-soft colours.
+        success:
+          'bg-success-soft bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 px-2.5 text-success-soft-foreground',
         question: 'gap-1 bg-primary-soft pl-1 pr-2.5 text-plum-500',
         interactable: 'gap-1 pl-2.5 pr-2.5 hover:pl-1',
         id: 'gap-1 bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 px-2.5 tabular-nums text-surface-foreground',
@@ -36,9 +39,10 @@ const roleTagVariants = cva(
 
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onClick'> {
   /**
-   * `id` prefixes the content with a muted "ID" label (children is the identifier); `count` is a round pill for a number.
+   * `id` prefixes the content with a muted "ID" label (children is the identifier); `count` is a round pill for a number. `success` is `secondary` in the
+   * success colours, for a positive state beside a neutral one.
    */
-  type?: 'primary' | 'secondary' | 'question' | 'interactable' | 'id' | 'count';
+  type?: 'primary' | 'secondary' | 'success' | 'question' | 'interactable' | 'id' | 'count';
   /** Pressed state for `interactable` tags. */
   selected?: boolean;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
