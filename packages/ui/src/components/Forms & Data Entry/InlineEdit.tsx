@@ -199,7 +199,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       onDraftChange?.(commit ? draft : value);
     };
 
-    const textClasses = cn('text-ui-input-value text-surface-foreground', textClassName);
+    // Multiline text is body copy: 16px with a 28px line height (text-body-base) so longer text reads with room; a single line keeps the input value style.
+    const textClasses = cn(multiline ? 'text-body-base' : 'text-ui-input-value', 'text-surface-foreground', textClassName);
     const question = variant === 'question';
     const draftMarksClass = cn('px-3 py-1', question ? 'border-0 border-b-2 border-transparent' : 'border border-transparent', multiline ? 'whitespace-pre-wrap break-words' : 'whitespace-pre', textClasses);
     // Longer text and question text fill the box and drop the pencil; a short label hugs its text.

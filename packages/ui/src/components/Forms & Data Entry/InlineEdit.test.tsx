@@ -121,6 +121,19 @@ describe('InlineEdit', () => {
     expect(screen.getByRole('button')).toHaveClass('w-full');
   });
 
+  it('multiline text uses the body style (28px lines) while showing and editing; a single line keeps the input value style; textClassName still wins', async () => {
+    const { container, rerender } = render(<InlineEdit aria-label="Goal" multiline defaultValue="A longer description" />);
+    expect(container.querySelector('span.whitespace-pre-wrap')?.closest('[class*="text-"]')).toHaveClass('text-body-base');
+    await userEvent.click(screen.getByRole('button'));
+    expect(screen.getByRole('textbox')).toHaveClass('text-body-base');
+    expect(screen.getByRole('textbox')).not.toHaveClass('text-ui-input-value');
+    rerender(<InlineEdit aria-label="Name" defaultValue="Alpha" />);
+    expect(container.querySelector('[class*="text-ui-input-value"]')).toBeInTheDocument();
+    rerender(<InlineEdit aria-label="Title" multiline textClassName="text-heading-h4" defaultValue="A title" />);
+    expect(container.querySelector('.text-body-base')).not.toBeInTheDocument();
+    expect(container.querySelector('.text-heading-h4')).toBeInTheDocument();
+  });
+
   describe('question variant', () => {
     it('fills the width, has no pencil and square corners', () => {
       const { container } = render(<InlineEdit variant="question" aria-label="Question" defaultValue="Hi" />);
