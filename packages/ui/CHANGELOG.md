@@ -1,5 +1,13 @@
 # @discuss-ds/ui
 
+## 0.45.2
+
+### Patch Changes
+
+- [#176](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/176) [`3a867e9`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/3a867e96b65c0eeb54ba17777fb16632dfe72a24) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InlineEdit: `multiline` text now uses the body text style (`text-body-base`: 16px, 28px line height) while showing and while editing, instead of the input value style (20px line height), so longer text reads with more room. Single-line InlineEdit keeps `text-ui-input-value`, and a `textClassName` with a text style (such as `text-heading-h4` on question text) still wins.
+
+- [#173](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/173) [`1143d64`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/1143d64978edf23b8c4ad493b9cda6ee9ea8c2c0) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Storybook restructure: the sidebar is now Introduction / Foundations / Components / Patterns. New Introduction and Foundations pages (color, typography, spacing, radius & elevation, motion, icons) read from the tokens. Titles use the exported component name without aliases, and Button, Table, Tab Navigation and Project Sidebar are each one page (their Figma sub-frames and parts are stories there). Story IDs change. No component API changes.
+
 ## 0.45.1
 
 ### Patch Changes
