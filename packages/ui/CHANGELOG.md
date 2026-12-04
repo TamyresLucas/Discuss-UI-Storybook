@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.45.3
+
+### Patch Changes
+
+- [#175](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/175) [`6ef5bd5`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/6ef5bd5a02a9bf680c59449336ccc71b0f31ec05) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Storybook interaction and accessibility tests now run in CI and fail a PR on a new accessibility violation. Stories with violations that already existed are marked as known issues (no change to any component).
+
 ## 0.45.2
 
 ### Patch Changes
