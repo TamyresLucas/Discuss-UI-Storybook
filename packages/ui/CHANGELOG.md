@@ -1,5 +1,15 @@
 # @discuss-ds/ui
 
+## 0.46.0
+
+### Minor Changes
+
+- [#178](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/178) [`27f1de6`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/27f1de6c2e4336c16f571e9465a2cf279dd024d2) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `InlineEdit` takes an optional `labelledLines` prop (multiline only): a value written as labelled lines ("Goal: …", "Tone: …") reads as a bulleted list with each label in bold. Marks keep their underline, hover highlight and card inside the list; editing stays the plain text, and text that isn't labelled lines reads as before. Nothing changes for fields that don't set it.
+
+### Patch Changes
+
+- [#180](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/180) [`ad51cb7`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/ad51cb76f885e48ef452fdb514f7e3683863c744) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `SelectionComment`: the popover around the comment field is fully rounded (a pill), matching the field inside it, instead of 16px corners.
+
 ## 0.45.3
 
 ### Patch Changes
