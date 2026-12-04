@@ -112,7 +112,10 @@ export const WithIconsAndDescriptions: Story = {
   ),
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'More' }));
-    await expect(await within(document.body).findByRole('menuitem', { name: /Download/ })).toBeInTheDocument();
+    const download = await within(document.body).findByRole('menuitem', { name: /Download/ });
+    await expect(download).toBeInTheDocument();
+    // Choosing the item closes the menu, so the a11y check runs on the page, not on the open menu's aria-hidden backdrop.
+    await userEvent.click(download);
   },
 };
 
