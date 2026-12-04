@@ -79,7 +79,40 @@ export interface InlineEditProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   onMarkApply?: (mark: InlineEditMark, replacement: string) => void;
   /** Called when the reader dismisses a mark from its card. Remove the mark to make the underline go away. */
   onMarkDismiss?: (mark: InlineEditMark) => void;
+  /**
+   * Multiline only: a value written as labelled lines ("Goal: …", "Tone: …") reads as a bulleted list with each label in bold. It applies
+   * when at least two lines, and most of them, start with a short label (a few words, no punctuation, then a colon); other text reads as
+   * written. Only read mode changes: the field edits the plain lines, and marks keep their underline and card.
+   */
+  labelledLines?: boolean;
 }
+
+interface LabelledLine {
+  /** Where the label starts and ends (with its colon), when the line has one. */
+  label?: [number, number];
+  /** Where the body starts and ends. */
+  body: [number, number];
+}
+
+const LABEL = /^([^:\n]{1,32}?):\s*/;
+
+/** The value's lines with their labels, or null when it is not written as labelled lines (fewer than two, or not most, lines have one). */
+export function splitLabelledLines(text: string): LabelledLine[] | null {
+  const lines: LabelledLine[] = [];
+  let at = 0;
+  for (const raw of text.split('\n')) {
+    const start = at + raw.length - raw.trimStart().length;
+    const end = at + raw.trimEnd().length;
+    at += raw.length + 1;
+    if (end <= start) continue;
+    const m = LABEL.exec(text.slice(start, end));
+    if (m && m[1].trim().split(/\s+/).length <= 4 && !/[.,;!?]/.test(m[1])) lines.push({ label: [start, start + m[1].length + 1], body: [start + m[0].length, end] });
+    else lines.push({ body: [start, end] });
+  }
+  const labelled = lines.filter((l) => l.label).length;
+  return labelled >= 2 && labelled * 2 > lines.length ? lines : null;
+}
+
 
 /** "150 characters required" (the maximum shows in the live count beside it), or "Up to 500 characters" when there is no minimum. */
 function limitsText(min?: number, max?: number) {
@@ -116,6 +149,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       onDraftChange,
       variant = 'default',
       selected,
+      labelledLines,
       'aria-label': ariaLabel,
       ...props
     },
@@ -205,6 +239,17 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     const draftMarksClass = cn('px-3 py-1', question ? 'border-0 border-b-2 border-transparent' : 'border border-transparent', multiline ? 'whitespace-pre-wrap break-words' : 'whitespace-pre', textClasses);
     // Longer text and question text fill the box and drop the pencil; a short label hugs its text.
     const fill = multiline || question;
+
+    // Read mode as a bulleted list with bold labels (`labelledLines`).
+    const lines = labelledLines && multiline && value ? splitLabelledLines(value) : null;
+    /** The value from `from` to `to`, with the marks that fall wholly inside it underlined and clickable (each keeps its own place in the whole value). */
+    const marked = (from: number, to: number) => {
+      const inside = (marks ?? []).filter((m) => m.start >= from && m.end <= to);
+      return splitMarks(value.slice(from, to), inside.map((m) => ({ ...m, start: m.start - from, end: m.end - from }))).map((piece) => {
+        const mark = piece.mark && inside.find((m) => m.start - from === piece.mark!.start && m.end - from === piece.mark!.end);
+        return mark ? <MarkedText key={`${mark.start}:${piece.text}`} mark={mark} text={piece.text} onApply={onMarkApply} onDismiss={onMarkDismiss} /> : piece.text;
+      });
+    };
 
     return (
       <div
@@ -328,17 +373,26 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
               textClasses,
             )}
           >
+            {lines ? (
+              <span className={cn('flex min-w-0 flex-col', fill && 'flex-1')}>
+                {lines.map((line) => (
+                  <span key={line.body[0]} data-labelled-line className="flex items-start gap-2">
+                    <span aria-hidden className="w-4 shrink-0 text-center">
+                      •
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      {line.label && <strong className="font-semibold">{marked(line.label[0], line.label[1])}</strong>}
+                      {line.label && ' '}
+                      {marked(line.body[0], line.body[1])}
+                    </span>
+                  </span>
+                ))}
+              </span>
+            ) : (
             <span className={cn('min-w-0', multiline ? 'whitespace-pre-wrap' : 'truncate', fill && 'flex-1', !value && placeholderTone === 'muted' && 'text-muted-foreground')}>
-              {value
-                ? splitMarks(value, marks).map((piece) =>
-                    piece.mark ? (
-                      <MarkedText key={`${piece.mark.start}:${piece.text}`} mark={piece.mark} text={piece.text} onApply={onMarkApply} onDismiss={onMarkDismiss} />
-                    ) : (
-                      piece.text
-                    ),
-                  )
-                : placeholder}
+              {value ? marked(0, value.length) : placeholder}
             </span>
+            )}
             {!fill && (
               <PencilSimple
                 size={16}

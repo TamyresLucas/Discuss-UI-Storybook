@@ -69,6 +69,27 @@ const questionArgs = {
   textClassName: 'text-heading-h4',
   className: 'w-120',
 } satisfies Story['args'];
+/** `labelledLines`: text written as labelled lines reads as bullets with bold labels; marks keep their card, and clicking elsewhere edits the plain lines. */
+export const LabelledLines: Story = {
+  // Same known nested-interactive issue as WarningMark (a mark is clickable inside the read button).
+  parameters: { a11y: { test: 'todo' } },
+  args: {
+    multiline: true,
+    labelledLines: true,
+    'aria-label': 'Background notes',
+    defaultValue: 'Goal: Learn waht keeps subscribers and what makes them leave.\nListen for: Price, recipe variety and delivery, as possible probes, not a checklist.\nTone: Warm and neutral; people can skip a detail.',
+    marks: [{ start: 12, end: 16, suggestions: ['what'] }],
+    onMarkApply: fn(),
+    onMarkDismiss: fn(),
+    className: 'w-96',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvasElement.querySelectorAll('[data-labelled-line]')).toHaveLength(3);
+    await userEvent.click(canvas.getByRole('button', { name: /Background notes/ }));
+    await expect(canvas.getByRole('textbox')).toBeInTheDocument();
+  },
+};
 /** Question text: square corners and a bottom border on hover; the border stays while the question is selected. */
 export const Question: Story = {
   args: questionArgs,
