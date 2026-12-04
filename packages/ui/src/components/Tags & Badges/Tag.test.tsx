@@ -15,6 +15,11 @@ describe('Tag', () => {
     expect(screen.getByText('Failed')).toHaveClass('bg-destructive-soft', 'border-destructive-soft-border');
   });
 
+  it('renders the secondary variant in the oat (secondary) tokens', () => {
+    render(<Tag variant="secondary">Draft</Tag>);
+    expect(screen.getByText('Draft')).toHaveClass('bg-secondary', 'text-secondary-foreground', 'border-overlay-dark-5');
+  });
+
   it('hides the status dot from assistive tech', () => {
     render(<StatusTag status="pending">Pending</StatusTag>);
     const tag = screen.getByText('Pending');
