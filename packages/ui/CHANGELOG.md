@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.47.0
+
+### Minor Changes
+
+- [#183](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/183) [`c9988af`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/c9988afa1aeb0964604115d6eece4e685acccc7d) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `Tag` has a new `secondary` variant in the oat (secondary) colours, with a 5% dark border: a neutral state that is neither good nor bad, such as Draft beside a `success` Ready. Existing variants are unchanged.
+
 ## 0.46.1
 
 ### Patch Changes
