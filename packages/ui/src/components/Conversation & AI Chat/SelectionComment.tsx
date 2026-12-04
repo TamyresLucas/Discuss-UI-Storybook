@@ -93,7 +93,7 @@ export function SelectionComment({
           collisionPadding={8}
           aria-label={ariaLabel}
           style={{ zIndex: 'var(--sys-z-30)' }}
-          className={cn('w-80 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-md', className)}
+          className={cn('w-80 rounded-full border border-border bg-popover p-1.5 text-popover-foreground shadow-md', className)}
         >
           <form
             className="flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface py-1 pr-1 pl-3 focus-within:border-input-accent"
