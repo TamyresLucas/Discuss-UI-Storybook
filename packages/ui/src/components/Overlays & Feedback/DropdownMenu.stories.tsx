@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
+import { CopySimple, DownloadSimple, LinkSimple } from '@phosphor-icons/react';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Button } from '../Buttons & Actions/Button';
@@ -88,6 +89,31 @@ export const WithActions: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
+};
+
+/** Icons beside a description stay level with the label, not centred on label and description together. */
+export const WithIconsAndDescriptions: Story = {
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">More</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-80">
+        <DropdownMenuItem icon={<LinkSimple aria-hidden />}>Copy link</DropdownMenuItem>
+        <DropdownMenuItem
+          icon={<DownloadSimple aria-hidden />}
+          description="Every file in its original type, with comments, and a CSV of everything in a table"
+        >
+          Download
+        </DropdownMenuItem>
+        <DropdownMenuItem icon={<CopySimple aria-hidden />}>Duplicate</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'More' }));
+    await expect(await within(document.body).findByRole('menuitem', { name: /Download/ })).toBeInTheDocument();
+  },
 };
 
 function ModeMenu() {

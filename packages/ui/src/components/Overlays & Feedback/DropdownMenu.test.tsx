@@ -40,6 +40,29 @@ describe('DropdownMenu', () => {
     expect(screen.getByRole('menuitem', { name: 'Delete' })).toBeInTheDocument();
   });
 
+  it('keeps an icon level with the label when the item has a description', async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem icon={<svg data-testid="icon" />} description="Description text">
+            Download
+          </DropdownMenuItem>
+          <DropdownMenuItem icon={<svg data-testid="plain-icon" />}>Duplicate</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    screen.getByRole('button', { name: 'Actions' }).focus();
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByRole('menuitem', { name: /Download/ })).toHaveClass('items-start');
+    expect(screen.getByTestId('icon').parentElement).toHaveClass('h-lh');
+    // Without a description nothing changes: centred, no wrapper.
+    expect(screen.getByRole('menuitem', { name: 'Duplicate' })).toHaveClass('items-center');
+    expect(screen.getByTestId('plain-icon').parentElement).toBe(screen.getByRole('menuitem', { name: 'Duplicate' }));
+  });
+
   it('fires onSelect for the chosen item and closes', async () => {
     const user = userEvent.setup();
     const onDelete = vi.fn();

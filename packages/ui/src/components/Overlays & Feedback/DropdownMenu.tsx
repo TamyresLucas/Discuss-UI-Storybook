@@ -80,6 +80,13 @@ function ItemBody({ children, description }: { children: React.ReactNode; descri
   );
 }
 
+/** The leading icon. Beside a description it sits in a box one label line tall (`h-lh`), so it is centred on the label, not on label and description together. */
+function ItemIcon({ besideDescription, children }: { besideDescription: boolean; children: React.ReactNode }) {
+  if (!children) return null;
+  if (!besideDescription) return <>{children}</>;
+  return <span className="flex h-lh shrink-0 items-center">{children}</span>;
+}
+
 export const DropdownMenuItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Item>,
   DropdownMenuItemProps
@@ -88,6 +95,8 @@ export const DropdownMenuItem = React.forwardRef<
     ref={ref}
     className={cn(
       itemBase,
+      // With a description the item grows to two lines or more: it aligns to the top so the icon stays level with the label.
+      description && 'items-start',
       variant === 'destructive'
         ? 'text-ui-label-large text-destructive data-[highlighted]:bg-destructive-soft-hover group-data-[keyboard]/menu:data-[highlighted]:outline-solid group-data-[keyboard]/menu:data-[highlighted]:outline-2 group-data-[keyboard]/menu:data-[highlighted]:-outline-offset-2 group-data-[keyboard]/menu:data-[highlighted]:outline-ring'
         : itemHover,
@@ -95,7 +104,9 @@ export const DropdownMenuItem = React.forwardRef<
     )}
     {...props}
   >
-    {variant === 'destructive' && !icon ? <Trash size={16} aria-hidden className="shrink-0" /> : icon}
+    <ItemIcon besideDescription={!!description}>
+      {variant === 'destructive' && !icon ? <Trash size={16} aria-hidden className="shrink-0" /> : icon}
+    </ItemIcon>
     <ItemBody description={description}>{children}</ItemBody>
   </DropdownMenuPrimitive.Item>
 ));
