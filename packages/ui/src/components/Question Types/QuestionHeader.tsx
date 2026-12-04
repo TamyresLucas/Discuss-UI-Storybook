@@ -103,6 +103,8 @@ export const QuestionHeader = React.forwardRef<HTMLDivElement, QuestionHeaderPro
                   'flex items-center gap-2 opacity-0 transition-opacity group-focus-within/header:opacity-100 group-hover/header:opacity-100',
                   // Inside a QuestionEditorCard, hovering or focusing anywhere on the card reveals them too.
                   'group-focus-within/editor:opacity-100 group-hover/editor:opacity-100 group-data-[hovered]/editor:opacity-100',
+                  // A toggle among them that is on (such as Ask AI) keeps them showing, so its state never hides.
+                  'has-[[aria-pressed=true]]:opacity-100',
                 )}>
                 {actions}
               </div>

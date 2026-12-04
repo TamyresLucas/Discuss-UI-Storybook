@@ -10,6 +10,10 @@ import { QuestionEditorCard } from './QuestionEditorCard';
 import { QuestionNavItem } from './QuestionNavItem';
 
 describe('QuestionEditorCard', () => {
+  it('keeps the header actions showing while a toggle among them is on', () => {
+    render(<QuestionEditorCard number={1} title="Q" actions={<button type="button" aria-pressed="true">Ask AI</button>} />);
+    expect(screen.getByRole('button', { name: 'Ask AI' }).parentElement).toHaveClass('has-[[aria-pressed=true]]:opacity-100');
+  });
   it('drops a title over titleRecommendedMax to the body style and shows the recommendation, live while typing', async () => {
     const user = userEvent.setup();
     const note = 'Avoid anything longer than 12 characters.';
