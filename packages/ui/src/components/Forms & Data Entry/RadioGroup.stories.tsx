@@ -52,6 +52,8 @@ export const Default: Story = {
 };
 
 export const WithDescriptions: Story = {
+  // Known accessibility issue (color-contrast): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => (
     <RadioGroup {...args}>
       <RadioGroupFieldItem value="en" label="Radio option" description="Additional description text for this option." />

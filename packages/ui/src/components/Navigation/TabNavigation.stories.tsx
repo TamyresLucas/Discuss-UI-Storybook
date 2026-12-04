@@ -26,6 +26,8 @@ type Story = StoryObj<typeof meta>;
 
 /** Click a tab: the selected background slides to it (the same in the toggle). It is a single element measured from the selected tab; with reduced motion it jumps. */
 export const TableFilter: Story = {
+  // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   args: { variant: 'filter', 'aria-label': 'Table filter' },
   render: (args) => (
     <Tabs defaultValue="1">
@@ -40,6 +42,8 @@ export const TableFilter: Story = {
 };
 
 export const ModeToggle: Story = {
+  // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   args: { variant: 'toggle', 'aria-label': 'Mode' },
   render: (args) => (
     <Tabs defaultValue="code">
@@ -57,6 +61,8 @@ export const ModeToggle: Story = {
 
 /** The page-level tab bar: the tab fills the bar's height and the active one gets an accent underline. */
 export const Underline: Story = {
+  // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <Tabs defaultValue="design">
       <TabNavigation variant="underline" aria-label="Sections" className="h-16 border-b border-border">
@@ -69,6 +75,8 @@ export const Underline: Story = {
 
 /** A `TabItem` on its own: selected, unselected and disabled in one tab list (the shape follows the parent's variant). Figma: Tab Item (08). */
 export const ItemStates: Story = {
+  // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <Tabs defaultValue="tab">
       <TabNavigation aria-label="Example">

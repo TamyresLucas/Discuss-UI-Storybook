@@ -340,3 +340,25 @@ runtime gain); keeping the flat 12 sections and only adding Foundations
 
 **Status:** Settled (2026-12-03). Story IDs changed with the titles, so
 Chromatic baselines and saved Storybook links were reset.
+
+---
+
+## Storybook interaction and accessibility tests gate CI
+
+**Decision:** CI runs the Storybook tests (every `play` function plus axe on
+every story) in a `storybook-tests` job, and `a11y.test` is `'error'`, so a new
+accessibility violation fails the PR. Stories that already failed are listed
+as known issues in [ACCESSIBILITY_GUIDELINES.md](./ACCESSIBILITY_GUIDELINES.md)
+with a per-story `a11y: { test: 'todo' }`, to be fixed and removed one by one.
+
+**Why:** Both kinds of test only ran by hand before, and two interaction tests
+had been failing on `main` unnoticed. A known-issues list lets the gate start
+strict for everything new without waiting for every old violation to be fixed.
+
+**Alternatives considered:** Keeping `test: 'todo'` until all violations are
+fixed (rejected — new violations would keep landing); running only the
+interaction tests (rejected — accessibility is the hard gate in the
+guidelines).
+
+**Status:** Settled (2026-12-03). CI checks the light theme only.
+

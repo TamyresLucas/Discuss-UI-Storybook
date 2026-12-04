@@ -45,10 +45,9 @@ const preview: Preview = {
     },
 
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: 'todo'
+      // 'error': an axe violation fails the Storybook tests (and CI). Known issues opt out per story with
+      // `parameters: { a11y: { test: 'todo' } }`; see .context/ACCESSIBILITY_GUIDELINES.md › Known issues.
+      test: 'error'
     },
 
     options: {

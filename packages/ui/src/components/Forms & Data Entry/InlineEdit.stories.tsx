@@ -87,6 +87,8 @@ export const Question: Story = {
 };
 /** A recommendation about specific words (wording that could be clearer): a warning underline, and a card that says why above Dismiss and Apply. A typo mark keeps the destructive underline and a card without a message. */
 export const WarningMark: Story = {
+  // Known accessibility issue (nested-interactive): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     ...questionArgs,
     defaultValue: 'Overall, how satisfied are you with our product/service?',
