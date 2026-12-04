@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { InlineEdit } from './InlineEdit';
+import { InlineEdit, splitLabelledLines } from './InlineEdit';
 import { markLines, remapMarks } from './MarkedText';
 
 /** A two-line, 74px field (4px padding, 2px bottom border, 32px lines) for tests that need layout: jsdom has none. Returns what undoes it. */
@@ -24,6 +24,35 @@ function stubFieldLayout(pieces: { left: number; top: number; width: number; hei
 }
 
 describe('InlineEdit', () => {
+  describe('labelledLines', () => {
+    const text = 'Goal: Learn why people stay.\nListen for: Price, variety.\nTone: Warm.';
+    it('reads labelled lines as bullets with bold labels, and edits the plain text', async () => {
+      const user = userEvent.setup();
+      render(<InlineEdit aria-label="Notes" multiline labelledLines defaultValue={text} />);
+      const button = screen.getByRole('button');
+      expect(button.querySelectorAll('[data-labelled-line]')).toHaveLength(3);
+      expect([...button.querySelectorAll('strong')].map((b) => b.textContent)).toEqual(['Goal:', 'Listen for:', 'Tone:']);
+      await user.click(button);
+      expect(screen.getByRole('textbox')).toHaveValue(text);
+    });
+    it('keeps marks clickable inside the list, with their place in the whole text', async () => {
+      const user = userEvent.setup();
+      const onMarkApply = vi.fn();
+      const start = text.indexOf('variety');
+      const mark = { start, end: start + 7, suggestions: ['range'] };
+      render(<InlineEdit aria-label="Notes" multiline labelledLines defaultValue={text} marks={[mark]} onMarkApply={onMarkApply} />);
+      await user.click(screen.getByText('variety'));
+      await user.click(await screen.findByRole('button', { name: /apply/i }));
+      expect(onMarkApply).toHaveBeenCalledWith(mark, 'range');
+    });
+    it('leaves free text, and single-line fields, as they are', () => {
+      expect(splitLabelledLines('We launch in March. Participants get a gift card.')).toBeNull();
+      expect(splitLabelledLines('Note: one label.\nThe rest is prose.\nAnd more prose.')).toBeNull();
+      expect(splitLabelledLines('Goal: a.\nTone: b.\nIn short, we found: nothing.')![2].label).toBeUndefined();
+      render(<InlineEdit aria-label="Notes" labelledLines defaultValue="Goal: a. Tone: b." />);
+      expect(screen.getByRole('button').querySelector('[data-labelled-line]')).toBeNull();
+    });
+  });
   it('shows the value as a button and the placeholder when empty', () => {
     const { rerender } = render(<InlineEdit aria-label="Name" defaultValue="Alpha" />);
     expect(screen.getByRole('button')).toHaveTextContent('Alpha');
