@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.46.1
+
+### Patch Changes
+
+- [#181](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/181) [`62473fb`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/62473fbf16e2af6e40bb374a021cb37b41987432) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `QuestionHeader` / `QuestionEditorCard`: the header actions stay visible while a toggle among them is on (such as an Ask AI toggle), instead of hiding with the rest when the card is not hovered.
+
 ## 0.46.0
 
 ### Minor Changes
