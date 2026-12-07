@@ -16,7 +16,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   decorators: [
     (Story) => (
       <div className="w-120">

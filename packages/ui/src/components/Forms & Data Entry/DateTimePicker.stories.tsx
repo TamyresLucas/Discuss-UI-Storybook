@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { defaultValue: new Date(2026, 8, 23, 11, 30), onApply: fn(), onReset: fn() },
 } satisfies Meta<typeof DateTimePicker>;
 

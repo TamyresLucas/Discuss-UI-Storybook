@@ -342,7 +342,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
 } satisfies Meta<typeof Table>;
 
 export default meta;

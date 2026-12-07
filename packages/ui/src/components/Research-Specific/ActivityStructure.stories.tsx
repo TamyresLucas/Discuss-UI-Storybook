@@ -10,7 +10,7 @@ const meta = {
     layout: 'centered',
     docs: { description: { component: 'Summary card for an activity under construction: stat tiles plus text sections with removable tags. Source: Custom. Figma: Activity control.' } },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: {
     stats: [
       { id: 'questions', label: 'Total questions', value: '3' },

@@ -18,7 +18,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { time: '5 minutes ago' },
 } satisfies Meta<typeof Timestamp>;
 

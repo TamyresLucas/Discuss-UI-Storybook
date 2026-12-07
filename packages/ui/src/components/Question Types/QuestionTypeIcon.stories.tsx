@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   argTypes: { type: { control: 'select', options: types } },
   args: { type: 'select-one' },
 } satisfies Meta<typeof QuestionTypeIcon>;

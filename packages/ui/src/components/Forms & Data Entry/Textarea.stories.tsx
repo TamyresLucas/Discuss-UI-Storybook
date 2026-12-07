@@ -16,7 +16,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: { status: { control: 'inline-radio', options: ['default', 'success', 'error'] } },
   args: { placeholder: 'Add a note...', 'aria-label': 'Note' },
 } satisfies Meta<typeof Textarea>;

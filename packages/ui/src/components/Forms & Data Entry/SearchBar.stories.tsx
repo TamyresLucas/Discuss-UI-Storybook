@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { placeholder: 'Search...', 'aria-label': 'Search' },
 } satisfies Meta<typeof SearchBar>;
 

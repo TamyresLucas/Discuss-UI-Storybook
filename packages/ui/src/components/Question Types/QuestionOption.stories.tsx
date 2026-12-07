@@ -20,7 +20,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   decorators: [(Story) => <div className="w-88.5"><Story /></div>],
   args: { label: 'Radio option', value: 'a' },
 } satisfies Meta<typeof QuestionOption>;

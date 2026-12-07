@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   argTypes: { status: { control: 'select', options: ['idle', 'thinking', 'executing', 'working'] } },
 } satisfies Meta<typeof AIMiniAvatar>;
 

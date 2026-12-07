@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   args: { 'aria-label': 'Autotranslate', onCheckedChange: fn() },
 } satisfies Meta<typeof Switch>;
 

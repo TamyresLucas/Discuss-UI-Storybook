@@ -120,9 +120,9 @@ never ship `outline: none` (or Tailwind's `outline-none`) without providing an
 equivalent, equally visible custom focus style in its place — and "equivalent"
 means checked against real keyboard navigation in Storybook, not assumed.
 
-## Screen-reader testing requirement
+## Before a component is Stable
 
-Before a component is marked "Stable" in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md):
+Before a component is marked "Stable" in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md) (with the design sign-off in [STABLE_SIGNOFF.md](./STABLE_SIGNOFF.md)), steps 1, 2 and 4 are required; step 3 is recommended:
 
 1. The addon-a11y panel shows zero violations for every story/variant.
 2. It's been tab-navigated with a keyboard only (no mouse) end to end.
@@ -134,6 +134,8 @@ Before a component is marked "Stable" in [COMPONENT_STATUS.md](./COMPONENT_STATU
    verified to both trap focus correctly while open and restore it to the
    trigger on close.
 
-Components that skip step 3/4 stay at "Review," not "Stable," even if
-automated a11y checks pass — automated tools cannot verify announcement
+Components that skip step 1, 2 or 4 stay at "Review," not "Stable." Step 3
+(screen reader) is no longer a gate for "Stable" (decision 2026-12-07, see
+[DECISIONS.md](./DECISIONS.md)): run it when a component's names, roles or
+announced states change, since automated tools cannot verify announcement
 quality.

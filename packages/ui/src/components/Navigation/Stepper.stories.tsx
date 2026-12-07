@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review'],
+  tags: ['autodocs', 'status:stable'],
   argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
   args: { 'aria-label': 'Progress', steps: [{ label: 'Step' }, { label: 'Step' }, { label: 'Step' }], current: 0, orientation: 'horizontal' },
 } satisfies Meta<typeof Stepper>;

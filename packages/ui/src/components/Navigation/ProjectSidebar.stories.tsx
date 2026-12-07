@@ -21,7 +21,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { 'aria-label': 'Project', project: 'Welcome Viewer Project', label: 'Project' },
 } satisfies Meta<typeof ProjectSidebar>;
 

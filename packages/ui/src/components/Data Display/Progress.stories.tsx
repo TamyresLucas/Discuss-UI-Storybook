@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: { value: { control: { type: 'range', min: 0, max: 100, step: 1 } } },
   args: { value: 64, 'aria-label': 'Project progress' },
   decorators: [

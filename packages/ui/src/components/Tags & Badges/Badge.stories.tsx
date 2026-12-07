@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   argTypes: { type: { control: 'select', options: ['primary', 'secondary', 'question', 'interactable', 'id', 'count'] } },
   args: { children: 'Category', onClick: fn() },
 } satisfies Meta<typeof Badge>;

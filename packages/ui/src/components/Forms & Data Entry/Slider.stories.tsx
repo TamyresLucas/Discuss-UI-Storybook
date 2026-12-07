@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   args: { 'aria-label': 'Volume', max: 100, step: 10, onValueChange: fn() },
   decorators: [
     (Story) => (
