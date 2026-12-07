@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: { variant: { control: 'inline-radio', options: ['filter', 'toggle'] } },
 } satisfies Meta<typeof TabNavigation>;
 

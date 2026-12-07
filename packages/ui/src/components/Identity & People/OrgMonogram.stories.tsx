@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { children: 'D' },
 } satisfies Meta<typeof OrgMonogram>;
 

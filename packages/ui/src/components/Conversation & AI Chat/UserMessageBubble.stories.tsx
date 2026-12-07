@@ -23,7 +23,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { children: 'I want to understand why people are choosing to purchase cattle from my farm over other farms' },
 } satisfies Meta<typeof UserMessageBubble>;
 

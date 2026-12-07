@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: {
     variant: { control: 'select', options: ['default', 'subtle', 'outline', 'ghost', 'destructive', 'link'] },
     size: { control: 'select', options: ['md', 'sm', 'lg', 'icon', 'icon-sm'] },

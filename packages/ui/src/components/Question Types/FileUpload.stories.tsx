@@ -18,7 +18,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   decorators: [(Story) => <div className="w-107.5"><Story /></div>],
   args: { name: 'video_response.mp4', size: '443KB', onRemove: () => {}, icon: <VideoCamera size={24} aria-hidden /> },
 } satisfies Meta<typeof FileUploadItem>;

@@ -51,7 +51,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
 } satisfies Meta<typeof QuestionCard>;
 
 export default meta;

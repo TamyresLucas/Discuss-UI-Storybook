@@ -31,7 +31,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { number: 1, title },
 } satisfies Meta<typeof QuestionEditorCard>;
 

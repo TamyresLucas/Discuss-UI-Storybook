@@ -1,0 +1,30 @@
+{
+  "slackChannel": "C0CR5RW3PS4",
+  "reviewers": {
+    "U09SC0AP1GD": "Tamyres",
+    "U09SFDD749G": "Murilo",
+    "U09TR8GHUG2": "Taryn"
+  },
+  "perRound": 5,
+  "timezone": "America/Toronto",
+  "postDay": "Monday",
+  "reminderDay": "Wednesday",
+  "meetingDay": "Thursday",
+  "meetingTitle": "Discuss UI - Design review",
+  "transcriptSource": "google-meet",
+  "storybookUrl": "https://discuss-design-system-puce.vercel.app",
+  "firstRound": "2026-12-14",
+  "state": ".claude/ds-stable-review.state.json",
+  "notes": ".context/STABLE_SIGNOFF.md",
+  "signOff": "lazy-consensus",
+  "maintainer": {
+    "github": "TamyresLucas",
+    "slack": "U09SC0AP1GD"
+  },
+  "maintainerUntil": "2027-03-31",
+  "cancelMeetingWhenEmpty": true,
+  "labels": {
+    "needed": "design-signoff",
+    "notNeeded": "no-signoff"
+  }
+}

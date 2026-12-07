@@ -21,7 +21,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: { variant: { control: 'inline-radio', options: ['full', 'compact'] } },
   args: { page: 1, pageCount: 5, onPageChange: () => {} },
   render: (args) => <Controlled variant={args.variant} pageCount={args.pageCount} />,

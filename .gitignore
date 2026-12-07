@@ -30,3 +30,6 @@ storybook-static
 .turbo
 .vercel
 .env*
+
+# Local state of the weekly Stable sign-off rounds (rebuilt from Slack if lost)
+.claude/ds-stable-review.state.json

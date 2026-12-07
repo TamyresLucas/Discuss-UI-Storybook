@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { 'aria-label': 'Question 2', defaultValue: 3, unit: 'minutes', readUnit: 'min', min: 1, max: 120 },
 } satisfies Meta<typeof InlineNumberEdit>;
 

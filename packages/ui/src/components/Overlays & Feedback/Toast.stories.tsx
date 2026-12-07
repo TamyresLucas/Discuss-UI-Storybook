@@ -40,7 +40,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: { variant: { control: 'select', options: ['info', 'success', 'warning', 'destructive'] } },
   args: { variant: 'info' },
 } satisfies Meta<typeof ToastDemo>;

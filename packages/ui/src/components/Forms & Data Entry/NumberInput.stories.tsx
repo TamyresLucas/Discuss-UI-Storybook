@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   argTypes: { status: { control: 'inline-radio', options: ['default', 'success', 'error'] } },
   args: { defaultValue: 60, step: 5, min: 0, unit: 'minutes', 'aria-label': 'Duration', onValueChange: fn() },
 } satisfies Meta<typeof NumberInput>;

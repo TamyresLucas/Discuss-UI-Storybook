@@ -20,7 +20,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   decorators: [(Story) => <div className="w-107.5"><Story /></div>],
   args: { number: 1, title },
 } satisfies Meta<typeof QuestionHeader>;

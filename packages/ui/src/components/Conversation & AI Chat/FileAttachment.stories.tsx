@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { name: 'Meal kit discussion guide.pdf', type: 'PDF' },
 } satisfies Meta<typeof FileAttachment>;
 

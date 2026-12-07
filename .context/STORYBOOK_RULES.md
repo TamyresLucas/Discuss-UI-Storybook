@@ -92,7 +92,7 @@ Every story's `meta.tags` carries exactly one status tag and one source tag:
   column for that component.
 
 Tags are filterable from the sidebar's funnel icon — this is deliberate, so
-"show me everything still `status:review`" or "show me only `source-shadcn`
+"show me everything still `status:review` (waiting for sign-off)" or "show me only `source-shadcn`
 components" is a one-click filter, not a search through this doc.
 
 ## Default `argTypes` and controls

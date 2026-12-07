@@ -32,7 +32,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: { side: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] }, arrow: { control: 'boolean' } },
   decorators: [
     (Story) => (

@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   argTypes: {
     variant: { control: 'select', options: ['neutral', 'default', 'secondary', 'success', 'warning', 'destructive'] },
   },

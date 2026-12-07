@@ -19,7 +19,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   args: { onValueChange: fn() },
 } satisfies Meta<typeof Select>;
 

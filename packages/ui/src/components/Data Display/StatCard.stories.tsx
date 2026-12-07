@@ -11,7 +11,7 @@ const meta = {
     layout: 'centered',
     docs: { description: { component: 'A small label/value tile; `warning` tints it yellow. Source: Custom. Figma: Activity control › stat-card.' } },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { label: 'Total questions', value: '3', className: 'w-40.75' },
 } satisfies Meta<typeof StatCard>;
 

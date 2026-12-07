@@ -16,7 +16,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   args: { 'aria-label': 'AI assistant', onPressedChange: fn(), children: <Sparkle size={16} aria-hidden /> },
 } satisfies Meta<typeof Toggle>;
 

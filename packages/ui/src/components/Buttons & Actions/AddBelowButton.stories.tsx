@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   args: { label: 'Add question below question 1', children: 'Add question', onAdd: fn() },
   decorators: [
     (Story) => (

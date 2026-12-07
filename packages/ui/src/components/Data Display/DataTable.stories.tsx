@@ -56,7 +56,7 @@ const columns: DataTableColumnDef<Project>[] = [
 const meta = {
   title: 'Components/Data Display/Data Table',
   component: DataTable,
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   parameters: {
     docs: {
       description: {

@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'status:review', 'source-shadcn'],
+  tags: ['autodocs', 'status:stable', 'source-shadcn'],
   args: { 'aria-label': 'Language', onValueChange: fn(), defaultValue: 'en' },
 } satisfies Meta<typeof RadioGroup>;
 
