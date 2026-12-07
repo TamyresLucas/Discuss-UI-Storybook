@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.50.0
+
+### Minor Changes
+
+- [#192](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/192) [`819ac7d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/819ac7d29f2396de93f7b6927749b35b4f459c18) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `Button` `variant="link"` now has no box of its own at any size: no height, minimum width or padding (before, it took the size's height and 16px side padding). A link now sits inline in a sentence and lines up with the text around it, so the `className="h-auto p-0"` many callers added can be removed. Check links that relied on the old padding for spacing.
+
 ## 0.49.0
 
 ### Minor Changes
