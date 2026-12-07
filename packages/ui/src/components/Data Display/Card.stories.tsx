@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A full-width white card with a 1px border and 12px corners. It has no padding by default, so its sections (a header row, a body) bring their own; `padding` adds 16px (`md`) or 24px (`lg`). `tone` colours the border: `selected` (accent) for a selected, focused or proposed card, `error` (destructive) when something in it blocks the user. `interactive` adds a shadow while it is hovered or something inside has focus. Use `QuestionCard` for a respondent-facing question. Source: shadcn (Card, cut down to one container).',
+          'A full-width white card with a 1px border and 16px corners (`rounded-xl`). It has no padding by default, so its sections (a header row, a body) bring their own; `padding` adds 16px (`md`) or 24px (`lg`). `tone` colours the border: `selected` (accent) for a selected, focused or proposed card, `error` (destructive) when something in it blocks the user. `interactive` adds a shadow while it is hovered or something inside has focus. Use `QuestionCard` for a respondent-facing question. Source: shadcn (Card, cut down to one container).',
       },
     },
   },
