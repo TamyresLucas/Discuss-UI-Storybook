@@ -61,22 +61,24 @@ export const Default: Story = {
   render: (args) => <Sidebar {...args} />,
 };
 
+function SidebarUnderTopBar(args: React.ComponentProps<typeof ProjectSidebar>) {
+  const [page, setPage] = React.useState('overview');
+  return (
+    <div className="flex h-screen flex-col">
+      <div className="flex h-16 shrink-0 items-center border-b border-border bg-surface px-3 text-ui-label text-surface-foreground">Welcome Viewer Project</div>
+      <ProjectSidebar {...args} className="min-h-0 flex-1">
+        {ITEMS.map((item) => (
+          <SidebarNavItem key={item.id} icon={item.icon} label={item.label} expandable={item.expandable} selected={page === item.id} onClick={() => setPage(item.id)} />
+        ))}
+      </ProjectSidebar>
+    </div>
+    );
+}
+
 /** The project's name is in the top bar above the page, so the sidebar has no header of its own: no `project`, no `action`. */
 export const UnderTopBar: Story = {
   args: { project: undefined },
-  render: (args) => {
-    const [page, setPage] = React.useState('overview');
-    return (
-      <div className="flex h-screen flex-col">
-        <div className="flex h-16 shrink-0 items-center border-b border-border bg-surface px-3 text-ui-label text-surface-foreground">Welcome Viewer Project</div>
-        <ProjectSidebar {...args} className="min-h-0 flex-1">
-          {ITEMS.map((item) => (
-            <SidebarNavItem key={item.id} icon={item.icon} label={item.label} expandable={item.expandable} selected={page === item.id} onClick={() => setPage(item.id)} />
-          ))}
-        </ProjectSidebar>
-      </div>
-    );
-  },
+  render: (args) => <SidebarUnderTopBar {...args} />,
 };
 
 /** One `SidebarNavItem` row in each state. */
