@@ -49,8 +49,8 @@ const buttonVariants = cva(
         className: 'bg-transparent text-destructive hover:bg-destructive-soft-hover',
       },
       { variant: 'outline', size: ['icon', 'icon-sm'], className: 'disabled:border-border' },
-      // Links have no box of their own.
-      { variant: 'link', className: 'rounded-md bg-transparent px-4' },
+      // Links have no box of their own: no height, minimum width or padding from the size, so a link sits inline in text and lines up with the text around it.
+      { variant: 'link', className: 'h-auto min-w-0 rounded-sm bg-transparent p-0' },
     ],
     defaultVariants: {
       variant: 'default',

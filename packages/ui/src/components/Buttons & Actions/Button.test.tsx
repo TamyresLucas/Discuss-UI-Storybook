@@ -62,6 +62,16 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('size-10');
   });
 
+  it('gives a link no box of its own at any size', () => {
+    const { rerender } = render(<Button variant="link">Link</Button>);
+    for (const size of ['md', 'sm', 'lg'] as const) {
+      rerender(<Button variant="link" size={size}>Link</Button>);
+      const link = screen.getByRole('button', { name: 'Link' });
+      expect(link).toHaveClass('h-auto', 'min-w-0', 'p-0');
+      expect(link).not.toHaveClass('h-10', 'h-8', 'h-12', 'px-4', 'px-2.5', 'px-6');
+    }
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Button>Save changes</Button>);
     expect(await axe(container)).toHaveNoViolations();
