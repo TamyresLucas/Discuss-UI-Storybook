@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.51.0
+
+### Minor Changes
+
+- [#196](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/196) [`769126a`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/769126a8b08a2bacae8732675fb2225ebdb74e6b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `ProjectSidebar`: `project` is now optional. Leave out `project` and `action` when a top bar above the page already shows the project, and the sidebar has no header (its items start at the top). Existing uses are unchanged.
+
 ## 0.50.0
 
 ### Minor Changes
