@@ -10,3 +10,4 @@ export * from './SelectionComment';
 export * from './Timestamp';
 export * from './TopicCard';
 export * from './UserMessageBubble';
+export * from './ChatMarkdown';
