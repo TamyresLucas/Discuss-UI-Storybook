@@ -80,7 +80,7 @@ recorded rationale.
 | 27 | Table | shadcn | Review |
 | 28 | Table Header Row | shadcn | Review |
 | 29 | Table Row | shadcn | Review |
-| 30 | Card | shadcn | Planned |
+| 30 | Card | shadcn | Review |
 | 31 | Session Card | Custom | Planned |
 | 32 | Sentiment Card | Custom | Planned |
 | 33 | Method Card | Custom | Planned |

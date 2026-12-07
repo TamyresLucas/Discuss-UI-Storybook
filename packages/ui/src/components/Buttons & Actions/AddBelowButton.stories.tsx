@@ -35,11 +35,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const ShowsOnHoverAndCallsOnAdd: Story = {
+// A scripted hover does not set CSS :hover, so the play reaches the button the keyboard way: focus inside the card shows it and lets it take clicks.
+export const ShowsOnFocusAndCallsOnAdd: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await userEvent.hover(canvas.getByText('Hover this card'));
-    await userEvent.click(canvas.getByRole('button', { name: args.label }));
+    const button = canvas.getByRole('button', { name: args.label });
+    await expect(button).toHaveClass('opacity-0');
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
     await expect(args.onAdd).toHaveBeenCalledOnce();
   },
 };
