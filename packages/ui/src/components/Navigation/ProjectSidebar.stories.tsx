@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The project's navigation beside the page: a 240px column with the project's name and a caret in a 64px header with an optional action (e.g. a ghost collapse button), then `SidebarNavItem` rows (a 16px icon, the label and, for a group of pages, a caret; selected rows are filled — Figma: \"Secondary menu items\"). Figma: \"Project navigation\". The consumer owns the selection. Source: Custom.",
+          "The project's navigation beside the page: a 240px column with the project's name and a caret in a 64px header with an optional action (e.g. a ghost collapse button), then `SidebarNavItem` rows. When the page has a persistent top bar with the project's name, leave out `project` and `action`: the sidebar has no header (see Under a top bar). Rows: (a 16px icon, the label and, for a group of pages, a caret; selected rows are filled — Figma: \"Secondary menu items\"). Figma: \"Project navigation\". The consumer owns the selection. Source: Custom.",
       },
     },
   },
@@ -59,6 +59,24 @@ function Sidebar(args: React.ComponentProps<typeof ProjectSidebar>) {
 
 export const Default: Story = {
   render: (args) => <Sidebar {...args} />,
+};
+
+/** The project's name is in the top bar above the page, so the sidebar has no header of its own: no `project`, no `action`. */
+export const UnderTopBar: Story = {
+  args: { project: undefined },
+  render: (args) => {
+    const [page, setPage] = React.useState('overview');
+    return (
+      <div className="flex h-screen flex-col">
+        <div className="flex h-16 shrink-0 items-center border-b border-border bg-surface px-3 text-ui-label text-surface-foreground">Welcome Viewer Project</div>
+        <ProjectSidebar {...args} className="min-h-0 flex-1">
+          {ITEMS.map((item) => (
+            <SidebarNavItem key={item.id} icon={item.icon} label={item.label} expandable={item.expandable} selected={page === item.id} onClick={() => setPage(item.id)} />
+          ))}
+        </ProjectSidebar>
+      </div>
+    );
+  },
 };
 
 /** One `SidebarNavItem` row in each state. */

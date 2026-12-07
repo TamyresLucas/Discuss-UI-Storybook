@@ -35,6 +35,17 @@ describe('ProjectSidebar', () => {
     expect(onCollapse).toHaveBeenCalledOnce();
   });
 
+  it('has no header without a project or an action (the project is in a top bar)', () => {
+    render(
+      <ProjectSidebar aria-label="Project" label="Project">
+        <SidebarNavItem icon={<svg />} label="Overview" />
+      </ProjectSidebar>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Project' });
+    expect(nav.querySelector('.h-16')).toBeNull();
+    expect(nav.firstElementChild).toHaveClass('overflow-y-auto');
+  });
+
   it('shows the section label above the items and names the list with it', () => {
     render(
       <ProjectSidebar aria-label="Project navigation" project="Meal kit retention" label="Project">
