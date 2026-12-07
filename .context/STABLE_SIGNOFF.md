@@ -48,13 +48,29 @@ this repo's values in `.claude/ds-stable-review.json`.
   PR) and replies **resubmit** in the component's thread. A new sign-off message
   is posted in that thread; only reactions on it count.
 - **What needs sign-off:** a new component, and a change to how an existing
-  state of a component looks or behaves (default, hover, focus, disabled, error,
-  selected …). The PR that makes such a change gets the `design-signoff` label
-  (`ds-change` adds it), and the next round picks it up. A new variant, prop or
-  story, docs, a fix that restores the intended look, and token-only work need
-  no sign-off.
+  state of a component looks or behaves (default, hover, focus, pressed,
+  disabled, error, selected, loading: colour, size, spacing, type, border, or
+  what clicking, the keyboard or focus does), a token value that changes, and a
+  variant or prop that is removed or renamed. **No sign-off:** a new variant or
+  prop that leaves the existing ones alone, stories, docs and tests, refactors
+  with no visible change, a fix that restores the documented look, a new token.
+- **Every PR that changes component or token code says which:** label
+  `design-signoff` or `no-signoff` (`ds-change` adds it; the "Sign-off label"
+  check fails until one is there). The Monday round picks up merged
+  `design-signoff` PRs.
 - **Nothing waits on sign-off:** a changed component stays `Stable`, and a 👎
   leads to a follow-up fix, not a demotion. Releases are never held for a round.
+
+## Maintainer changes
+
+While the system is being built and documented, the maintainer named in
+`.claude/ds-stable-review.json` (`maintainer`) has a lighter path: a PR by the
+maintainer that needs sign-off (a new component or a state change) is posted
+in the round as **FYI**. It needs no 👍: it is signed off on Thursday unless
+someone gives it a 👎, which takes it to the meeting like any other item. FYI
+items don't count toward the five a week. Everyone else's items follow the
+normal rule. This is a deliberate exception for the build-out phase, to be
+reviewed at the first quarterly review (`maintainerUntil`).
 
 ## Keeping it light
 

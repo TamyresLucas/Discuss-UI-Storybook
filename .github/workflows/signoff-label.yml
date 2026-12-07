@@ -1,0 +1,25 @@
+name: Sign-off label
+
+# A PR that changes component code or tokens must say whether it needs the weekly Stable sign-off
+# (.context/STABLE_SIGNOFF.md): label `design-signoff` or `no-signoff`. Re-runs when labels change.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: signoff-label-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    if: github.head_ref != 'changeset-release/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-signoff-label.mjs --since origin/main

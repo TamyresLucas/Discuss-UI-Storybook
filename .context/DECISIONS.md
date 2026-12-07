@@ -25,6 +25,10 @@ as the starting point.
 had no owner, so the status told product teams nothing. Sign-off by the
 designers is something the team can do every week without a bottleneck.
 
+While the system is being built and documented, the maintainer's own changes
+are posted as FYI and signed off unless someone objects (no 👍 needed); this is
+reviewed at the first quarterly review (2027-03-31).
+
 **Rejected:** a "promote" button in Storybook (a static site can't change the
 repo safely); one GitHub PR per component to track sign-off (hard to follow);
 requiring 👍 from all three designers (one busy week blocks everything);

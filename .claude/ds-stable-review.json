@@ -17,5 +17,14 @@
   "state": ".claude/ds-stable-review.state.json",
   "notes": ".context/STABLE_SIGNOFF.md",
   "signOff": "lazy-consensus",
-  "label": "design-signoff"
+  "maintainer": {
+    "github": "TamyresLucas",
+    "slack": "U09SC0AP1GD"
+  },
+  "maintainerUntil": "2027-03-31",
+  "cancelMeetingWhenEmpty": true,
+  "labels": {
+    "needed": "design-signoff",
+    "notNeeded": "no-signoff"
+  }
 }
