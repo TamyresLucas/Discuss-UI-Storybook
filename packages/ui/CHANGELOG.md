@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.48.0
+
+### Minor Changes
+
+- [#188](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/188) [`dfd036f`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/dfd036fe6210b10e80eb7956a620c9793e06b273) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - New `ChatMarkdown` renders an assistant reply written in markdown (one semibold heading size, bullets, numbered steps, bold, inline code, links in a new tab; raw HTML and images never render). New `AddBelowButton` is an "add below" button centred in the gap under a card, shown while the card's `group/editor` wrapper is hovered or focused. Both come with stories and tests; `react-markdown` is a new dependency of `@discuss-ds/ui`.
+
 ## 0.47.1
 
 ### Patch Changes
