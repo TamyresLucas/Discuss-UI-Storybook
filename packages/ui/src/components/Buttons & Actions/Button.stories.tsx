@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The system button. **Primary** (`default`) is the filled call to action (New activity, Join Meeting); `subtle`, `outline` and `ghost` are the secondary types (Upload, Filter); `destructive` and `link` complete the set. Sizes: `md` (40px), `sm` (32px, the compact reaction buttons: thumbs up/down, copy), `lg`, and the square icon-only `icon` (40px; a circle for primary) and `icon-sm` (32px). An icon-only button always needs an `aria-label`. Source: shadcn. Figma: Buttons (13), Button (Small/Reaction) (16).',
+          'The system button. **Primary** (`default`) is the filled call to action (New activity, Join Meeting); `subtle`, `outline` and `ghost` are the secondary types (Upload, Filter); `destructive` and `link` complete the set. A `link` has no box of its own at any size (no height or padding), so it sits inline in a sentence. Sizes: `md` (40px), `sm` (32px, the compact reaction buttons: thumbs up/down, copy), `lg`, and the square icon-only `icon` (40px; a circle for primary) and `icon-sm` (32px). An icon-only button always needs an `aria-label`. Source: shadcn. Figma: Buttons (13), Button (Small/Reaction) (16).',
       },
     },
   },
@@ -110,5 +110,15 @@ export const DisabledStates: Story = {
       ]}
       render={(a) => meta.render(a, context)}
     />
+  ),
+};
+
+/** A link has no box: it lines up with the text around it, inside a sentence or on its own line. */
+export const LinkInText: Story = {
+  args: { variant: 'link', size: 'sm', children: 'View supported formats.' },
+  render: (args) => (
+    <p className="text-body-small text-surface-foreground">
+      10 GB max per file. <Button {...args} />
+    </p>
   ),
 };
