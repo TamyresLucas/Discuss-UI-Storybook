@@ -14,13 +14,15 @@ checks clean, keyboard walk, focus management). Screen-reader testing is
 recommended but no longer required for `Stable` (see
 [DECISIONS.md](./DECISIONS.md), 2026-12-07).
 
-**Current summary:** 35 / 76 components at `Planned` (not built yet, and no
+**Current summary:** 32 / 73 components at `Planned` (not built yet, and no
 story until it is — see [STORYBOOK_RULES.md](./STORYBOOK_RULES.md)). 0 `In Progress`, 0
 `Review`, every built component `Stable` (all 41 built rows below plus the components listed under
 **Also added**, signed off together as the starting point on 2026-12-07; from then on a new component
 starts at `Review` and goes through the weekly sign-off), 0 `Deprecated`. The original Storybook scaffold (`Example/Button`,
 `Header`, `Page`) has been removed — it predated this taxonomy and was
 never part of it.
+
+**Dropped from the plan** (2026-12-07, already covered): 63 Card Container (the `Card` component, row 30, with its padding and sections), 69 Link Action (`Button` `variant="link"`, which has no box of its own since 0.50.0), 72 Skeleton Line (a shape of 38 Skeleton, not its own component). **Changed:** 5 Project Switcher is now a persistent **Top Bar** holding the project's name and switcher; it is no longer in the project's side navigation, so `Project Sidebar` can leave its header out. See [DECISIONS.md](./DECISIONS.md), 2026-12-07.
 
 **New dependency:** `@tanstack/react-table` (^9.3.1) and `@tanstack/react-virtual` (^3.14) for `DataTable` — see [DECISIONS.md](./DECISIONS.md). `@phosphor-icons/react` (Figma's icon set) and `react-day-picker` (Calendar — there is no Radix calendar primitive) were added to `packages/ui`.
 
@@ -41,7 +43,7 @@ recorded rationale.
 | 2 | Icon Button | shadcn | Planned |
 | 3 | Project Sidebar | Custom | Stable |
 | 4 | Sidebar Nav Item | Custom | Stable |
-| 5 | Project Switcher | Custom | Planned |
+| 5 | Top Bar (with the project switcher) | Custom | Planned |
 | 6 | Breadcrumb | shadcn | Planned |
 | 7 | Tab Navigation | shadcn | Stable |
 | 8 | Tab Item | shadcn | Stable |
@@ -89,7 +91,7 @@ recorded rationale.
 | 35 | Video Player Card | Custom | Planned |
 | 36 | Progress | shadcn | Stable |
 | 37 | Hover Card | shadcn | Planned |
-| 38 | Skeleton | shadcn | Planned |
+| 38 | Skeleton (block and line) | shadcn | Planned |
 | 39 | Aspect Ratio | shadcn | Planned |
 
 ## Components / Tags & Badges (5)
@@ -138,27 +140,24 @@ recorded rationale.
 | 59 | File List Item | Custom | Planned |
 | 60 | Storage Info | Custom | Planned |
 
-## Layout & Structure — planned, no Storybook section yet (6)
+## Layout & Structure — planned, no Storybook section yet (5)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
 | 61 | Page Header | Custom | Planned |
 | 62 | Section Header | Custom | Planned |
-| 63 | Card Container | shadcn | Planned |
 | 64 | Divider (Separator) | shadcn | Planned |
 | 65 | Accordion | shadcn | Planned |
 | 66 | Resizable | shadcn | Planned |
 
-## Utility — planned; Pagination is under Components / Navigation (6)
+## Utility — planned; Pagination is under Components / Navigation (4)
 
 | # | Component | Source | Stage |
 |---|---|---|---|
 | 67 | Chevron (Expand Icon) | Custom | Planned |
 | 68 | More Menu (…) | Custom | Planned |
-| 69 | Link Action | Custom | Planned |
 | 70 | Context Menu | shadcn | Planned |
 | 71 | Pagination | shadcn | Stable |
-| 72 | Skeleton Line | Custom | Planned |
 
 ## Patterns / Research (4)
 

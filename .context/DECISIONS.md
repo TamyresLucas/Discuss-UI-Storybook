@@ -12,6 +12,18 @@ covered by [COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md) or
 
 ---
 
+## The project's name moves to a persistent top bar; three planned rows dropped as already covered
+
+**Decision (2026-12-07, Tamyres Lucas):** The project switcher (with the project's name) is no longer in the project's
+side navigation: it lives in a persistent top bar above the page. Planned row 5
+becomes **Top Bar (with the project switcher)**, and `Project Sidebar` gets an
+optional header (`project` and `action` optional; without both there is no
+header) instead of products hiding it with class overrides.
+
+Dropped as already covered, so they aren't built twice: **Card Container**
+(the `Card` component), **Link Action** (`Button` `variant="link"`, boxless
+since 0.50.0) and **Skeleton Line** (a shape of `Skeleton`).
+
 ## Stable means design sign-off; screen-reader testing is recommended, not a gate
 
 **Decision (2026-12-07, Tamyres Lucas):** A component becomes `Stable` when
