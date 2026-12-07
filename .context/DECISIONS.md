@@ -12,6 +12,23 @@ covered by [COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md) or
 
 ---
 
+## Contributing on GitHub: CI gates, review only for shared parts
+
+**Decision (2026-12-07, Tamyres Lucas):** With more designers contributing, the
+repo avoids conflicts with automation and claims instead of reviews: a draft PR
+claims a component, the Overlap check comments when two open PRs touch the
+same component, and branches stay short. A PR merges on green required checks
+(`check`, `storybook-tests`, `risk`, `label`) with no reviewer, except for the
+files in `.github/CODEOWNERS` (tokens, shared helpers, the base components
+others build on, dependencies and releases, CI and the rules), which need the
+maintainer's review. The tracker no longer keeps counts by hand (they made every
+component PR conflict on one line); the Storybook page works them out. Design
+review stays in the weekly Slack sign-off, after merge.
+
+**Rejected:** a required reviewer on every PR (the maintainer would be the
+bottleneck); a merge queue (too much ceremony for three people); locking files
+or components (draft PRs and the Overlap comment do the job).
+
 ## The project's name moves to a persistent top bar; three planned rows dropped as already covered
 
 **Decision (2026-12-07, Tamyres Lucas):** The project switcher (with the project's name) is no longer in the project's

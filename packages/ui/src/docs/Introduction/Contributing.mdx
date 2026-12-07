@@ -26,6 +26,25 @@ component). Otherwise it stays in the product as a recipe or a one-off. See
 - **No business logic.** Components never fetch data, read app state or know about routing.
 - **A changeset** (`pnpm changeset`) for any change to `@discuss-ds/ui` or `@discuss-ds/tokens`.
 
+## Working on GitHub
+
+Built so three people can work at once without waiting on each other:
+
+- **Claim it with a draft PR.** Open a draft PR as soon as you start, one component (or one change) per PR.
+  The **Overlap** check comments when another open PR touches the same component; agree who goes first, and the
+  other rebases after it merges.
+- **Keep branches short.** Merge within a few days; rebase on `main` if it moves under you.
+- **Merge your own PR when CI is green.** No reviewer is needed, except for the shared parts that everything else
+  depends on (tokens, shared helpers, `Button`, `Card`, `Field`, `Label`, `Checkbox`, dependencies, CI and the
+  rules in `.context/`): `CODEOWNERS` asks the maintainer to review those.
+- **Required checks:** `check` (lint, tests, story coverage, changeset, build), `storybook-tests` (interaction and
+  accessibility), `risk` (a high-risk PR waits for the maintainer's `risk-approved` label) and `label`
+  (`design-signoff` or `no-signoff`, see [Stable sign-off](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/.context/STABLE_SIGNOFF.md)).
+- **The tracker:** update only your component's row in `.context/COMPONENT_STATUS.md`. The counts on
+  [Component Status](?path=/docs/introduction-component-status--docs) are worked out from the rows.
+- **Releases:** the maintainer merges the "Version Packages" PR, which publishes to npm.
+- **Design review isn't a GitHub step:** merged work goes to the weekly sign-off in Slack, so it never blocks a merge.
+
 ## Stories
 
 - One page per component, titled with the component's exported name.

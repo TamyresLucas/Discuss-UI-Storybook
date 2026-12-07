@@ -1,0 +1,26 @@
+# Required review only where a change spreads to everyone (.context/DECISIONS.md, 2026-12-07,
+# "Contributing on GitHub"). Everything else merges on green CI without waiting for a reviewer.
+# Branch protection: "Require review from Code Owners", 0 other approvals. Admins can bypass for their own PRs.
+
+# Tokens: every component reads them.
+/packages/tokens/                                               @TamyresLucas
+# Shared helpers and the base components others are built from.
+/packages/ui/src/lib/                                           @TamyresLucas
+/packages/ui/src/components/shared/                             @TamyresLucas
+/packages/ui/src/components/Buttons\ &\ Actions/Button.tsx      @TamyresLucas
+/packages/ui/src/components/Data\ Display/Card.tsx              @TamyresLucas
+/packages/ui/src/components/Forms\ &\ Data\ Entry/Field.tsx     @TamyresLucas
+/packages/ui/src/components/Forms\ &\ Data\ Entry/Label.tsx     @TamyresLucas
+/packages/ui/src/components/Forms\ &\ Data\ Entry/Checkbox.tsx  @TamyresLucas
+# Dependencies and releases (the "Version Packages" PR changes these).
+/packages/ui/package.json                                       @TamyresLucas
+/packages/tokens/package.json                                   @TamyresLucas
+/package.json                                                   @TamyresLucas
+/pnpm-lock.yaml                                                 @TamyresLucas
+# The rules, CI and the guardrails themselves.
+/.github/                                                       @TamyresLucas
+/.context/                                                      @TamyresLucas
+/scripts/                                                       @TamyresLucas
+/CLAUDE.md                                                      @TamyresLucas
+# The tracker changes with every component: anyone may update their own row.
+/.context/COMPONENT_STATUS.md
