@@ -5,7 +5,7 @@
     "U09SFDD749G": "Murilo",
     "U09TR8GHUG2": "Taryn"
   },
-  "perRound": 10,
+  "perRound": 5,
   "timezone": "America/Toronto",
   "postDay": "Monday",
   "reminderDay": "Wednesday",
@@ -15,5 +15,7 @@
   "storybookUrl": "https://discuss-design-system-puce.vercel.app",
   "firstRound": "2026-12-14",
   "state": ".claude/ds-stable-review.state.json",
-  "notes": ".context/STABLE_SIGNOFF.md"
+  "notes": ".context/STABLE_SIGNOFF.md",
+  "signOff": "lazy-consensus",
+  "label": "design-signoff"
 }

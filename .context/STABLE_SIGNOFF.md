@@ -1,54 +1,67 @@
 # Stable sign-off
 
-How a component moves from `Review` to `Stable`. Three designers sign off in
-Slack, without a meeting unless something needs discussing. The weekly rounds
+How a component moves from `Review` to `Stable`. Three designers review in
+Slack by **lazy consensus**: one 👍 and no 👎 by Thursday signs a component
+off, so nobody has to react to everything, and a meeting happens only when
+someone objects. The weekly rounds
 are run by the `ds-stable-review` skill (plugin `discuss-ds-workflow`), with
 this repo's values in `.claude/ds-stable-review.json`.
 
 ## Who and where
 
 - **Channel:** #discuss-ui.
-- **Sign-off needs 👍 from all three reviewers** listed in
-  `.claude/ds-stable-review.json`. Only 👍 counts as sign-off; 👎 means
-  changes are needed. Other emoji, and reactions from anyone else, are ignored.
+- **Reviewers:** the three designers listed in `.claude/ds-stable-review.json`.
+  Only 👍 (sign off) and 👎 (needs changes) count. Other emoji, and reactions
+  from anyone else, are ignored.
 - **Review meeting:** "Discuss UI - Design review", Thursdays 1:00–1:30 pm
   (Toronto), with Google Meet transcription on.
 
 ## The weekly round
 
-1. **Monday:** up to 10 components are posted, one message each, with a link to
+1. **Monday:** up to 5 items are posted (new components and changes to existing states), one message each, with a link to
    the component's Storybook page. Components carried over from earlier weeks go
    first, then new ones, oldest first.
 2. **Monday to Thursday:** each reviewer reacts 👍 (sign off) or 👎 (needs
    changes, with a reply in the thread saying what).
-3. **Wednesday:** a reminder in the thread of each component still missing a
-   reaction, naming who hasn't reacted.
-4. **Thursday morning:** the meeting agenda is posted in the channel: every
-   component with a 👎, with what was said; or "nothing to review this week".
+3. **Wednesday:** one reminder in the channel listing the items nobody has
+   reacted to yet.
+4. **Thursday morning:** the round closes. Items with one 👍 or more and no 👎
+   are signed off; items with a 👎 make the meeting agenda, posted in the
+   channel with what was said; if there is none, the meeting is skipped ("nothing
+   to review this week"). Items nobody reacted to carry over.
 5. **After the meeting:** the decisions are read from the transcript and posted
    in each component's thread, with its owner, for correction if misread.
-6. **Every weekday:** a component with 👍 from all three and no 👎 is promoted:
-   one PR changes its story tag to `status:stable` and its row in
-   [COMPONENT_STATUS.md](./COMPONENT_STATUS.md), and records who signed off and
-   when (reactions can be removed later; the PR is the record).
+6. **Signed off:** a new component gets one PR that changes its story tag to
+   `status:stable` and its row in [COMPONENT_STATUS.md](./COMPONENT_STATUS.md);
+   a change gets a comment on the PR that made it. Both record who signed off
+   and when (reactions can be removed later; GitHub is the record).
 
 | Reactions by Thursday | What happens |
 |---|---|
-| 👍 from all three, no 👎 | Promoted to `Stable` |
+| One 👍 or more, no 👎 | Signed off (`Stable` for a new component) |
 | Any 👎 | Discussed at Thursday's review |
-| One or two 👍, no 👎 | Carries over to next week; the 👍 given are kept |
-| None | Carries over to next week |
+| None | Carries over to next week (first in the next round) |
 
 ## Changes and resubmission
 
 - After a 👎, the owner agreed at the meeting makes the change (a design-system
   PR) and replies **resubmit** in the component's thread. A new sign-off message
   is posted in that thread; only reactions on it count.
-- **A Stable component that changes:** a new variant, prop or story keeps it
-  `Stable` with no sign-off. A change to how an existing state looks or behaves
-  (default, hover, focus, disabled, error, selected …) goes into the next round
-  as a change to sign off; the component stays `Stable` meanwhile, and a 👎
-  leads to a follow-up fix, not a demotion.
+- **What needs sign-off:** a new component, and a change to how an existing
+  state of a component looks or behaves (default, hover, focus, disabled, error,
+  selected …). The PR that makes such a change gets the `design-signoff` label
+  (`ds-change` adds it), and the next round picks it up. A new variant, prop or
+  story, docs, a fix that restores the intended look, and token-only work need
+  no sign-off.
+- **Nothing waits on sign-off:** a changed component stays `Stable`, and a 👎
+  leads to a follow-up fix, not a demotion. Releases are never held for a round.
+
+## Keeping it light
+
+Five items a week at most, about 15 minutes of reacting; the meeting only when
+there is a 👎; the bookkeeping (posting, reminder, agenda, notes from the
+transcript, PRs and records) is automated. Review the process every quarter:
+items signed off, 👎 rate, carry-overs, and time spent.
 
 ## Starting point
 

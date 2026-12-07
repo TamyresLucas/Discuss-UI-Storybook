@@ -15,8 +15,8 @@ covered by [COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md) or
 ## Stable means design sign-off; screen-reader testing is recommended, not a gate
 
 **Decision (2026-12-07, Tamyres Lucas):** A component becomes `Stable` when
-three designers sign it off in Slack (the weekly round in
-[STABLE_SIGNOFF.md](./STABLE_SIGNOFF.md)) and it meets the automated a11y,
+the designers sign it off in Slack by lazy consensus, one 👍 and no 👎 by
+Thursday (the weekly round in [STABLE_SIGNOFF.md](./STABLE_SIGNOFF.md)), and it meets the automated a11y,
 keyboard and focus requirements. The screen-reader pass is no longer required
 for `Stable`. Every component built so far was signed off as `Stable` together
 as the starting point.
@@ -27,6 +27,7 @@ designers is something the team can do every week without a bottleneck.
 
 **Rejected:** a "promote" button in Storybook (a static site can't change the
 repo safely); one GitHub PR per component to track sign-off (hard to follow);
+requiring 👍 from all three designers (one busy week blocks everything);
 demoting a Stable component on every change (a bottleneck; only changes to an
 existing state go back for sign-off, and the component stays Stable meanwhile).
 
