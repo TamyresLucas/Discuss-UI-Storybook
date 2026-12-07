@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.49.0
+
+### Minor Changes
+
+- [#190](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/190) [`09b9c27`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/09b9c27ba687965c2a6901a89eb78d4bbaef9221) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - New `Card`: a full-width white card with a 1px border and 12px corners, no padding of its own by default. `padding` adds 16px (`md`) or 24px (`lg`), `tone` colours the border (`selected` accent, `error` destructive) and `interactive` adds a shadow on hover or when something inside has focus. Use it for summaries, chat cards and other bordered panels instead of restyling `QuestionCard`, which stays the respondent-facing question card.
+
 ## 0.48.0
 
 ### Minor Changes
