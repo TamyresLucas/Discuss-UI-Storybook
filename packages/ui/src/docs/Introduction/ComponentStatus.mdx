@@ -1,9 +1,12 @@
 import { Markdown, Meta } from '@storybook/addon-docs/blocks';
 
 import status from '../../../../../.context/COMPONENT_STATUS.md?raw';
+import { trackerSummary } from './trackerCounts';
 
 <Meta title="Introduction/Component Status" />
 
-{/* Rendered from .context/COMPONENT_STATUS.md, the tracker's single source of truth. */}
+{/* Rendered from .context/COMPONENT_STATUS.md, the tracker's single source of truth. The counts are worked out from its rows. */}
+
+<Markdown>{trackerSummary(status)}</Markdown>
 
 <Markdown>{status}</Markdown>

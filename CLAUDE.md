@@ -66,6 +66,11 @@ lands "to be documented later." See
 edit a package's `CHANGELOG.md` by hand. See
 [.changeset/README.md](.changeset/README.md).
 
+**Working on GitHub.** One component per PR, opened as a draft when work
+starts; merge on green required checks; `.github/CODEOWNERS` files need the
+maintainer's review; update only your own tracker row (no hand-kept counts).
+See the Contributing page (`packages/ui/src/docs/Introduction/Contributing.mdx`).
+
 ## Everyday commands
 
 ```bash
