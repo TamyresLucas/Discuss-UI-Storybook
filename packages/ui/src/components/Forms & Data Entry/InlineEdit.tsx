@@ -175,6 +175,9 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     const restoreFocus = React.useRef(false);
     // Set when the `editing` prop opened the field: it is focused without scrolling the page.
     const openedByProp = React.useRef(false);
+    // The value the open draft started from: what the person typed is measured against it, so a value that changes from outside while the field is open (another editor, an AI
+    // change) is never overwritten by an untouched draft.
+    const openedWith = React.useRef(value);
 
     React.useEffect(() => {
       if (editing) {
@@ -196,6 +199,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
 
     const start = () => {
       if (disabled) return;
+      openedWith.current = value;
       setDraft(value);
       setDraftMarks(marks ?? []);
       setError(null);
@@ -213,8 +217,22 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [openRequested]);
 
+    // The value changed from outside while the field is open: a draft the person hasn't touched follows it; one they typed in keeps their text.
+    React.useEffect(() => {
+      if (!editing || value === openedWith.current) return;
+      if (draft === openedWith.current) {
+        setDraft(value);
+        setDraftMarks(marks ?? []);
+        openedWith.current = value;
+      }
+      // Only a new value is read here; the draft and marks are read as they are at that moment.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [value]);
+
     const finish = (commit: boolean, refocus: boolean) => {
-      if (commit && draft !== value) {
+      // Only what the person typed is saved: leaving an untouched field never puts back the value it opened with.
+      const edited = draft !== openedWith.current;
+      if (commit && edited && draft !== value) {
         // An edit that fails validation is not saved: the field stays open and says why.
         const problem = problemWith(draft);
         if (problem) {
@@ -224,13 +242,13 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       }
       setError(null);
       restoreFocus.current = refocus;
-      if (commit && draft !== value) {
+      if (commit && edited && draft !== value) {
         if (valueProp === undefined) setInternal(draft);
         onValueChange?.(draft);
       }
       setEditing(false);
       onEditingChange?.(false);
-      onDraftChange?.(commit ? draft : value);
+      onDraftChange?.(commit && edited ? draft : value);
     };
 
     // Multiline text is body copy: 16px with a 28px line height (text-body-base) so longer text reads with room; a single line keeps the input value style.
