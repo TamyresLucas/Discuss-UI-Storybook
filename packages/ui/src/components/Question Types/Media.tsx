@@ -20,9 +20,12 @@ export interface MediaInfoProps extends Omit<React.HTMLAttributes<HTMLDivElement
 }
 
 // Figma: File upload › video-info-section / image preview — file name + details with a trash button.
-export function MediaInfo({ name, details, onRemove, removeLabel, large, actions, compact = false, className, ...props }: MediaInfoProps) {
+export const MediaInfo = React.forwardRef<HTMLDivElement, MediaInfoProps>(function MediaInfo(
+  { name, details, onRemove, removeLabel, large, actions, compact = false, className, ...props },
+  ref,
+) {
   return (
-    <div className={cn('flex items-center justify-between border-t border-border bg-surface', compact ? 'p-4' : 'px-6 py-4', className)} {...props}>
+    <div ref={ref} className={cn('flex items-center justify-between border-t border-border bg-surface', compact ? 'p-4' : 'px-6 py-4', className)} {...props}>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         {/* The actions sit on the name's line, so the name and its buttons line up and the details run underneath. */}
         <div className="flex min-w-0 items-center gap-2">
@@ -47,7 +50,8 @@ export function MediaInfo({ name, details, onRemove, removeLabel, large, actions
       )}
     </div>
   );
-}
+});
+MediaInfo.displayName = 'MediaInfo';
 
 export interface ImagePreviewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The image (an `<img>`). The preview area is as tall as the image at full width, up to 336px. Leave empty for the fixed-height placeholder fill. */
