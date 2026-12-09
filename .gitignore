@@ -33,3 +33,6 @@ storybook-static
 
 # Local state of the weekly Stable sign-off rounds (rebuilt from Slack if lost)
 .claude/ds-stable-review.state.json
+
+# Claude Design build output (tools/claude-design)
+/dist-claude-design/
