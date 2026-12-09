@@ -2,7 +2,7 @@
 
 The design system of Discuss's research products: the tokens and the React components of `@discuss-ds/ui` {{VERSION}} (tokens {{TOKENS_VERSION}}), built from the design-system repository at `{{COMMIT}}` on {{DATE}}. The components here are the real ones, not look-alikes: a design that mounts them looks and behaves like the product.
 
-This system is kept in sync from code. To change it, change the design system (`/ds-change` in Claude Code); each release republishes it here.
+This system is kept in sync from code and is read-only here. Only people with access to the design-system repository change it, through a reviewed pull request (`/ds-change` in Claude Code); each release republishes it here. Your designs keep their own copy, so editing a design never changes the system.
 
 ## Visual foundations
 
