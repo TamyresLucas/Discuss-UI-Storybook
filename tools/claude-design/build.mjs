@@ -192,6 +192,7 @@ const host = document.getElementById('root');
 (RD.createRoot ? RD.createRoot(host).render(R.createElement(App)) : RD.render(R.createElement(App), host));
 `;
 const previews = {};
+const guidance = {};
 const storyGroups = {};
 for (const file of storyFiles(componentsDir)) {
   const stem = file.split('/').pop().replace('.stories.tsx', '');
@@ -236,6 +237,9 @@ for (const file of storyFiles(componentsDir)) {
   }
   write(`components/${name}/preview.html`, html);
   previews[name] = { section, stories: storyCount, file: relative(root, file) };
+  // The story's docs description is the component's usage guidance (rules such as "Cancel is always ghost").
+  const desc = /description:\s*\{\s*component:\s*(['"`])((?:\\.|(?!\1)[\s\S])*)\1/.exec(readFileSync(file, 'utf8'));
+  if (desc) guidance[name] = desc[2].replace(/\\(['"`\\])/g, '$1').replace(/\\n/g, '\n').trim();
   storyGroups[name] = section;
 }
 report.previews = Object.keys(previews).length;
@@ -250,10 +254,11 @@ for (const name of componentNames) {
     : 'Takes the props of the element it renders.';
   const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const example = `<x-import component-from-global-scope="${NS}.${name}"${d.props?.some((p) => p.name === 'variant') ? ' variant="…"' : ''}>…</x-import>`;
-  const readme = `# ${name}\n\n${summary}\n\n${previews[name] ? `Live preview: every Storybook story of \`${previews[name].file}\`.\n\n` : ''}## Props\n\n${propsTable}\n`;
+  const guide = guidance[name] ? `## Guidelines\n\n${guidance[name]}\n\n` : '';
+  const readme = `# ${name}\n\n${summary}\n\n${guide}${previews[name] ? `Live preview: every Storybook story of \`${previews[name].file}\`.\n\n` : ''}## Props\n\n${propsTable}\n`;
   write(`components/${name}/README.md`, readme);
   const card =
-    `# ${name}\n\n${summary}\n\n## Use it\n\nReact: \`<window.${NS}.${name} … />\`\n\nOn a Design canvas:\n\n\`\`\`html\n${example}\n\`\`\`\n\n` +
+    `# ${name}\n\n${summary}\n\n## Use it\n\nReact: \`<window.${NS}.${name} … />\`\n\nOn a Design canvas:\n\n\`\`\`html\n${example}\n\`\`\`\n\n${guide}` +
     `Props are written kebab-case on \`x-import\` (${d.props?.slice(0, 2).map((p) => `\`${p.name}\` → \`${kebab(p.name)}\``).join(', ') || 'camelCase → kebab-case'}).\n\n## Props\n\n${propsTable}\n`;
   write(`api/components/${name}.md`, card);
 }

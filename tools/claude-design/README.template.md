@@ -18,6 +18,11 @@ This system is kept in sync from code and is read-only here. Only people with ac
 
 Phosphor icons (`@phosphor-icons/react`), regular weight, 16px in controls and 20px in navigation, in the text colour of their context. Components take an icon as a React element (for example `icon={<Trash />}`). On a Design canvas, where Phosphor isn't mounted, draw icons as inline stroke SVG at those sizes; never emoji.
 
+## Buttons
+
+- **Cancel is always `ghost`.** Any button that dismisses without acting (Cancel, Not now, Keep editing) uses `variant="ghost"`, never `outline`. The action it declines sits after it: `default` (primary), or `destructive` for a deletion.
+- One primary (`default`) button per view or dialog.
+
 ## Content
 
 Plain, specific words in sentence case: "Build study", not "BUILD STUDY" or "Let's build your amazing study!". Buttons say what happens. Errors say what happened and what to do next.
