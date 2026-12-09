@@ -1,0 +1,57 @@
+<!-- @dsCard height=288 -->
+<div class="cover">
+  <!--
+    Blocks: plum-950 (brand ink) 272×112, orchid-500 (accent) 144×112, plum-600 120×112, oat-300 (warm tint) 96×112, orchid-200 band 64×48.
+    Arrangement: a strip of unequal bands across the top, the brand slab bleeding off the left edge (top-band skeleton: the name is too wide for its zone).
+    Pattern: modular tiles, from design.md's "data-dense over spacious": dense UI, cards and tags. 2 rows of 16×16 tiles (space-4) on a 24px pitch (space-6), some merged two-wide.
+    Steps and radii: space-4 / space-6 gaps; tiles rx = radius-sm, blocks rx = radius-lg.
+  -->
+  <svg class="band" viewBox="0 0 960 112" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+    <rect class="b-ink blk" x="-12" y="0" width="284" height="112" />
+    <rect class="b-accent blk" x="288" y="0" width="144" height="112" />
+    <rect class="b-plum blk" x="448" y="0" width="120" height="112" />
+    <rect class="b-oat blk" x="584" y="0" width="96" height="112" />
+    <rect class="b-tint blk" x="696" y="64" width="248" height="48" />
+    <g class="tiles">
+      <rect class="t-tint tile" x="32" y="32" width="16" height="16" />
+      <rect class="t-tint tile" x="56" y="32" width="40" height="16" />
+      <rect class="t-tint tile" x="104" y="32" width="16" height="16" />
+      <rect class="t-tint tile" x="128" y="32" width="16" height="16" />
+      <rect class="t-accent tile" x="152" y="32" width="40" height="16" />
+      <rect class="t-tint tile" x="200" y="32" width="16" height="16" />
+      <rect class="t-tint tile" x="32" y="56" width="16" height="16" />
+      <rect class="t-tint tile" x="56" y="56" width="16" height="16" />
+      <rect class="t-accent tile" x="80" y="56" width="16" height="16" />
+      <rect class="t-tint tile" x="104" y="56" width="40" height="16" />
+      <rect class="t-tint tile" x="152" y="56" width="16" height="16" />
+      <rect class="t-tint tile" x="176" y="56" width="40" height="16" />
+      <rect class="t-ink tile" x="712" y="16" width="16" height="16" />
+      <rect class="t-ink tile" x="736" y="16" width="40" height="16" />
+      <rect class="t-accent tile" x="784" y="16" width="16" height="16" />
+      <rect class="t-ink tile" x="808" y="16" width="16" height="16" />
+      <rect class="t-ink tile" x="832" y="16" width="40" height="16" />
+      <rect class="t-ink tile" x="880" y="16" width="16" height="16" />
+    </g>
+  </svg>
+  <div class="words">
+    <h1 class="name">Discuss Design System</h1>
+    <p class="tag">Tokens and {{COUNT}} React components for Discuss research products, v{{VERSION}}.</p>
+  </div>
+</div>
+<style>
+  .cover { width: 960px; height: 288px; box-sizing: border-box; background: var(--sys-color-surface-background); position: relative; overflow: hidden; }
+  .band { position: absolute; left: 0; top: 0; width: 960px; height: 112px; }
+  .blk { rx: var(--sys-radius-lg); }
+  .tile { rx: var(--sys-radius-sm); }
+  .b-ink { fill: var(--sys-color-plum-950); }
+  .b-accent { fill: var(--sys-color-orchid-500); }
+  .b-plum { fill: var(--sys-color-plum-600); }
+  .b-oat { fill: var(--sys-color-oat-300); }
+  .b-tint { fill: var(--sys-color-orchid-200); }
+  .t-tint { fill: var(--sys-color-orchid-200); }
+  .t-accent { fill: var(--sys-color-orchid-500); }
+  .t-ink { fill: var(--sys-color-plum-950); }
+  .words { position: absolute; left: 48px; top: 152px; max-width: 864px; }
+  .name { margin: 0; font-family: var(--sys-font-family-display); font-size: 64px; line-height: 0.95; font-weight: 600; color: var(--sys-color-foreground); letter-spacing: -0.02em; }
+  .tag { margin: 16px 0 0; font-family: var(--sys-font-family-sans); font-size: 14px; color: var(--sys-color-secondary-muted-foreground); }
+</style>
