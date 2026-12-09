@@ -151,3 +151,30 @@ function ControlledExample(args: React.ComponentProps<typeof InlineEdit>) {
 export const Controlled: Story = {
   render: (args) => <ControlledExample {...args} />,
 };
+
+function ChangedWhileOpenExample(args: React.ComponentProps<typeof InlineEdit>) {
+  const [value, setValue] = React.useState('The value when the field was opened');
+  return (
+    <div className="flex flex-col gap-2">
+      <InlineEdit {...args} value={value} onValueChange={setValue} />
+      <button type="button" className="self-start text-ui-caption text-primary underline" onClick={() => setValue('A value set from outside the field')}>
+        Change the value from outside
+      </button>
+      <p className="text-ui-caption text-secondary-muted-foreground">Saved: {value}</p>
+    </div>
+  );
+}
+
+/**
+ * The value changes from outside while the field is open (another editor, an assistant): an untouched field shows the new value and leaving it keeps it; text the person typed is
+ * kept and saved when they leave. The play function opens the field and changes the value from outside.
+ */
+export const ChangedWhileOpen: Story = {
+  render: (args) => <ChangedWhileOpenExample {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: /value when the field was opened/ }));
+    canvas.getByRole('button', { name: 'Change the value from outside' }).click();
+    await expect(canvas.getByRole('textbox')).toHaveValue('A value set from outside the field');
+  },
+};

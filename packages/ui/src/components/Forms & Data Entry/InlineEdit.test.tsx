@@ -60,6 +60,33 @@ describe('InlineEdit', () => {
     expect(screen.getByRole('button')).toHaveTextContent('Add a name');
   });
 
+  describe('a value that changes while the field is open', () => {
+    it('is taken into an untouched draft, and leaving the field does not put the old value back', async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+      const { rerender } = render(<InlineEdit aria-label="Name" value="Alpha" onValueChange={onValueChange} />);
+      await user.click(screen.getByRole('button'));
+      rerender(<InlineEdit aria-label="Name" value="Changed elsewhere" onValueChange={onValueChange} />);
+      const field = screen.getByRole('textbox', { name: 'Name' });
+      expect(field).toHaveValue('Changed elsewhere');
+      await user.tab();
+      expect(onValueChange).not.toHaveBeenCalled();
+    });
+
+    it('keeps what the person typed, which is saved on leaving', async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+      const { rerender } = render(<InlineEdit aria-label="Name" value="Alpha" onValueChange={onValueChange} />);
+      await user.click(screen.getByRole('button'));
+      const field = screen.getByRole('textbox', { name: 'Name' });
+      await user.type(field, ' typed');
+      rerender(<InlineEdit aria-label="Name" value="Changed elsewhere" onValueChange={onValueChange} />);
+      expect(field).toHaveValue('Alpha typed');
+      await user.keyboard('{Enter}');
+      expect(onValueChange).toHaveBeenCalledExactlyOnceWith('Alpha typed');
+    });
+  });
+
   it('commits on Enter and returns focus to the button', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
