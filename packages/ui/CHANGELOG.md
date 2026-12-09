@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.51.1
+
+### Patch Changes
+
+- [#199](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/199) [`8322fe7`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/8322fe7da59ac9af2439f9e3d88f26ba79232b66) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InlineEdit: a `value` that changes while the field is open (another editor, an assistant) is no longer overwritten. An untouched field shows the new value, and leaving it saves nothing; text the person typed is kept and saved as before.
+
 ## 0.51.0
 
 ### Minor Changes
