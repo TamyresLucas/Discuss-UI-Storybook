@@ -120,6 +120,7 @@ describe('DropdownMenu', () => {
     expect(item.className).toContain('data-[state=checked]:font-semibold');
     expect(item.className).toContain('data-[state=unchecked]:text-secondary-muted-foreground');
     expect(item.className).toContain('data-[state=checked]:data-[highlighted]:text-accent-soft-foreground');
+    expect(item.className).toContain('data-[state=unchecked]:data-[highlighted]:text-accent-soft-foreground');
   });
 
   it('has no accessibility violations when open', async () => {
