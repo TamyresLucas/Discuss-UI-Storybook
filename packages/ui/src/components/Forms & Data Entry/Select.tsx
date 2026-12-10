@@ -82,8 +82,8 @@ export const SelectItem = React.forwardRef<React.ElementRef<typeof SelectPrimiti
       className={cn(
         'relative flex cursor-default items-center gap-2 rounded-sm py-2 pr-4 pl-8 text-sm text-popover-foreground select-none',
         'outline-none data-[highlighted]:bg-accent-soft data-[highlighted]:text-accent-soft-foreground data-[state=unchecked]:data-[highlighted]:text-accent-soft-foreground',
-        // Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and the regular surface-foreground text. Not selected: secondary-muted-foreground, the support-text colour.
-        'data-[state=unchecked]:text-secondary-muted-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:text-surface-foreground',
+        // Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and the regular surface-foreground text in semibold. Not selected: secondary-muted-foreground, the support-text colour.
+        'data-[state=unchecked]:text-secondary-muted-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:text-surface-foreground data-[state=checked]:font-semibold',
         // Hovering a selected option still shows the orchid hover.
         'data-[state=checked]:data-[highlighted]:bg-accent-soft data-[state=checked]:data-[highlighted]:bg-none data-[state=checked]:data-[highlighted]:text-accent-soft-foreground',
         className,

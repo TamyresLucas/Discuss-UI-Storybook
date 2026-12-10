@@ -59,6 +59,7 @@ describe('Select', () => {
     expect(option).toHaveAttribute('data-state', 'checked');
     expect(option.className).toContain('data-[state=checked]:bg-secondary');
     expect(option.className).toContain('data-[state=checked]:text-surface-foreground');
+    expect(option.className).toContain('data-[state=checked]:font-semibold');
     expect(option.className).toContain('data-[state=unchecked]:text-secondary-muted-foreground');
   });
 
