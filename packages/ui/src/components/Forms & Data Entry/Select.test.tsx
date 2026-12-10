@@ -49,6 +49,17 @@ describe('Select', () => {
     expect(screen.getByRole('combobox', { name: 'Language' })).toHaveTextContent('Portuguese');
   });
 
+  it('gives the selected option the side navigation oat fill', async () => {
+    const user = userEvent.setup();
+    renderLanguageSelect({ defaultValue: 'en' });
+
+    await user.click(screen.getByRole('combobox', { name: 'Language' }));
+
+    const option = await screen.findByRole('option', { name: 'English' });
+    expect(option).toHaveAttribute('data-state', 'checked');
+    expect(option.className).toContain('data-[state=checked]:bg-secondary');
+  });
+
   it('has no accessibility violations when closed', async () => {
     const { container } = renderLanguageSelect();
     expect(await axe(container)).toHaveNoViolations();
