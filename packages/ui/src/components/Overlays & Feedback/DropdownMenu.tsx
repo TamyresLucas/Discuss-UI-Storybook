@@ -6,8 +6,20 @@ import { cn } from '../../lib/utils';
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-export const DropdownMenuGroup = DropdownMenuPrimitive.Group;
-export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
+// Options are 4px (space-1) apart, inside a group as well as directly in the menu, so adjacent fills (selected, hover) never touch.
+const optionGap = 'flex flex-col gap-1';
+
+export const DropdownMenuGroup = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Group>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Group>
+>(({ className, ...props }, ref) => <DropdownMenuPrimitive.Group ref={ref} className={cn(optionGap, className)} {...props} />);
+DropdownMenuGroup.displayName = 'DropdownMenuGroup';
+
+export const DropdownMenuRadioGroup = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.RadioGroup>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioGroup>
+>(({ className, ...props }, ref) => <DropdownMenuPrimitive.RadioGroup ref={ref} className={cn(optionGap, className)} {...props} />);
+DropdownMenuRadioGroup.displayName = 'DropdownMenuRadioGroup';
 export const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 
 // Figma: Dropdown Menu (50) — white card, 1px border, 8px radius, 4px padding and 2px between items.
@@ -48,7 +60,7 @@ export const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       style={{ zIndex: 'var(--sys-z-30)' }}
-      className={cn(contentClasses, 'group/menu flex flex-col gap-0.5', className)}
+      className={cn(contentClasses, 'group/menu', optionGap, className)}
       {...useKeyboardModality(onKeyDown, onPointerMove)}
       {...props}
     />
@@ -171,7 +183,7 @@ export const DropdownMenuSubContent = React.forwardRef<
     <DropdownMenuPrimitive.SubContent
       ref={ref}
       style={{ zIndex: 'var(--sys-z-30)' }}
-      className={cn(contentClasses, 'group/menu flex flex-col gap-0.5', className)}
+      className={cn(contentClasses, 'group/menu', optionGap, className)}
       {...useKeyboardModality(onKeyDown, onPointerMove)}
       {...props}
     />

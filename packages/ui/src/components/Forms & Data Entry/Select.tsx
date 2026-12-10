@@ -66,8 +66,8 @@ export const SelectContent = React.forwardRef<React.ElementRef<typeof SelectPrim
         )}
         {...props}
       >
-        {/* 2px (space-0-5) between options, so adjacent fills (selected, hover) never touch. */}
-        <SelectPrimitive.Viewport className="flex flex-col gap-0.5 p-1">{children}</SelectPrimitive.Viewport>
+        {/* 4px (space-1) between options, so adjacent fills (selected, hover) never touch. */}
+        <SelectPrimitive.Viewport className="flex flex-col gap-1 p-1">{children}</SelectPrimitive.Viewport>
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   ),
