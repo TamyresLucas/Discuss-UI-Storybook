@@ -59,11 +59,11 @@ DropdownMenuContent.displayName = 'DropdownMenuContent';
 const itemBase =
   'relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-body-base text-surface-foreground outline-none select-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50';
 const itemHover =
-  'not-data-[state=checked]:data-[highlighted]:bg-accent-soft group-data-[keyboard]/menu:data-[highlighted]:outline-solid group-data-[keyboard]/menu:data-[highlighted]:outline-2 group-data-[keyboard]/menu:data-[highlighted]:-outline-offset-2 group-data-[keyboard]/menu:data-[highlighted]:outline-ring';
-// Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and foreground text, so a chosen option reads the same everywhere.
+  'data-[highlighted]:bg-accent-soft group-data-[keyboard]/menu:data-[highlighted]:outline-solid group-data-[keyboard]/menu:data-[highlighted]:outline-2 group-data-[keyboard]/menu:data-[highlighted]:-outline-offset-2 group-data-[keyboard]/menu:data-[highlighted]:outline-ring';
+// Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and the regular surface-foreground text, so a chosen option reads the same everywhere. Hovered, it still shows the orchid hover fill.
 // Not selected: secondary-foreground text.
 const selectedItem =
-  'data-[state=unchecked]:text-secondary-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:text-ui-label-large data-[state=checked]:text-foreground';
+  'data-[state=unchecked]:text-secondary-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:text-ui-label-large data-[state=checked]:text-surface-foreground data-[state=checked]:data-[highlighted]:bg-accent-soft data-[state=checked]:data-[highlighted]:bg-none';
 
 export interface DropdownMenuItemProps extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> {
   /** Secondary line under the label. */
@@ -119,7 +119,7 @@ export interface DropdownMenuSelectableItemProps {
   description?: React.ReactNode;
 }
 
-/** A checkable item: the selected state has the side navigation's oat fill, foreground text and a trailing check (Figma: State = Selected). */
+/** A checkable item: the selected state has the side navigation's oat fill, regular text colour and a trailing check (Figma: State = Selected). */
 export const DropdownMenuCheckboxItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem> & DropdownMenuSelectableItemProps

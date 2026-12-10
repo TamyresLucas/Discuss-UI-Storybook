@@ -116,7 +116,7 @@ describe('DropdownMenu', () => {
     const item = await screen.findByRole('menuitemradio', { name: 'Design' });
     expect(item.className).toContain('data-[state=checked]:bg-secondary');
     expect(item.className).toContain('data-[state=checked]:from-overlay-dark-5');
-    expect(item.className).toContain('data-[state=checked]:text-foreground');
+    expect(item.className).toContain('data-[state=checked]:text-surface-foreground');
     expect(item.className).toContain('data-[state=unchecked]:text-secondary-foreground');
   });
 
