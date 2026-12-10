@@ -118,6 +118,7 @@ describe('DropdownMenu', () => {
     expect(item.className).toContain('data-[state=checked]:from-overlay-dark-5');
     expect(item.className).toContain('data-[state=checked]:text-surface-foreground');
     expect(item.className).toContain('data-[state=unchecked]:text-secondary-foreground');
+    expect(item.className).toContain('data-[state=checked]:data-[highlighted]:text-accent-soft-foreground');
   });
 
   it('has no accessibility violations when open', async () => {

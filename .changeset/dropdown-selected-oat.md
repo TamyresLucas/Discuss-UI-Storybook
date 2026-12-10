@@ -2,4 +2,4 @@
 "@discuss-ds/ui": patch
 ---
 
-DropdownMenu and Select: the selected option now has the same oat fill as the selected item in the side panel navigation (`bg-secondary` with the 5% dark overlay) and the regular `surface-foreground` text; options that aren't selected use `secondary-foreground` text. Hovering any option, selected or not, shows the orchid hover fill.
+DropdownMenu and Select: the selected option now has the same oat fill as the selected item in the side panel navigation (`bg-secondary` with the 5% dark overlay) and the regular `surface-foreground` text; options that aren't selected use `secondary-foreground` text. Hovering any option, selected or not, shows the orchid hover fill; a hovered selected option's text takes the ghost button's hover text colour (`accent-soft-foreground`).

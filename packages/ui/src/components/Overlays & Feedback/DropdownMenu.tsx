@@ -60,10 +60,10 @@ const itemBase =
   'relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-body-base text-surface-foreground outline-none select-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50';
 const itemHover =
   'data-[highlighted]:bg-accent-soft group-data-[keyboard]/menu:data-[highlighted]:outline-solid group-data-[keyboard]/menu:data-[highlighted]:outline-2 group-data-[keyboard]/menu:data-[highlighted]:-outline-offset-2 group-data-[keyboard]/menu:data-[highlighted]:outline-ring';
-// Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and the regular surface-foreground text, so a chosen option reads the same everywhere. Hovered, it still shows the orchid hover fill.
+// Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and the regular surface-foreground text, so a chosen option reads the same everywhere. Hovered, it shows the orchid hover fill with the ghost button's hover text colour (accent-soft-foreground).
 // Not selected: secondary-foreground text.
 const selectedItem =
-  'data-[state=unchecked]:text-secondary-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:text-ui-label-large data-[state=checked]:text-surface-foreground data-[state=checked]:data-[highlighted]:bg-accent-soft data-[state=checked]:data-[highlighted]:bg-none';
+  'data-[state=unchecked]:text-secondary-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:text-ui-label-large data-[state=checked]:text-surface-foreground data-[state=checked]:data-[highlighted]:bg-accent-soft data-[state=checked]:data-[highlighted]:bg-none data-[state=checked]:data-[highlighted]:text-accent-soft-foreground';
 
 export interface DropdownMenuItemProps extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> {
   /** Secondary line under the label. */
