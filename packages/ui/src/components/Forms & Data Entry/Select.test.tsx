@@ -58,6 +58,8 @@ describe('Select', () => {
     const option = await screen.findByRole('option', { name: 'English' });
     expect(option).toHaveAttribute('data-state', 'checked');
     expect(option.className).toContain('data-[state=checked]:bg-secondary');
+    expect(option.className).toContain('data-[state=checked]:text-foreground');
+    expect(option.className).toContain('data-[state=unchecked]:text-secondary-foreground');
   });
 
   it('has no accessibility violations when closed', async () => {
