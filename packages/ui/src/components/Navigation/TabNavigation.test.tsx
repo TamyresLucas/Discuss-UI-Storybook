@@ -43,6 +43,23 @@ describe('TabNavigation / TabItem', () => {
     expect(tab).toHaveClass('data-[state=inactive]:font-normal', 'data-[state=inactive]:text-secondary-muted-foreground');
   });
 
+  it('gives toggle and underline tabs the dropdown hover too', () => {
+    for (const variant of ['toggle', 'underline'] as const) {
+      const { unmount } = render(
+        <Tabs defaultValue="a">
+          <TabNavigation aria-label="Views" variant={variant}>
+            <TabItem value="a">A</TabItem>
+            <TabItem value="b">B</TabItem>
+          </TabNavigation>
+        </Tabs>,
+      );
+      for (const name of ['A', 'B']) {
+        expect(screen.getByRole('tab', { name })).toHaveClass('hover:bg-accent-soft', 'hover:text-accent-soft-foreground', 'data-[state=active]:hover:text-accent-soft-foreground');
+      }
+      unmount();
+    }
+  });
+
   it('switches tabs on click', async () => {
     const user = userEvent.setup();
     render(<Example />);
