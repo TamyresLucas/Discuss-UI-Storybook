@@ -11,9 +11,10 @@ const base =
   'inline-flex h-7 items-center justify-center gap-1 whitespace-nowrap px-2.5 py-1 text-ui-label transition-colors disabled:pointer-events-none disabled:opacity-50';
 // `relative` puts the tab above the TabNavigation's sliding indicator, which draws the selected tab's background.
 // Unselected: regular weight in secondary-muted-foreground, the support-text colour (as in DropdownMenu, Select and SidebarNavItem); the selected tab keeps
-// the label weight and the regular text colour. The inactive hover and disabled rules repeat the state so they win over the inactive colour.
+// the label weight and the regular text colour. Hover, selected or not, is the dropdown's: the accent-soft fill with accent-soft-foreground text.
+// The inactive hover and disabled rules repeat the state so they win over the inactive colour.
 const filter =
-  'relative rounded-full text-surface-foreground data-[state=inactive]:font-normal data-[state=inactive]:text-secondary-muted-foreground hover:text-accent-foreground data-[state=inactive]:hover:text-accent-foreground data-[state=active]:hover:bg-accent-soft data-[state=active]:hover:text-accent-soft-foreground disabled:text-muted-foreground data-[state=inactive]:disabled:text-muted-foreground';
+  'relative rounded-full text-surface-foreground data-[state=inactive]:font-normal data-[state=inactive]:text-secondary-muted-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=inactive]:hover:text-accent-soft-foreground disabled:text-muted-foreground data-[state=inactive]:disabled:text-muted-foreground';
 const toggle =
   'relative rounded-sm text-secondary-muted-foreground hover:text-surface-foreground data-[state=active]:text-surface-foreground';
 

@@ -27,18 +27,20 @@ describe('TabNavigation / TabItem', () => {
     expect(screen.getByText('All rows')).toBeVisible();
   });
 
-  it('turns the text of an unselected filter tab accent-foreground on hover', () => {
+  it('gives a filter tab the dropdown hover, selected or not: accent-soft fill and accent-soft-foreground text', () => {
     render(<Example />);
-    const tab = screen.getByRole('tab', { name: 'Active' });
-    expect(tab).toHaveClass('hover:text-accent-foreground');
-    expect(tab).not.toHaveClass('hover:text-accent');
+    for (const name of ['All', 'Active']) {
+      const tab = screen.getByRole('tab', { name });
+      expect(tab).toHaveClass('hover:bg-accent-soft', 'hover:text-accent-soft-foreground');
+    }
+    expect(screen.getByRole('tab', { name: 'Active' })).toHaveClass('data-[state=inactive]:hover:text-accent-soft-foreground');
   });
 
   it('shows an unselected filter tab in regular weight and the support-text colour', () => {
     render(<Example />);
     const tab = screen.getByRole('tab', { name: 'Active' });
     expect(tab).toHaveAttribute('data-state', 'inactive');
-    expect(tab).toHaveClass('data-[state=inactive]:font-normal', 'data-[state=inactive]:text-secondary-muted-foreground', 'data-[state=inactive]:hover:text-accent-foreground');
+    expect(tab).toHaveClass('data-[state=inactive]:font-normal', 'data-[state=inactive]:text-secondary-muted-foreground');
   });
 
   it('switches tabs on click', async () => {
