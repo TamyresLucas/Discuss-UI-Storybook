@@ -163,10 +163,11 @@ opaque results `--sys-color-destructive-hover` / `--sys-color-destructive-soft-h
 it as `bg-linear-to-r from-overlay-destructive-20 to-overlay-destructive-20`
 over `bg-destructive-soft`. It follows Dark because it is derived from the text
 token (and redefined in the Dark scope).
-`--sys-color-overlay-oat-10` is the other: `oat-500` at 10%, a very light oat
-tint for the project sidebar, used as `bg-linear-to-r from-overlay-oat-10
-to-overlay-oat-10` over `bg-surface`. It stays lighter than the `secondary`
-(oat-100) selected fill so a selected item still stands out on it.
+`--sys-color-overlay-oat-5` is the other: `oat-500` at 5%, a very light oat
+tint for the project sidebar, used as `bg-linear-to-r from-overlay-oat-5
+to-overlay-oat-5` over `bg-surface`. Over white it stays lighter than the
+`oat-50` page background (so the sidebar reads apart from the page) and than
+the `secondary` (oat-100) selected fill.
 **Ask design to create matching Figma variables** so these can join the drift
 check.
 
