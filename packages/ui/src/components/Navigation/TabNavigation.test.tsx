@@ -34,6 +34,13 @@ describe('TabNavigation / TabItem', () => {
     expect(tab).not.toHaveClass('hover:text-accent');
   });
 
+  it('shows an unselected filter tab in regular weight and the support-text colour', () => {
+    render(<Example />);
+    const tab = screen.getByRole('tab', { name: 'Active' });
+    expect(tab).toHaveAttribute('data-state', 'inactive');
+    expect(tab).toHaveClass('data-[state=inactive]:font-normal', 'data-[state=inactive]:text-secondary-muted-foreground', 'data-[state=inactive]:hover:text-accent-foreground');
+  });
+
   it('switches tabs on click', async () => {
     const user = userEvent.setup();
     render(<Example />);
