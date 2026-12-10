@@ -23,6 +23,35 @@ describe('ProjectSidebar', () => {
     expect(nav.firstElementChild).toHaveClass('overflow-y-auto');
   });
 
+  it('collapsed, becomes the secondary rail: icon squares with captions, no section label, no carets', () => {
+    const onPick = vi.fn();
+    render(
+      <ProjectSidebar aria-label="Project" label="Project" collapsed>
+        <SidebarNavItem icon={<svg />} label="Overview" selected />
+        <SidebarNavItem icon={<svg />} label="Insights" expandable onClick={onPick} />
+      </ProjectSidebar>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Project' });
+    expect(nav).toHaveClass('w-16', 'from-overlay-oat-5');
+    expect(screen.queryByText('Project')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Overview' })).toHaveAttribute('aria-current', 'page');
+    const insights = screen.getByRole('button', { name: 'Insights' });
+    expect(insights).not.toHaveAttribute('aria-expanded');
+    expect(insights.querySelectorAll('svg')).toHaveLength(1);
+    fireEvent.click(insights);
+    expect(onPick).toHaveBeenCalledOnce();
+  });
+
+  it('has no accessibility violations when collapsed', async () => {
+    const { container } = render(
+      <ProjectSidebar aria-label="Project" collapsed>
+        <SidebarNavItem icon={<svg />} label="Overview" selected />
+        <SidebarNavItem icon={<svg />} label="Settings" />
+      </ProjectSidebar>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('shows the section label above the items and names the list with it', () => {
     render(
       <ProjectSidebar aria-label="Project navigation" label="Project">

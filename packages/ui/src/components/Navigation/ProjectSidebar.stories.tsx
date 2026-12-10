@@ -1,7 +1,8 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Clipboard, House, Lightbulb, PencilRuler, Sliders, Video } from '@phosphor-icons/react';
+import { Clipboard, House, Lightbulb, PencilRuler, SidebarSimple, Sliders, Video } from '@phosphor-icons/react';
 
+import { Button } from '../Buttons & Actions/Button';
 import { VariantGrid } from '../shared/VariantGrid';
 
 import { ProjectSidebar } from './ProjectSidebar';
@@ -16,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The project's navigation beside the page: a 240px column with an optional section label, then `SidebarNavItem` rows from the top. It has no header: the project's name is in the top bar above the page (see Under a top bar). Rows: (a 16px icon, the label and, for a group of pages, a caret; selected rows are filled — Figma: \"Secondary menu items\"). Figma: \"Project navigation\". The consumer owns the selection. Source: Custom.",
+          "The project's navigation beside the page: a 240px column with an optional section label, then `SidebarNavItem` rows from the top. It has no header: the project's name is in the top bar above the page (see Under a top bar). `collapsed` turns it into the builder's secondary rail (`NavRail`, Figma \"Design rail\"): 64px, each row an icon square with its caption under it, no section label and no carets (see Collapsed). Rows: (a 16px icon, the label and, for a group of pages, a caret; selected rows are filled — Figma: \"Secondary menu items\"). Figma: \"Project navigation\". The consumer owns the selection. Source: Custom.",
       },
     },
   },
@@ -55,10 +56,16 @@ export const Default: Story = {
 
 function SidebarUnderTopBar(args: React.ComponentProps<typeof ProjectSidebar>) {
   const [page, setPage] = React.useState('overview');
+  const [collapsed, setCollapsed] = React.useState(false);
   return (
     <div className="flex h-screen flex-col">
-      <div className="flex h-16 shrink-0 items-center border-b border-border bg-surface px-3 text-ui-label text-surface-foreground">Welcome Viewer Project</div>
-      <ProjectSidebar {...args} className="min-h-0 flex-1">
+      <div className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-surface px-3 text-ui-label text-surface-foreground">
+        <Button variant="ghost" size="icon-sm" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-pressed={collapsed} onClick={() => setCollapsed((c) => !c)}>
+          <SidebarSimple />
+        </Button>
+        Welcome Viewer Project
+      </div>
+      <ProjectSidebar {...args} collapsed={collapsed} className="min-h-0 flex-1">
         {ITEMS.map((item) => (
           <SidebarNavItem key={item.id} icon={item.icon} label={item.label} expandable={item.expandable} selected={page === item.id} onClick={() => setPage(item.id)} />
         ))}
@@ -67,9 +74,15 @@ function SidebarUnderTopBar(args: React.ComponentProps<typeof ProjectSidebar>) {
     );
 }
 
-/** In a page: the project's name is in the top bar above, and the sidebar fills the height below it. */
+/** In a page: the project's name is in the top bar above, and the sidebar fills the height below it. The button in the top bar collapses it into the rail and back. */
 export const UnderTopBar: Story = {
   render: (args) => <SidebarUnderTopBar {...args} />,
+};
+
+/** Collapsed: the builder's secondary rail, the same items as icon squares with captions. */
+export const Collapsed: Story = {
+  args: { collapsed: true },
+  render: (args) => <Sidebar {...args} />,
 };
 
 /** One `SidebarNavItem` row in each state. */
