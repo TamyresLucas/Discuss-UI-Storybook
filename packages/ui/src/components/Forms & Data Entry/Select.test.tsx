@@ -59,7 +59,7 @@ describe('Select', () => {
     expect(option).toHaveAttribute('data-state', 'checked');
     expect(option.className).toContain('data-[state=checked]:bg-secondary');
     expect(option.className).toContain('data-[state=checked]:text-surface-foreground');
-    expect(option.className).toContain('data-[state=unchecked]:text-secondary-foreground');
+    expect(option.className).toContain('data-[state=unchecked]:text-secondary-muted-foreground');
   });
 
   it('has no accessibility violations when closed', async () => {
