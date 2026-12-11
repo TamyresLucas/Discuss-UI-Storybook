@@ -48,6 +48,17 @@ describe('InlineNumberEdit', () => {
     expect(screen.queryByRole('spinbutton')).toBeNull();
   });
 
+  it('reads as plain text when disabled: no fade, no pencil, no "Edit" in its name', () => {
+    const { container, rerender } = render(<InlineNumberEdit aria-label="Question 2" value={3} unit="minutes" />);
+    expect(screen.getByRole('button', { name: 'Question 2: 3 minutes. Edit' })).toBeInTheDocument();
+    expect(container.querySelector('svg')).toBeInTheDocument();
+    rerender(<InlineNumberEdit aria-label="Question 2" value={3} unit="minutes" disabled />);
+    const read = screen.getByRole('button', { name: 'Question 2: 3 minutes' });
+    expect(read).toHaveClass('disabled:cursor-default');
+    expect(read.className).not.toMatch(/disabled:opacity|cursor-not-allowed/);
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(<InlineNumberEdit aria-label="Minutes" value={4} unit="minutes" />);
     expect(await axe(container)).toHaveNoViolations();

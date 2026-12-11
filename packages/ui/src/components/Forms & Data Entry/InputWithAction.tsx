@@ -29,7 +29,8 @@ export const InputWithAction = React.forwardRef<HTMLInputElement, InputWithActio
       {(control) => (
         <div
           className={cn(
-            'flex min-h-10 w-full items-center gap-2 rounded-md border bg-surface py-2 pr-1 pl-3 transition-colors',
+            // The field hugs its button: 4px above, below and to the right of it (py-1 pr-1).
+            'flex min-h-10 w-full items-center gap-2 rounded-md border bg-surface py-1 pr-1 pl-3 transition-colors',
             'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring',
             status === 'error' ? 'border-destructive' : 'border-input-muted hover:border-input-accent focus-within:border-input-muted',
             tags ? 'pl-1' : null,

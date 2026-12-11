@@ -1,5 +1,76 @@
 # @discuss-ds/ui
 
+## 0.53.0
+
+### Minor Changes
+
+- [#209](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/209) [`2c9689a`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/2c9689a2ffbfbad475a55098a0a76adc8a52752e) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - TabItem: new `icon` and `selectedIcon` props. `icon` sits before the label (or alone, in an icon-only tab), and `selectedIcon` replaces it while the tab is selected, e.g. the icon's filled version. Leave `selectedIcon` out when the icon has no filled version (like Code); the icon then stays the same. Tabs that pass their icon as children work as before.
+
+### Patch Changes
+
+- [#208](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/208) [`97dc172`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/97dc172f78b737dd33f7cfe72a17900fa85ba916) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Button: a disabled outline button, with a label or icon-only, now looks exactly like a disabled icon-only primary one: the `border` colour, no fill and a `muted-foreground` icon, at full opacity. It used to also fade to 50% opacity, so it looked lighter than the primary one; the labelled outline button also had a darker `input-muted` border.
+  
+  A disabled ghost button now shows the same `muted-foreground` text and icon at full opacity, still with no border or fill (it used to fade to 50%).
+
+- [#213](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/213) [`45e16b7`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/45e16b727dd888678217c6eb65ddf7b662f37a8f) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Card: text inside a card is now the regular text colour (`surface-foreground`). It used to inherit the page's plum `foreground`. Anything in the card that sets its own colour keeps it.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: a group row's label (caret, value and count) now sits in the vertical middle of the row. It used to sit 5px high, on the text baseline with descender space under it.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: with infinite scrolling (`onLoadMore`), the header now stays in view while the rows scroll, as it already did with virtualization and row pinning. Pass `stickyHeader={false}` to turn it off.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: columns keep the same width while `loading` and once the rows arrive. Any column that sets a `size` now fixes the table's column widths (as `enableColumnSizing` does), so placeholder rows no longer change the layout. Without sizes, widths still follow the content. A right-aligned column (e.g. an amount) also shows its loading placeholder on the right, where its values will be.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: the row pin button shows a filled pin while the row is pinned and the regular pin when it isn't. It used to show a crossed-out pin on pinned rows.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: pinned columns now always show their edge line. A column pinned to the end (e.g. Amount) has a visible line on its left, and a column pinned to the start keeps its right line while the table scrolls sideways. Before, the end-pinned line was drawn off-screen and the start-pinned one scrolled away.
+
+- [#217](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/217) [`d185117`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/d1851177bf7b46a8d8ca5f5aed3c222fb297479d) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: a pinned row now takes the alternate background (`background`, the colour of a zebra table's even rows), including its pinned-column cells, to set it apart from the other rows. Because of that, `striped` is ignored when `enableRowPinning` is on, so zebra rows can't be mistaken for pinned ones.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: column structure is now marked with borders.
+  
+  - A column that merges rows (`spanRows`) has a right border on every cell, so the rows beside a merged cell read as belonging to it.
+  - A header group (e.g. "Details" over Role and Status) is marked by a left and right border down every row, from the header to the footer.
+  
+  There's no border at the table's own edges, and where one group ends and the next begins there's a single line.
+
+- [#214](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/214) [`7e06c2c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/7e06c2c0fd99aaa1e36d5bf9ccaafa250a6297d6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: the toolbar buttons (Columns, Group by and Compact) are now the regular button size, 40px tall like the search bar beside them, instead of the small 32px size.
+
+- [#210](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/210) [`263d636`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/263d636fa045b9e6897e502b63f9da7b78e27b17) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InlineEdit: a disabled field now reads as plain text. Its value is at full strength with the normal cursor (it used to fade to 50% with a "not allowed" cursor), hovering it shows no pencil or background, and its accessible name no longer ends in "Edit".
+
+- [#211](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/211) [`c058b3a`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/c058b3a5ce68ff13c9a7df5047450ff34846a3d0) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InlineNumberEdit: a disabled field now reads as plain text, like a disabled InlineEdit. Its value is at full strength with the normal cursor (it used to fade to 50% with a "not allowed" cursor), hovering it shows no pencil or background, and its accessible name no longer ends in "Edit".
+
+- [#212](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/212) [`fe88ef8`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/fe88ef8ab6f815a0be6a1c2431d8249e0d42ad13) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InputWithAction: the field now hugs its button, with the same 4px above, below and to the right of it. It's 42px tall instead of 50px.
+
+- [#215](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/215) [`2a68a03`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/2a68a038eb1fbaeeb055ebcf4bf10c2593e69037) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Table (and DataTable): the header row is now as tall as a row's minimum height, 44px (`h-11`), instead of 40px. Header and body cells share that minimum, so a header with its 16px label line no longer sits shorter than a row of 20px body text. Rows with taller content (e.g. a tag) still grow. DataTable's `estimateRowHeight` default goes from 40 to 45 to match a real row (44px plus its 1px line).
+
+- [#215](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/215) [`2a68a03`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/2a68a038eb1fbaeeb055ebcf4bf10c2593e69037) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Table (and DataTable): the vertical scrollbar now starts below the header, so a sticky header never has the bar running beside it. Scrolling uses Radix ScrollArea: a 10px scrollbar with a `border`-coloured thumb (`input-muted` on hover), shown whenever the table overflows. When the rows overflow, the table keeps a 10px gutter on the right for the bar, so it never covers a cell, and the header's bottom line continues across the gutter. A left border separates the gutter from the cells. The same goes for the horizontal scrollbar: when the table scrolls sideways it gets a 10px gutter at the bottom, with a top border, instead of covering the last row. `containerClassName` and `containerRef` now apply to the scrolling element (Radix's viewport), so `containerClassName="max-h-96"` and virtualization or infinite scrolling keep working as before.
+
+## 0.52.0
+
+### Minor Changes
+
+- [#204](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/204) [`e2e4e0f`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/e2e4e0ff9c87d7329a60c327a3cabff1d32c9c09) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DropdownMenu and Select: the selected option now has the same oat fill as the selected item in the side panel navigation (`bg-secondary` with the 5% dark overlay) and the regular `surface-foreground` text in semibold; options that aren't selected use the support-text colour, `secondary-muted-foreground`. Hovering any option, selected or not, shows the orchid hover fill; its text takes the ghost button's hover text colour (`accent-soft-foreground`). In Select, the check mark now sits on the right of the selected option. In both, options are 4px apart (DropdownMenu's options inside a group used to touch).
+  
+  SidebarNavItem (ProjectSidebar) matches: items that aren't selected use `secondary-muted-foreground`, the selected item is semibold `surface-foreground` on its oat fill, and hovering the selected item now shows the orchid hover too.
+  
+  TabNavigation (filter variant): unselected tabs are now regular weight in `secondary-muted-foreground`, the support-text colour, matching the menus and the side nav. The selected tab keeps its label weight and the regular text colour. Hovering any filter tab, selected or not, now shows the dropdown's hover: the orchid `accent-soft` fill with `accent-soft-foreground` text (unselected tabs used to only turn their text orchid). The underline variant gets the same hover, selected or not. The toggle variant has no fill on hover: an unselected tab's icon or label goes from the lighter grey to the regular text colour.
+  
+  TabItem: new `tooltip` prop, shown in the design system's Tooltip on hover and keyboard focus, e.g. to name an icon-only toggle tab.
+
+- [#205](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/205) [`9018a4b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9018a4b4b2dafd28e1ed2092d39db7ce452f784b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - ProjectSidebar: the header is gone. **Breaking:** the `project` and `action` props are removed, along with the 64px header that showed the project's name and an action such as a collapse button. The project's name now lives in the top bar above the page, and the sidebar's section label and items start at the top. To update, stop passing `project` and `action`, and show the project's name in your top bar.
+  
+  ProjectSidebar also gets a very light oat tint: the new `overlay-oat-5` token (oat-500 at 5%) laid over its surface.
+  
+  New `collapsed` prop: the sidebar turns into the builder's secondary rail (`NavRail`, Figma "Design rail"), 64px wide with the same oat tint, and each `SidebarNavItem` becomes an icon square with its caption under it. The section label and the group carets are hidden while collapsed. You own the state and the control that toggles it (e.g. a button in the top bar).
+  
+  NavRail (secondary): the selected item's square now has the same fill as a selected `SidebarNavItem`, `secondary` with the 5% dark overlay, so it stands out on the oat-tinted collapsed sidebar. This also applies to the builder's rail. Hovering it still shows the orchid fill.
+
+### Patch Changes
+
+- [#206](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/206) [`b334bd3`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b334bd3f12806c837b7cca5d24e41b5ae90a1af9) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InlineEdit: the "Changed while open" story's test now waits for the open field to take the outside value instead of checking at once, which raced and failed in CI. The component itself is unchanged.
+- Updated dependencies [[`9018a4b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9018a4b4b2dafd28e1ed2092d39db7ce452f784b)]:
+  - @discuss-ds/tokens@0.5.0
+
 ## 0.51.1
 
 ### Patch Changes
