@@ -23,26 +23,12 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, containerRef, striped, children, ...props }, ref) => {
     const tableRef = React.useRef<HTMLTableElement | null>(null);
     const viewportRef = React.useRef<HTMLDivElement | null>(null);
+    React.useImperativeHandle(ref, () => tableRef.current as HTMLTableElement, []);
+    React.useImperativeHandle(containerRef, () => viewportRef.current as HTMLDivElement, []);
     const [headerHeight, setHeaderHeight] = React.useState(0);
     // Whether the table overflows vertically or horizontally: then the viewport keeps a gutter for that scrollbar, so the bar never covers a cell.
     const [overflowY, setOverflowY] = React.useState(false);
     const [overflowX, setOverflowX] = React.useState(false);
-    const setViewportRef = React.useCallback(
-      (node: HTMLDivElement | null) => {
-        viewportRef.current = node;
-        if (typeof containerRef === 'function') containerRef(node);
-        else if (containerRef) containerRef.current = node;
-      },
-      [containerRef],
-    );
-    const setTableRef = React.useCallback(
-      (node: HTMLTableElement | null) => {
-        tableRef.current = node;
-        if (typeof ref === 'function') ref(node);
-        else if (ref) ref.current = node;
-      },
-      [ref],
-    );
 
     // Keep the measured header height current as the header changes (filter row, grouped headers, density).
     React.useLayoutEffect(() => {
@@ -63,13 +49,13 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
     return (
       <ScrollArea.Root type="auto" className="relative w-full overflow-hidden rounded-lg border border-border bg-surface">
         <ScrollArea.Viewport
-          ref={setViewportRef}
+          ref={viewportRef}
           data-overflow-y={overflowY ? '' : undefined}
           data-overflow-x={overflowX ? '' : undefined}
           className={cn('w-full', overflowY && 'pr-2.5', overflowX && 'pb-2.5', containerClassName)}
         >
           <table
-            ref={setTableRef}
+            ref={tableRef}
             data-striped={striped ? '' : undefined}
             className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}
             {...props}
