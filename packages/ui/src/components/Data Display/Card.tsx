@@ -3,7 +3,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '../../lib/utils';
 
-const cardVariants = cva('flex w-full min-w-0 flex-col rounded-xl border bg-surface', {
+// Text in the card is the regular text colour (surface-foreground), not the plum it would inherit from the page.
+const cardVariants = cva('flex w-full min-w-0 flex-col rounded-xl border bg-surface text-surface-foreground', {
   variants: {
     padding: {
       // The default: the card's sections bring their own padding (a header row, a body).
