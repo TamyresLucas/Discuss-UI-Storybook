@@ -8,11 +8,15 @@ import { TabNavigationContext } from './TabNavigation';
 export interface TabItemProps extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> {
   /** Shown in a tooltip on hover and keyboard focus, e.g. the name of an icon-only tab ("Code"). */
   tooltip?: React.ReactNode;
+  /** Icon before the label (or alone, for an icon-only tab). */
+  icon?: React.ReactNode;
+  /** Shown in place of `icon` while the tab is selected, e.g. the icon's filled version. Leave it out when the icon has no filled version. */
+  selectedIcon?: React.ReactNode;
 }
 
 // Figma: Tab Item (08). The shape and states follow the parent TabNavigation variant.
 const base =
-  'inline-flex h-7 items-center justify-center gap-1 whitespace-nowrap px-2.5 py-1 text-ui-label transition-colors disabled:pointer-events-none disabled:opacity-50';
+  'group/tab inline-flex h-7 items-center justify-center gap-1 whitespace-nowrap px-2.5 py-1 text-ui-label transition-colors disabled:pointer-events-none disabled:opacity-50';
 // `relative` puts the tab above the TabNavigation's sliding indicator, which draws the selected tab's background.
 // Unselected: regular weight in secondary-muted-foreground, the support-text colour (as in DropdownMenu, Select and SidebarNavItem); the selected tab keeps
 // the label weight and the regular text colour. Hover, selected or not, is the dropdown's: the accent-soft fill with accent-soft-foreground text.
@@ -30,9 +34,23 @@ const underline =
   'relative h-full rounded-none px-4 py-3 font-medium text-secondary-muted-foreground data-[state=active]:font-semibold data-[state=active]:text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=active]:hover:text-accent-soft-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:after:bg-accent';
 
 export const TabItem = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, TabItemProps>(
-  ({ className, tooltip, children, ...props }, ref) => {
+  ({ className, tooltip, icon, selectedIcon, children: label, ...props }, ref) => {
     const variant = React.useContext(TabNavigationContext);
     const classes = cn(base, variant === 'toggle' ? toggle : variant === 'underline' ? underline : filter, className);
+    // Both icons are rendered and the tab's data-state picks one, so the swap needs no state of its own (controlled or not).
+    const children = (
+      <>
+        {icon != null && selectedIcon != null ? (
+          <>
+            <span className="contents group-data-[state=active]/tab:hidden">{icon}</span>
+            <span className="hidden group-data-[state=active]/tab:contents">{selectedIcon}</span>
+          </>
+        ) : (
+          icon
+        )}
+        {label}
+      </>
+    );
     if (tooltip == null) {
       return (
         <TabsPrimitive.Trigger ref={ref} className={classes} {...props}>
