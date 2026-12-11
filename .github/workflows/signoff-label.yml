@@ -6,10 +6,8 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, labeled, unlabeled]
-  # The release bot's "Version Packages" PR doesn't trigger pull_request workflows; report on its branch push so the
-  # required check passes there too (it changes no component code).
-  push:
-    branches: [changeset-release/main]
+  # The release bot's "Version Packages" PR runs here as a normal pull_request (release.yml pushes it with RELEASE_TOKEN);
+  # it changes no component code, so it passes without a label.
 
 concurrency:
   group: signoff-label-${{ github.ref }}
