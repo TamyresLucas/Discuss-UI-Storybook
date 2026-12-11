@@ -1,29 +1,85 @@
 import * as React from 'react';
 import { CaretDown, CaretUp } from '@phosphor-icons/react';
+import { ScrollArea } from 'radix-ui';
 
 import { cn } from '../../lib/utils';
 
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
   /** Alternate row backgrounds (Figma: Stripe = Yes). */
   striped?: boolean;
-  /** Class names for the bordered, rounded scroll container around the `<table>`. */
+  /** Class names for the scroll area around the `<table>`, e.g. `max-h-96` to scroll the rows. */
   containerClassName?: string;
-  /** Ref to the scroll container around the `<table>`, e.g. for virtualization or infinite scrolling. */
+  /** Ref to the element that scrolls the `<table>`, e.g. for virtualization or infinite scrolling. */
   containerRef?: React.Ref<HTMLDivElement>;
 }
 
+const scrollbar = 'flex touch-none select-none p-0.5 transition-colors';
+const thumb = 'relative flex-1 rounded-full bg-border hover:bg-input-muted';
+
 // Figma: Tables (27) — 12px-radius bordered container; rows are separated by 1px `border` lines.
+// Scrolling uses Radix ScrollArea, so the vertical scrollbar can start below the header (its `top` is the header's measured height, a
+// data value like a column width) and the rows scroll under a sticky header without the bar running past it.
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, containerClassName, containerRef, striped, ...props }, ref) => (
-    <div ref={containerRef} className={cn('relative w-full overflow-auto rounded-lg border border-border bg-surface', containerClassName)}>
-      <table
-        ref={ref}
-        data-striped={striped ? '' : undefined}
-        className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}
-        {...props}
-      />
-    </div>
-  ),
+  ({ className, containerClassName, containerRef, striped, children, ...props }, ref) => {
+    const tableRef = React.useRef<HTMLTableElement | null>(null);
+    const viewportRef = React.useRef<HTMLDivElement | null>(null);
+    React.useImperativeHandle(ref, () => tableRef.current as HTMLTableElement, []);
+    React.useImperativeHandle(containerRef, () => viewportRef.current as HTMLDivElement, []);
+    const [headerHeight, setHeaderHeight] = React.useState(0);
+    // Whether the table overflows vertically or horizontally: then the viewport keeps a gutter for that scrollbar, so the bar never covers a cell.
+    const [overflowY, setOverflowY] = React.useState(false);
+    const [overflowX, setOverflowX] = React.useState(false);
+
+    // Keep the measured header height current as the header changes (filter row, grouped headers, density).
+    React.useLayoutEffect(() => {
+      const table = tableRef.current;
+      const viewport = viewportRef.current;
+      const update = () => {
+        setHeaderHeight(table?.tHead?.offsetHeight ?? 0);
+        setOverflowY(viewport != null && viewport.scrollHeight > viewport.clientHeight);
+        setOverflowX(viewport != null && viewport.scrollWidth > viewport.clientWidth);
+      };
+      update();
+      const observer = new ResizeObserver(update);
+      if (table) observer.observe(table);
+      if (viewport) observer.observe(viewport);
+      return () => observer.disconnect();
+    }, [children]);
+
+    return (
+      <ScrollArea.Root type="auto" className="relative w-full overflow-hidden rounded-lg border border-border bg-surface">
+        <ScrollArea.Viewport
+          ref={viewportRef}
+          data-overflow-y={overflowY ? '' : undefined}
+          data-overflow-x={overflowX ? '' : undefined}
+          className={cn('w-full', overflowY && 'pr-2.5', overflowX && 'pb-2.5', containerClassName)}
+        >
+          <table
+            ref={tableRef}
+            data-striped={striped ? '' : undefined}
+            className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}
+            {...props}
+          >
+            {children}
+          </table>
+        </ScrollArea.Viewport>
+        {/* Starts on the header's bottom line and carries that line across the gutter; a left border separates the gutter from the cells. */}
+        <ScrollArea.Scrollbar
+          orientation="vertical"
+          data-slot="table-scrollbar"
+          className={cn(scrollbar, 'w-2.5 border-l border-border', headerHeight > 0 && 'border-t')}
+          style={{ top: Math.max(headerHeight - 1, 0) }}
+        >
+          <ScrollArea.Thumb className={thumb} />
+        </ScrollArea.Scrollbar>
+        {/* A top border separates the bottom gutter from the cells. */}
+        <ScrollArea.Scrollbar orientation="horizontal" data-slot="table-scrollbar-x" className={cn(scrollbar, 'h-2.5 flex-col border-t border-border')}>
+          <ScrollArea.Thumb className={thumb} />
+        </ScrollArea.Scrollbar>
+        <ScrollArea.Corner />
+      </ScrollArea.Root>
+    );
+  },
 );
 Table.displayName = 'Table';
 
@@ -94,7 +150,8 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         scope="col"
         aria-sort={sortable ? ariaSort[sort] : undefined}
         className={cn(
-          'h-10 border-b border-border text-ui-label whitespace-nowrap',
+          // The header is at least as tall as a row (h-11, 44px), so a header with a 16px label line matches a cell's 20px line plus padding.
+          'h-11 border-b border-border text-ui-label whitespace-nowrap',
           checkbox ? 'w-13 px-0 text-center' : 'px-4 py-3',
           align === 'right' ? 'text-right' : 'text-left',
           resizer && 'relative',
@@ -133,13 +190,13 @@ export interface TableCellProps extends Omit<React.TdHTMLAttributes<HTMLTableCel
   actions?: boolean;
 }
 
-// Figma: Table Row (29) › Table Cell — 40px tall, 16px inline padding, 14/20 value.
+// Figma: Table Row (29) › Table Cell — 16px inline padding, 14/20 value. At least 44px tall (12px padding around the 20px line), the header's height too.
 export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, align = 'left', muted, checkbox, actions, children, ...props }, ref) => (
     <td
       ref={ref}
       className={cn(
-        'h-10 text-body-small',
+        'h-11 text-body-small',
         'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-input-accent',
         checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-3',
         align === 'right' && 'text-right',

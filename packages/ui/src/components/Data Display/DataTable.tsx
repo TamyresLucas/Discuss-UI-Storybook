@@ -296,7 +296,7 @@ export interface DataTableProps<TData extends RowData>
 
   /** Render only the visible rows. Give the table a bounded height with `containerClassName`, e.g. `max-h-96`. */
   virtualized?: boolean;
-  /** Row height in pixels used before a row has been measured. Match `h-10` (40) unless rows are taller. */
+  /** Row height in pixels used before a row has been measured: a row's 44px minimum (`h-11`) plus its 1px line, unless rows are taller. */
   estimateRowHeight?: number;
   /** Infinite scrolling: called when the end of the table scrolls into view and `hasMore` is true. Disables pagination. Bound the height with `containerClassName` to scroll inside the table. */
   onLoadMore?: () => void;
@@ -535,7 +535,7 @@ function DataTableInner<TData extends RowData>(
     onCellSelectionChange,
     onCellEdit,
     virtualized = false,
-    estimateRowHeight = 40,
+    estimateRowHeight = 45,
     onLoadMore,
     hasMore = false,
     loadingMore = false,
