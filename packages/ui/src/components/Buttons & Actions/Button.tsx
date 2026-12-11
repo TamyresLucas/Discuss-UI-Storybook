@@ -20,8 +20,9 @@ const buttonVariants = cva(
         // Alias of `subtle`, kept so existing consumers don't break.
         secondary: subtle,
         destructive: 'bg-destructive text-label hover:bg-destructive-hover',
+        // Disabled (every size) looks like disabled icon-only primary: the border colour, no fill, muted text and icon, at full opacity.
         outline:
-          'border border-border bg-surface text-surface-foreground hover:border-input-muted hover:bg-accent-soft hover:text-accent-soft-foreground disabled:bg-transparent disabled:border-input-muted disabled:text-muted-foreground',
+          'border border-border bg-surface text-surface-foreground hover:border-input-muted hover:bg-accent-soft hover:text-accent-soft-foreground disabled:border-border disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-100',
         ghost:
           'text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground disabled:text-muted-foreground',
         link: 'text-surface-foreground underline hover:text-accent-foreground',
@@ -47,12 +48,6 @@ const buttonVariants = cva(
         variant: 'destructive',
         size: ['icon', 'icon-sm'],
         className: 'bg-transparent text-destructive hover:bg-destructive-soft-hover',
-      },
-      // Disabled icon-only outline looks exactly like disabled icon-only primary: the border colour, no fill, muted icon, at full opacity.
-      {
-        variant: 'outline',
-        size: ['icon', 'icon-sm'],
-        className: 'disabled:border-border disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-100',
       },
       // Links have no box of their own: no height, minimum width or padding from the size, so a link sits inline in text and lines up with the text around it.
       { variant: 'link', className: 'h-auto min-w-0 rounded-sm bg-transparent p-0' },
