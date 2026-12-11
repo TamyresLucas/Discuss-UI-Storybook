@@ -43,20 +43,33 @@ describe('TabNavigation / TabItem', () => {
     expect(tab).toHaveClass('data-[state=inactive]:font-normal', 'data-[state=inactive]:text-secondary-muted-foreground');
   });
 
-  it('gives toggle and underline tabs the dropdown hover too', () => {
-    for (const variant of ['toggle', 'underline'] as const) {
-      const { unmount } = render(
-        <Tabs defaultValue="a">
-          <TabNavigation aria-label="Views" variant={variant}>
-            <TabItem value="a">A</TabItem>
-            <TabItem value="b">B</TabItem>
-          </TabNavigation>
-        </Tabs>,
-      );
-      for (const name of ['A', 'B']) {
-        expect(screen.getByRole('tab', { name })).toHaveClass('hover:bg-accent-soft', 'hover:text-accent-soft-foreground', 'data-[state=active]:hover:text-accent-soft-foreground');
-      }
-      unmount();
+  it('gives underline tabs the dropdown hover too', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabNavigation aria-label="Views" variant="underline">
+          <TabItem value="a">A</TabItem>
+          <TabItem value="b">B</TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    for (const name of ['A', 'B']) {
+      expect(screen.getByRole('tab', { name })).toHaveClass('hover:bg-accent-soft', 'hover:text-accent-soft-foreground', 'data-[state=active]:hover:text-accent-soft-foreground');
+    }
+  });
+
+  it('darkens toggle tabs on hover with an overlay only, keeping the icon and label colour', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabNavigation aria-label="Mode" variant="toggle">
+          <TabItem value="a">A</TabItem>
+          <TabItem value="b">B</TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    for (const name of ['A', 'B']) {
+      const tab = screen.getByRole('tab', { name });
+      expect(tab).toHaveClass('hover:from-overlay-dark-5', 'hover:to-overlay-dark-5');
+      expect(tab.className).not.toMatch(/hover:text-|hover:bg-accent/);
     }
   });
 

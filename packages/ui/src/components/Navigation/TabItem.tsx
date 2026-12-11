@@ -15,10 +15,12 @@ const base =
 // The inactive hover and disabled rules repeat the state so they win over the inactive colour.
 const filter =
   'relative rounded-full text-surface-foreground data-[state=inactive]:font-normal data-[state=inactive]:text-secondary-muted-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=inactive]:hover:text-accent-soft-foreground disabled:text-muted-foreground data-[state=inactive]:disabled:text-muted-foreground';
-// Hover in every variant is the dropdown's: the accent-soft fill with accent-soft-foreground text, selected or not.
+// Toggle hover, selected or not: only a darker overlay (overlay-dark-5) over what is behind the tab (the oat bar, or the selected tab's white indicator);
+// the icon and label keep their colour.
 const toggle =
-  'relative rounded-sm text-secondary-muted-foreground data-[state=active]:text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=active]:hover:text-accent-soft-foreground';
+  'relative rounded-sm text-secondary-muted-foreground data-[state=active]:text-surface-foreground hover:bg-linear-to-r hover:from-overlay-dark-5 hover:to-overlay-dark-5';
 
+// Hover in the filter and underline variants is the dropdown's: the accent-soft fill with accent-soft-foreground text, selected or not.
 // Page-level tab bar: the tab fills the bar's height; the active one is semibold with a 2px accent underline.
 const underline =
   'relative h-full rounded-none px-4 py-3 font-medium text-secondary-muted-foreground data-[state=active]:font-semibold data-[state=active]:text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=active]:hover:text-accent-soft-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:after:bg-accent';
