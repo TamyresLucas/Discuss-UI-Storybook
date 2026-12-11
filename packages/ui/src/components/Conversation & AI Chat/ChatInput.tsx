@@ -200,7 +200,8 @@ export const AskAiInput = React.forwardRef<HTMLInputElement, AskAiInputProps>(
           size="icon"
           aria-label={sendLabel}
           disabled={disabled || !filled}
-          className={cn(!filled && 'disabled:opacity-100 disabled:border-border disabled:text-muted-foreground')}
+          // Round in both states, like the pill-shaped field (the filled, primary icon button is round already; the outline one isn't).
+          className={cn('rounded-full', !filled && 'disabled:opacity-100 disabled:border-border disabled:text-muted-foreground')}
         >
           <ArrowUp size={16} aria-hidden />
         </Button>
