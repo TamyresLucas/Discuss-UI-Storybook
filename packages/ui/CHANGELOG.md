@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.53.1
+
+### Patch Changes
+
+- [#202](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/202) [`ee6ffb6`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/ee6ffb68471dc87054fe36398a7463f982ec8545) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `ChatOption` (action options), `DialogHeader`, `DialogBody`, `DialogFooter`, `MediaInfo`, `TableCellTwoLines`, `TopicCardMetaItem` and `TopicCardTag` now forward their `ref` with `React.forwardRef`, so a ref reaches their element on React 18 as well as React 19. Nothing changes in how they look or behave. The package's React peer range is now `^18.3.0 || ^19.0.0`.
+
 ## 0.53.0
 
 ### Minor Changes
