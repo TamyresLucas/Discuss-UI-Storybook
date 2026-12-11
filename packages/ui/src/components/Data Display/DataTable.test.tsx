@@ -117,6 +117,13 @@ describe('DataTable', () => {
     expect(widths()).toEqual(['240px', '80px']);
   });
 
+  it('keeps the header in view by default when it loads more rows on scroll', () => {
+    const { rerender } = render(<DataTable aria-label="People" columns={columns} data={data} onLoadMore={() => {}} hasMore />);
+    expect(screen.getByRole('columnheader', { name: /Name/ })).toHaveClass('sticky', 'top-0');
+    rerender(<DataTable aria-label="People" columns={columns} data={data} onLoadMore={() => {}} hasMore stickyHeader={false} />);
+    expect(screen.getByRole('columnheader', { name: /Name/ })).not.toHaveClass('sticky');
+  });
+
   it('toggles column visibility from the Columns menu', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="People" columns={columns} data={data} enableColumnVisibility />);

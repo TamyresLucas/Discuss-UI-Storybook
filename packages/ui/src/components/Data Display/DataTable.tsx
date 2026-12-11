@@ -305,7 +305,7 @@ export interface DataTableProps<TData extends RowData>
   /** A page of rows is loading; shows placeholder rows at the end. */
   loadingMore?: boolean;
 
-  /** Keep the header in view while the table scrolls. On by default with row pinning and virtualization. */
+  /** Keep the header in view while the table scrolls. On by default with row pinning, virtualization and infinite scrolling (`onLoadMore`). */
   stickyHeader?: boolean;
   /** Show placeholder rows instead of data. */
   loading?: boolean;
@@ -602,7 +602,8 @@ function DataTableInner<TData extends RowData>(
   const compact = density === 'compact';
   // A column with its own `size` fixes the widths, so loading rows and loaded rows line up the same.
   const sized = enableColumnSizing || enableColumnResizing || enableColumnPinning || declaresSize(columns);
-  const sticky = stickyHeader ?? (enableRowPinning || virtualized);
+  // The header stays in view by default wherever the table scrolls its own rows: pinned rows, virtualized and infinite scrolling.
+  const sticky = stickyHeader ?? (enableRowPinning || virtualized || infinite);
 
   const table = useTable({
     features,
