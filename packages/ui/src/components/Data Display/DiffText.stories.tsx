@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A proposed change to a text, read in place. `words` (default) marks only the words that change: removed ones struck through in the destructive foreground, added ones in the success foreground. `whole` strikes the old text and shows the new one after it, in the `accent` or `success` tone. The text style comes from `className`. Source: Custom.',
+          'A proposed change to a text, read in place. `words` (default) marks only the words that change: removed ones struck through in the destructive foreground, added ones in the success foreground. `whole` strikes the old text and shows the new one after it, in the same colours. The text style comes from `className`. Source: Custom.',
       },
     },
   },
@@ -37,6 +37,5 @@ export const WordsInAHeading: Story = { args: { className: 'text-heading-h4' } }
 
 export const Whole: Story = { args: { mode: 'whole' } };
 
-export const WholeSuccess: Story = { args: { mode: 'whole', tone: 'success' } };
 
-export const WholeNewText: Story = { args: { mode: 'whole', tone: 'success', before: '', after: 'What do you usually cook on weekdays?' } };
+export const WholeNewText: Story = { args: { mode: 'whole', before: '', after: 'What do you usually cook on weekdays?' } };

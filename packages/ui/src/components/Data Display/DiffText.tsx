@@ -10,27 +10,28 @@ export interface DiffTextProps extends React.HTMLAttributes<HTMLSpanElement> {
   after: string;
   /**
    * `words` (default) marks only what changes, inline: removed words struck through in the destructive foreground, added words in the
-   * success foreground, kept words as they are. `whole` shows the old text struck through, then the new text after it.
+   * success foreground, kept words as they are. `whole` shows the old text struck through, then the new text after it, in the same
+   * colours: the old text in the destructive foreground, the new one semibold in the success foreground, with no highlight.
    */
   mode?: 'words' | 'whole';
   /**
-   * `whole` mode only. `accent` (default): the old text struck in the destructive foreground, the new one semibold in the accent foreground.
-   * `success`: the old text struck in grey, the new one semibold in the success colour on a soft highlight.
+   * @deprecated Has no effect: `whole` mode always uses the colours of `words` mode (removed in the destructive foreground, added in the
+   * success foreground, no highlight). Remove the prop; it will be deleted in the next major version.
    */
   tone?: 'accent' | 'success';
 }
 
 // Not in Figma: a before/after reading of a text change, for proposals and suggested rewrites. Text style and colour of kept words come from the caller (className).
 export const DiffText = React.forwardRef<HTMLSpanElement, DiffTextProps>(
-  ({ before, after, mode = 'words', tone = 'accent', className, ...props }, ref) => {
+  // `tone` is taken out so it doesn't reach the DOM; it no longer changes anything.
+  ({ before, after, mode = 'words', tone: _tone, className, ...props }, ref) => {
     const hasBefore = before.trim() !== '';
     if (mode === 'whole') {
-      const success = tone === 'success';
       return (
         <span ref={ref} className={cn('block min-w-0 break-words whitespace-pre-line', className)} {...props}>
-          {hasBefore && <s className={success ? 'text-muted-foreground' : 'text-destructive-foreground'}>{before}</s>}
+          {hasBefore && <s className="text-destructive-foreground">{before}</s>}
           {hasBefore && ' '}
-          <span className={success ? 'rounded-xs bg-success-soft px-0.5 font-semibold text-success-soft-foreground' : 'font-semibold text-accent-foreground'}>
+          <span className="font-semibold text-success-foreground">
             {after}
           </span>
         </span>
