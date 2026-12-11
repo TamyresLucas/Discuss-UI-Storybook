@@ -3,6 +3,7 @@ import { ArrowBendUpLeft, X } from '@phosphor-icons/react';
 
 import { cn } from '../../lib/utils';
 import { Button } from '../Buttons & Actions/Button';
+import { Badge } from '../Tags & Badges/Badge';
 
 export interface QuoteChipProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The referenced item's name or the selected text. Shown in quotes, on one line, cut with an ellipsis. */
@@ -36,9 +37,10 @@ export const QuoteChip = React.forwardRef<HTMLDivElement, QuoteChipProps>(
         “{quote}”
       </span>
       {hasComment && (
-        <span className="shrink-0 rounded-xs bg-accent-soft px-1.5 py-px text-body-xxs font-semibold text-accent-soft-foreground">
+        // The oat (secondary) Badge, like other neutral tags.
+        <Badge type="secondary" className="shrink-0">
           {commentLabel}
-        </span>
+        </Badge>
       )}
       {onRemove && (
         <Button type="button" variant="ghost" size="icon-sm" aria-label={removeLabel} onClick={onRemove} className="size-6 shrink-0">
