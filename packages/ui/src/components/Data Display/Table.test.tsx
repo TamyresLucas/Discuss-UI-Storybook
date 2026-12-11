@@ -25,6 +25,22 @@ const Example = ({ onSort = vi.fn(), sort = 'none' as const, selected = false, s
 );
 
 describe('Table', () => {
+  it('scrolls in a Radix scroll area: containerClassName and containerRef go to the scrolling element', () => {
+    const containerRef = { current: null as HTMLDivElement | null };
+    render(
+      <Table aria-label="Scrolling" containerClassName="max-h-96" containerRef={containerRef}>
+        <TableBody>
+          <TableRow>
+            <TableCell>One</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    const viewport = screen.getByRole('table').closest('[data-radix-scroll-area-viewport]');
+    expect(viewport).toBe(containerRef.current);
+    expect(viewport).toHaveClass('max-h-96');
+  });
+
   it('renders a semantic table with column headers', () => {
     render(<Example />);
     expect(screen.getByRole('table', { name: 'Projects' })).toBeInTheDocument();

@@ -1,29 +1,70 @@
 import * as React from 'react';
 import { CaretDown, CaretUp } from '@phosphor-icons/react';
+import { ScrollArea } from 'radix-ui';
 
 import { cn } from '../../lib/utils';
 
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
   /** Alternate row backgrounds (Figma: Stripe = Yes). */
   striped?: boolean;
-  /** Class names for the bordered, rounded scroll container around the `<table>`. */
+  /** Class names for the scroll area around the `<table>`, e.g. `max-h-96` to scroll the rows. */
   containerClassName?: string;
-  /** Ref to the scroll container around the `<table>`, e.g. for virtualization or infinite scrolling. */
+  /** Ref to the element that scrolls the `<table>`, e.g. for virtualization or infinite scrolling. */
   containerRef?: React.Ref<HTMLDivElement>;
 }
 
+const scrollbar = 'flex touch-none select-none p-0.5 transition-colors';
+const thumb = 'relative flex-1 rounded-full bg-border hover:bg-input-muted';
+
 // Figma: Tables (27) — 12px-radius bordered container; rows are separated by 1px `border` lines.
+// Scrolling uses Radix ScrollArea, so the vertical scrollbar can start below the header (its `top` is the header's measured height, a
+// data value like a column width) and the rows scroll under a sticky header without the bar running past it.
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, containerClassName, containerRef, striped, ...props }, ref) => (
-    <div ref={containerRef} className={cn('relative w-full overflow-auto rounded-lg border border-border bg-surface', containerClassName)}>
-      <table
-        ref={ref}
-        data-striped={striped ? '' : undefined}
-        className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}
-        {...props}
-      />
-    </div>
-  ),
+  ({ className, containerClassName, containerRef, striped, children, ...props }, ref) => {
+    const tableRef = React.useRef<HTMLTableElement | null>(null);
+    const [headerHeight, setHeaderHeight] = React.useState(0);
+    const setTableRef = React.useCallback(
+      (node: HTMLTableElement | null) => {
+        tableRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+
+    // Keep the measured header height current as the header changes (filter row, grouped headers, density).
+    React.useLayoutEffect(() => {
+      const head = tableRef.current?.tHead;
+      const update = () => setHeaderHeight(head?.offsetHeight ?? 0);
+      update();
+      if (!head) return;
+      const observer = new ResizeObserver(update);
+      observer.observe(head);
+      return () => observer.disconnect();
+    }, [children]);
+
+    return (
+      <ScrollArea.Root type="auto" className="relative w-full overflow-hidden rounded-lg border border-border bg-surface">
+        <ScrollArea.Viewport ref={containerRef} className={cn('w-full', containerClassName)}>
+          <table
+            ref={setTableRef}
+            data-striped={striped ? '' : undefined}
+            className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}
+            {...props}
+          >
+            {children}
+          </table>
+        </ScrollArea.Viewport>
+        <ScrollArea.Scrollbar orientation="vertical" data-slot="table-scrollbar" className={cn(scrollbar, 'w-2.5')} style={{ top: headerHeight }}>
+          <ScrollArea.Thumb className={thumb} />
+        </ScrollArea.Scrollbar>
+        <ScrollArea.Scrollbar orientation="horizontal" className={cn(scrollbar, 'h-2.5 flex-col')}>
+          <ScrollArea.Thumb className={thumb} />
+        </ScrollArea.Scrollbar>
+        <ScrollArea.Corner />
+      </ScrollArea.Root>
+    );
+  },
 );
 Table.displayName = 'Table';
 

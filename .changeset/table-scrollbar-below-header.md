@@ -1,0 +1,5 @@
+---
+"@discuss-ds/ui": patch
+---
+
+Table (and DataTable): the vertical scrollbar now starts below the header, so a sticky header never has the bar running beside it. Scrolling uses Radix ScrollArea: a 10px scrollbar with a `border`-coloured thumb (`input-muted` on hover), shown whenever the table overflows. `containerClassName` and `containerRef` now apply to the scrolling element (Radix's viewport), so `containerClassName="max-h-96"` and virtualization or infinite scrolling keep working as before.
