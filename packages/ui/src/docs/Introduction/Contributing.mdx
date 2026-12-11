@@ -50,7 +50,12 @@ Built so three people can work at once without waiting on each other:
 
 ## Notifications
 
-GitHub emails everyone who takes part in a PR, so the repo only speaks up when someone has to act.
+**Email goes out twice per PR:** when it's opened for review (or a draft is marked ready) and when it's merged. The
+Announce PR workflow sends both to the team's announcement list; drafts, pushes, comments and checks send nothing.
+Everything else stays in GitHub, so the repo only speaks up there when someone has to act.
+
+- **Turn off GitHub's own repo emails:** on the repo, **Watch → Participating and @mentions**. You then still hear
+  about your own PRs, review requests and @-mentions, which are yours to act on.
 
 - **Bots comment only when there's something to do**, in one comment per PR that they edit in place (an edit sends
   no email). The Overlap check is silent when nothing overlaps.
@@ -58,8 +63,8 @@ GitHub emails everyone who takes part in a PR, so the repo only speaks up when s
   failed: a failed run emails whoever pushed, on every push.
 - **@-mention only the person who has to act.** Refer to everyone else by name without the `@`.
 - **Batch small fixes** to one component into one PR instead of a PR each.
-- **Your own settings** decide the rest: on the repo, **Watch → Participating and @mentions**; in GitHub
-  **Settings → Notifications → Actions**, email only for failed workflows you started.
+- **Actions emails:** in GitHub **Settings → Notifications → Actions**, email only for failed workflows you started.
+- **Joining or leaving the list:** the maintainer keeps it in the `PR_ANNOUNCE_TO` repository secret.
 
 ## Stories
 

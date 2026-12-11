@@ -94,8 +94,9 @@ pnpm version-packages   # apply pending changesets: bump versions + write CHANGE
 
 ## Notifications
 
-GitHub emails every participant, so automation speaks only when someone must
-act: a bot comments only when there's something to do, in one comment per PR
+Email goes out twice per PR: when it's opened for review and when it's merged
+(the Announce PR workflow; don't add other email or notifications). In GitHub,
+automation speaks only when someone must act: a bot comments only when there's something to do, in one comment per PR
 edited in place; a check waiting for a person sets a pending status, never a
 failure (a failed run emails the pusher on every push); `@`-mention only the
 person who must act; batch small fixes to one component into one PR. Details
