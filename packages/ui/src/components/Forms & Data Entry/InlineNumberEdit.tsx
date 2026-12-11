@@ -23,6 +23,7 @@ export interface InlineNumberEditProps extends Omit<React.HTMLAttributes<HTMLDiv
   size?: 'default' | 'sm';
   /** Accessible name for the read button and the stepper. Required: there is no visible label. */
   'aria-label': string;
+  /** Not editable: the value reads as plain text, at full strength with the normal cursor, and hovering it shows no pencil or background. */
   disabled?: boolean;
 }
 
@@ -99,11 +100,11 @@ export const InlineNumberEdit = React.forwardRef<HTMLDivElement, InlineNumberEdi
             ref={readRef}
             type="button"
             disabled={disabled}
-            aria-label={`${ariaLabel}: ${value}${unit ? ` ${unit}` : ''}. Edit`}
+            aria-label={`${ariaLabel}: ${value}${unit ? ` ${unit}` : ''}${disabled ? '' : '. Edit'}`}
             onClick={() => setEditing(true)}
             className={cn(
               'group inline-flex min-w-0 items-center rounded-md border border-transparent outline-none transition-colors',
-              'enabled:cursor-text enabled:hover:bg-secondary enabled:focus-visible:border-input-accent disabled:cursor-not-allowed disabled:opacity-50',
+              'enabled:cursor-text enabled:hover:bg-secondary enabled:focus-visible:border-input-accent disabled:cursor-default',
               sm ? 'h-6 gap-1 px-2 text-ui-caption text-secondary-muted-foreground' : 'gap-2 px-3 py-1 text-ui-input-value text-surface-foreground',
             )}
           >
@@ -112,11 +113,14 @@ export const InlineNumberEdit = React.forwardRef<HTMLDivElement, InlineNumberEdi
               {value}
               {shownUnit ? ` ${shownUnit}` : ''}
             </span>
-            <PencilSimple
-              size={sm ? 14 : 16}
-              aria-hidden
-              className="shrink-0 text-secondary-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-            />
+            {/* Disabled reads as plain text: no fade, the normal cursor and no pencil (the hover styles above are all `enabled:`). */}
+            {!disabled && (
+              <PencilSimple
+                size={sm ? 14 : 16}
+                aria-hidden
+                className="shrink-0 text-secondary-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              />
+            )}
           </button>
         )}
       </div>

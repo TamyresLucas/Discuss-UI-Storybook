@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { Card } from './Card';
 
 describe('Card', () => {
-  it('is a full-width bordered white card with no padding of its own by default', () => {
+  it('is a full-width bordered white card in the regular text colour, with no padding of its own by default', () => {
     render(<Card data-testid="card">Body</Card>);
     const card = screen.getByTestId('card');
-    expect(card).toHaveClass('w-full', 'rounded-xl', 'border', 'border-border', 'bg-surface', 'p-0');
+    expect(card).toHaveClass('w-full', 'rounded-xl', 'border', 'border-border', 'bg-surface', 'text-surface-foreground', 'p-0');
     expect(card).not.toHaveClass('hover:shadow-lg');
   });
 
