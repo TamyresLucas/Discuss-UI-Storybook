@@ -43,6 +43,7 @@ export interface InlineEditProps extends Omit<React.HTMLAttributes<HTMLDivElemen
    * saving too. The `question` variant already works this way.
    */
   submitOnEnter?: boolean;
+  /** Not editable: the value reads as plain text, at full strength with the normal cursor, and hovering it shows no pencil or background. */
   disabled?: boolean;
   /**
    * Opens the field for editing when it turns `true` (or is `true` on mount), as if the read button was clicked, for example when the
@@ -372,7 +373,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
             ref={readRef}
             type="button"
             disabled={disabled}
-            aria-label={`${ariaLabel}: ${value || placeholder}. Edit`}
+            aria-label={disabled ? `${ariaLabel}: ${value || placeholder}` : `${ariaLabel}: ${value || placeholder}. Edit`}
             onClick={start}
             className={cn(
               'group inline-flex min-w-0 max-w-full items-center gap-2 px-3 text-left outline-none',
@@ -387,7 +388,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
               // The text is editable in place, so hovering it shows the text cursor.
               // A selected question already stands out, so its text field takes no hover background.
               question && selected ? 'enabled:cursor-text' : 'enabled:cursor-text enabled:hover:bg-secondary',
-              'disabled:cursor-not-allowed disabled:opacity-50',
+              // Disabled reads as plain text: no fade, the normal cursor (the hover styles above are all `enabled:`).
+              'disabled:cursor-default',
               textClasses,
             )}
           >
@@ -411,7 +413,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
               {value ? marked(0, value.length) : placeholder}
             </span>
             )}
-            {!fill && (
+            {!fill && !disabled && (
               <PencilSimple
                 size={16}
                 aria-hidden
