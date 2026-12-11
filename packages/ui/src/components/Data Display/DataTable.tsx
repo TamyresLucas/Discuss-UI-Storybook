@@ -361,8 +361,10 @@ function pinning<TData extends RowData>(column: Column<typeof features, TData>, 
     ? cn(
         header ? 'z-30' : 'z-10',
         'bg-surface',
-        side === 'start' && column.getIsLastColumn('start') && 'border-r border-border',
-        side === 'end' && column.getIsFirstColumn('end') && 'border-l border-border',
+        // The edge line is a 1px pseudo-element, not a border: in a border-collapse table a cell's border is drawn at the column's place in
+        // the grid, not where a sticky cell sticks, so an end-pinned column's left border was off-screen and a start-pinned one's scrolled away.
+        side === 'start' && column.getIsLastColumn('start') && 'after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border',
+        side === 'end' && column.getIsFirstColumn('end') && 'before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border',
       )
     : undefined;
   return { style, className };

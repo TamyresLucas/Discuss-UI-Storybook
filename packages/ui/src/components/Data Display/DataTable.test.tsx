@@ -209,6 +209,11 @@ describe('DataTable features', () => {
     expect(name).toHaveStyle({ position: 'sticky', insetInlineStart: '0px' });
     expect(salary).toHaveStyle({ position: 'sticky', insetInlineEnd: '0px' });
     expect(screen.getByRole('columnheader', { name: 'Team' })).not.toHaveStyle({ position: 'sticky' });
+    // The pinned edges are 1px lines that travel with the sticky cell (a collapsed border would stay at the column's place in the grid).
+    expect(name).toHaveClass('after:right-0', 'after:w-px', 'after:bg-border');
+    expect(salary).toHaveClass('before:left-0', 'before:w-px', 'before:bg-border');
+    expect(screen.getByText('Ada').closest('td')).toHaveClass('after:bg-border');
+    expect(salary).not.toHaveClass('border-l');
   });
 
   it('applies column sizes and offers resize handles', () => {
