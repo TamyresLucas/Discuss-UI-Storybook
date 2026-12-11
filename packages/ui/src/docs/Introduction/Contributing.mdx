@@ -48,6 +48,19 @@ Built so three people can work at once without waiting on each other:
   shares files with one merged since its last run.
 - **Design review isn't a GitHub step:** merged work goes to the weekly sign-off in Slack, so it never blocks a merge.
 
+## Notifications
+
+GitHub emails everyone who takes part in a PR, so the repo only speaks up when someone has to act.
+
+- **Bots comment only when there's something to do**, in one comment per PR that they edit in place (an edit sends
+  no email). The Overlap check is silent when nothing overlaps.
+- **Waiting is not failing.** A check that waits for a person (the high-risk `risk approval`) shows as pending, not
+  failed: a failed run emails whoever pushed, on every push.
+- **@-mention only the person who has to act.** Refer to everyone else by name without the `@`.
+- **Batch small fixes** to one component into one PR instead of a PR each.
+- **Your own settings** decide the rest: on the repo, **Watch → Participating and @mentions**; in GitHub
+  **Settings → Notifications → Actions**, email only for failed workflows you started.
+
 ## Stories
 
 - One page per component, titled with the component's exported name.

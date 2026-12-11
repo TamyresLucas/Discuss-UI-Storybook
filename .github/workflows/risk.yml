@@ -1,8 +1,10 @@
 name: Risk
 
 # Classifies each PR as low / medium / high risk (scripts/assess-risk.mjs).
-# High risk cannot merge until a human adds the `risk-approved` label.
-# Require the `risk` check on main so auto-merge waits for this.
+# High risk waits for a human to add the `risk-approved` label: the job itself passes and sets the commit status
+# `risk approval` to pending ("waiting") until then. A pending status sends no email; a failed job emails whoever
+# pushed, on every push, for something only the maintainer can act on. Require `risk approval` on main so auto-merge
+# waits for it.
 on:
   pull_request:
     branches: [main]
@@ -17,6 +19,7 @@ concurrency:
 permissions:
   contents: read
   pull-requests: write
+  statuses: write
 
 jobs:
   risk:
@@ -47,12 +50,20 @@ jobs:
           done
           gh pr edit "$PR" --add-label "risk:$LEVEL" \
             $(for l in low medium high; do [ "$l" != "$LEVEL" ] && echo "--remove-label risk:$l"; done)
-      - name: Require human approval for high risk
-        if: github.event_name == 'pull_request' && steps.assess.outputs.level == 'high'
+      - name: Wait for human approval of high risk
+        if: github.event_name == 'pull_request'
         env:
+          GH_TOKEN: ${{ github.token }}
+          LEVEL: ${{ steps.assess.outputs.level }}
           APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'risk-approved') }}
+          SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ "$APPROVED" != "true" ]; then
-            echo "::error::High-risk change. A human must review it and add the 'risk-approved' label."
-            exit 1
+          if [ "$LEVEL" = "high" ] && [ "$APPROVED" != "true" ]; then
+            state=pending; text="High risk: waiting for a maintainer to review and add the risk-approved label"
+            echo "::notice::$text"
+          else
+            state=success; text="Approved or not high risk"
           fi
+          # A fork PR's token can't set statuses: there, fail the job instead so high risk still can't slip through.
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$state" -f context="risk approval" -f description="$text" >/dev/null \
+            || { [ "$state" = success ] || { echo "::error::$text"; exit 1; }; }
