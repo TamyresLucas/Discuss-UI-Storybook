@@ -1,20 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { RadioGroup } from '../Forms & Data Entry/RadioGroup';
-import { ChatChoices, ChatOption } from './ChatChoices';
+import { ChatCheckboxOptions, ChatChoices, ChatOption } from './ChatChoices';
 
 const meta = {
   title: 'Patterns/AI Chat/Chat Choices',
   component: ChatChoices,
-  subcomponents: { ChatOption },
+  subcomponents: { ChatOption, ChatCheckboxOptions },
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          'A question from the assistant over a list of `ChatOption` rows, shown above the chat input. An option is a quick reply (`kind="action"`, the default, a button), a single choice (`kind="radio"`, inside a `RadioGroup`) or a multiple choice (`kind="checkbox"`); each can have a description. Source: Custom. Figma: Chat Input (56) › Choices.',
+          'A question from the assistant over a list of `ChatOption` rows, shown above the chat input. An option is a quick reply (`kind="action"`, the default, a button), a single choice (`kind="radio"`, inside a `RadioGroup`) or a multiple choice (`ChatCheckboxOptions`, which always ends with "All of the above": checking it checks every option and submits after 2 seconds); each can have a description. The last option has no bottom line. Source: Custom. Figma: Chat Input (56) › Choices.',
       },
     },
   },
@@ -72,19 +72,32 @@ export const SingleChoiceRadio: Story = {
   },
 };
 
-/** Several answers: checkbox options. */
+const onSubmitAll = fn();
+
+/** Several answers: `ChatCheckboxOptions`, always ending with "All of the above". Checking it checks every option, then submits after 2 seconds. */
 export const MultipleChoiceCheckbox: Story = {
   args: { title: 'Which research methods would you like to use?' },
   render: (args) => (
     <ChatChoices {...args}>
-      <ChatOption kind="checkbox" title="In-depth interviews" defaultChecked />
-      <ChatOption kind="checkbox" title="Concept test" description="React to an idea, an ad or a package" />
-      <ChatOption kind="checkbox" title="Usability test" disabled />
+      <ChatCheckboxOptions
+        aria-label="Research methods"
+        defaultValue={['interviews']}
+        onSubmit={onSubmitAll}
+        options={[
+          { value: 'interviews', title: 'In-depth interviews' },
+          { value: 'concept', title: 'Concept test', description: 'React to an idea, an ad or a package' },
+          { value: 'usability', title: 'Usability test' },
+        ]}
+      />
     </ChatChoices>
   ),
   play: async ({ canvasElement }) => {
-    const box = within(canvasElement).getByRole('checkbox', { name: 'Concept test' });
+    const canvas = within(canvasElement);
+    const box = canvas.getByRole('checkbox', { name: 'Concept test' });
     await userEvent.click(box);
     await expect(box).toBeChecked();
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'All of the above' }));
+    await expect(canvas.getByRole('checkbox', { name: 'Usability test' })).toBeChecked();
+    await waitFor(() => expect(onSubmitAll).toHaveBeenCalledWith(['interviews', 'concept', 'usability']), { timeout: 3000 });
   },
 };

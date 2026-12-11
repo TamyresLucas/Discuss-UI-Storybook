@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 
 import { RadioGroup } from '../Forms & Data Entry/RadioGroup';
-import { ChatChoices, ChatOption } from './ChatChoices';
+import { ChatCheckboxOptions, ChatChoices, ChatOption } from './ChatChoices';
 import { AskAiInput, ChatInput } from './ChatInput';
 import { ProjectSelector } from './ProjectSelector';
 
@@ -157,5 +157,71 @@ describe('ChatChoices', () => {
 
     await user.click(screen.getByText('Observers'));
     expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+
+  it('draws no line under the last option', () => {
+    render(
+      <ChatChoices title="Which method?">
+        <ChatOption title="Interviews" />
+        <ChatOption title="Not sure" />
+      </ChatChoices>,
+    );
+    expect(screen.getByRole('button', { name: 'Not sure' })).toHaveClass('border-b', 'last:border-b-0');
+  });
+
+  describe('ChatCheckboxOptions', () => {
+    const options = [
+      { value: 'a', title: 'Interviews' },
+      { value: 'b', title: 'Concept test' },
+      { value: 'c', title: 'Diary study', disabled: true },
+    ];
+
+    it('ends with "All of the above", which checks every enabled option and submits after 2000ms', () => {
+      vi.useFakeTimers();
+      try {
+        const onSubmit = vi.fn();
+        render(<ChatCheckboxOptions options={options} onSubmit={onSubmit} />);
+        const boxes = screen.getAllByRole('checkbox');
+        expect(boxes.at(-1)).toHaveAccessibleName('All of the above');
+
+        act(() => boxes.at(-1)!.click());
+        expect(screen.getByRole('checkbox', { name: 'Interviews' })).toBeChecked();
+        expect(screen.getByRole('checkbox', { name: 'Concept test' })).toBeChecked();
+        expect(screen.getByRole('checkbox', { name: 'Diary study' })).not.toBeChecked();
+
+        act(() => vi.advanceTimersByTime(1999));
+        expect(onSubmit).not.toHaveBeenCalled();
+        act(() => vi.advanceTimersByTime(1));
+        expect(onSubmit).toHaveBeenCalledWith(['a', 'b']);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('does not submit if an option is unchecked within the delay, or when options are picked one by one', () => {
+      vi.useFakeTimers();
+      try {
+        const onSubmit = vi.fn();
+        render(<ChatCheckboxOptions options={options} onSubmit={onSubmit} />);
+        act(() => screen.getByRole('checkbox', { name: 'All of the above' }).click());
+        act(() => screen.getByRole('checkbox', { name: 'Interviews' }).click());
+        expect(screen.getByRole('checkbox', { name: 'All of the above' })).not.toBeChecked();
+        act(() => screen.getByRole('checkbox', { name: 'Interviews' }).click());
+        expect(screen.getByRole('checkbox', { name: 'All of the above' })).toBeChecked();
+        act(() => vi.advanceTimersByTime(5000));
+        expect(onSubmit).not.toHaveBeenCalled();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('has no accessibility violations', async () => {
+      const { container } = render(
+        <ChatChoices title="Which methods?">
+          <ChatCheckboxOptions aria-label="Methods" options={options} />
+        </ChatChoices>,
+      );
+      expect(await axe(container)).toHaveNoViolations();
+    });
   });
 });
