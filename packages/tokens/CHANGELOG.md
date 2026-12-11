@@ -1,5 +1,11 @@
 # @discuss-ds/tokens
 
+## 0.5.0
+
+### Minor Changes
+
+- [#205](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/205) [`9018a4b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9018a4b4b2dafd28e1ed2092d39db7ce452f784b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - New token `--sys-color-overlay-oat-5`: oat-500 at 5% over transparent, a very light oat tint to lay over a surface (used by the project sidebar). In Tailwind it is `overlay-oat-5`, e.g. `bg-linear-to-r from-overlay-oat-5 to-overlay-oat-5` over `bg-surface`.
+
 ## 0.4.0
 
 ### Minor Changes
