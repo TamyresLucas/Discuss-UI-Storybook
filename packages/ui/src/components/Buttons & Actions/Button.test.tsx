@@ -72,7 +72,7 @@ describe('Button', () => {
     }
   });
 
-  it('styles a disabled outline button, with a label or icon-only, like a disabled icon-only primary one', () => {
+  it('styles disabled outline and ghost buttons like a disabled icon-only primary one', () => {
     render(
       <>
         <Button size="icon" aria-label="Primary" disabled />
@@ -80,12 +80,17 @@ describe('Button', () => {
         <Button variant="outline" disabled>
           Label
         </Button>
+        <Button variant="ghost" disabled>
+          Ghost
+        </Button>
       </>,
     );
     const disabledLook = ['disabled:border-border', 'disabled:bg-transparent', 'disabled:text-muted-foreground', 'disabled:opacity-100'];
     expect(screen.getByRole('button', { name: 'Primary' })).toHaveClass(...disabledLook);
     expect(screen.getByRole('button', { name: 'Outline' })).toHaveClass(...disabledLook);
     expect(screen.getByRole('button', { name: 'Label' })).toHaveClass(...disabledLook);
+    // Ghost: the same text colour and opacity, with no border.
+    expect(screen.getByRole('button', { name: 'Ghost' })).toHaveClass('disabled:bg-transparent', 'disabled:text-muted-foreground', 'disabled:opacity-100');
   });
 
   it('has no accessibility violations', async () => {
