@@ -190,7 +190,8 @@ export interface TableCellProps extends Omit<React.TdHTMLAttributes<HTMLTableCel
   actions?: boolean;
 }
 
-// Figma: Table Row (29) › Table Cell — 16px inline padding, 14/20 value. At least 44px tall (12px padding around the 20px line), the header's height too.
+// Figma: Table Row (29) › Table Cell — 16px inline padding, 14/20 value. 44px tall like the header, content centred: only 6px above and
+// below (not 12px), so a tag, a small button or an avatar fits in 44px without stretching the row. Taller content (wrapped text) still grows it.
 export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, align = 'left', muted, checkbox, actions, children, ...props }, ref) => (
     <td
@@ -198,7 +199,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
       className={cn(
         'h-11 text-body-small',
         'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-input-accent',
-        checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-3',
+        checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-1.5',
         align === 'right' && 'text-right',
         muted ? 'text-secondary-muted-foreground' : 'text-surface-foreground',
         className,
