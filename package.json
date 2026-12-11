@@ -16,7 +16,8 @@
     "version-packages": "changeset version",
     "release": "turbo run build --filter=@discuss-ds/tokens --filter=@discuss-ds/ui && changeset publish",
     "tokens:check": "node scripts/check-figma-drift.mjs",
-    "stories:check": "node scripts/check-story-coverage.mjs"
+    "stories:check": "node scripts/check-story-coverage.mjs",
+    "build:claude-design": "pnpm --filter @discuss-ds/tokens build && pnpm --filter @discuss-ds/ui build && pnpm --filter @discuss-ds/claude-design build && rm -rf dist-claude-design && cp -R tools/claude-design/dist-claude-design dist-claude-design"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",

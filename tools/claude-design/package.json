@@ -1,0 +1,24 @@
+{
+  "name": "@discuss-ds/claude-design",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Builds the Discuss design system as a Claude Design system (bundle, stylesheet, tokens, previews, docs).",
+  "scripts": {
+    "check:react18": "node react18-check.mjs",
+    "build": "node build.mjs && node render-check.mjs",
+    "render-check": "node render-check.mjs"
+  },
+  "dependencies": {
+    "@discuss-ds/tokens": "workspace:*",
+    "@discuss-ds/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "esbuild": "0.27.7",
+    "jsdom": "30.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "6.0.2"
+  }
+}
