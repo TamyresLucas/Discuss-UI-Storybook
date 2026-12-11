@@ -326,6 +326,15 @@ describe('DataTable features', () => {
     expect(iconOf(screen.getByRole('button', { name: 'Unpin row' }))).not.toBe(iconOf(screen.getAllByRole('button', { name: 'Pin row to top' })[0]!));
   });
 
+  it('gives a pinned row the alternate background and never stripes a table with row pinning', async () => {
+    const user = userEvent.setup();
+    render(<DataTable aria-label="Staff" columns={employeeColumns} data={employees} getRowId={(r) => r.id} enableRowPinning striped />);
+    expect(screen.getByRole('table')).not.toHaveAttribute('data-striped');
+    await user.click(screen.getAllByRole('button', { name: 'Pin row to top' })[3]!);
+    expect(screen.getByRole('button', { name: 'Unpin row' }).closest('tr')).toHaveClass('bg-background');
+    expect(screen.getAllByRole('button', { name: 'Pin row to top' })[0]!.closest('tr')).not.toHaveClass('bg-background');
+  });
+
   it('selects ranges of cells', async () => {
     const onCellSelectionChange = vi.fn();
     render(
