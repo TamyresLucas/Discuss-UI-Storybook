@@ -44,21 +44,29 @@ export interface TopicCardMetaItemProps extends React.HTMLAttributes<HTMLSpanEle
 }
 
 /** An icon + text item for `TopicCard`'s `meta` line. */
-export function TopicCardMetaItem({ icon, children, className, ...props }: TopicCardMetaItemProps) {
+export const TopicCardMetaItem = React.forwardRef<HTMLSpanElement, TopicCardMetaItemProps>(function TopicCardMetaItem(
+  { icon, children, className, ...props },
+  ref,
+) {
   return (
-    <span className={cn('flex items-center gap-1', className)} {...props}>
+    <span ref={ref} className={cn('flex items-center gap-1', className)} {...props}>
       <span aria-hidden="true" className="flex size-4 items-center justify-center [&>svg]:size-4">
         {icon}
       </span>
       {children}
     </span>
   );
-}
+});
+TopicCardMetaItem.displayName = 'TopicCardMetaItem';
 
 /** A short chip for `TopicCard`'s `tags` row. */
-export function TopicCardTag({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
+export const TopicCardTag = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElement>>(function TopicCardTag(
+  { className, ...props },
+  ref,
+) {
   return (
     <span
+      ref={ref}
       className={cn(
         'rounded-sm bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 px-2 py-1 text-ui-caption text-surface-foreground',
         className,
@@ -66,7 +74,8 @@ export function TopicCardTag({ className, ...props }: React.HTMLAttributes<HTMLS
       {...props}
     />
   );
-}
+});
+TopicCardTag.displayName = 'TopicCardTag';
 
 export interface TopicActivityRowProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'title'> {
   /** Status text, e.g. "New Activity Created". */
