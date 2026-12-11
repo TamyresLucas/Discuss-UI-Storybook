@@ -859,7 +859,15 @@ function DataTableInner<TData extends RowData>(
           style={pinStyle}
           onClick={onRowClick && !grouped ? () => onRowClick(row.original) : undefined}
           // A pinned row takes the alternate background, the colour a zebra table gives its even rows.
-          className={cn(row.getIsPinned() && 'bg-background', pinned && 'z-20', grouped && 'bg-background', onRowClick && !grouped && 'cursor-pointer')}
+          // A pinned row's dividing line is drawn inside each cell (line-b / line-t), so it stays visible while the row sticks.
+          className={cn(
+            row.getIsPinned() && 'bg-background',
+            pinned && 'z-20',
+            pinned === 'top' && 'border-b-0 *:line-b',
+            pinned === 'bottom' && '*:line-t',
+            grouped && 'bg-background',
+            onRowClick && !grouped && 'cursor-pointer',
+          )}
         >
           {enableRowSelection && (
             <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
@@ -899,6 +907,8 @@ function DataTableInner<TData extends RowData>(
                   aria-label={row.getIsPinned() ? 'Unpin row' : 'Pin row to top'}
                   aria-pressed={Boolean(row.getIsPinned())}
                   onClick={() => row.pin(row.getIsPinned() ? false : 'top')}
+                  // Not pinned: the pin appears on row hover or keyboard focus, so it doesn't clutter every row.
+                  className={row.getIsPinned() ? undefined : 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100'}
                 >
                   {/* Pinned: the filled pin (the button is pressed); not pinned: the regular one. */}
                   <PushPin size={16} weight={row.getIsPinned() ? 'fill' : 'regular'} aria-hidden />
@@ -1045,6 +1055,8 @@ function DataTableInner<TData extends RowData>(
           cellDensity,
           sticky && !column.getIsPinned() && 'sticky top-0 z-20 bg-surface',
           sticky && column.getIsPinned() && 'top-0',
+          // The header's bottom line is drawn inside the cell, so it stays under the sticky header while the rows scroll.
+          sticky && 'border-b-0 line-b',
           reorderable && 'cursor-grab',
           !leaf && 'text-center',
           !header.isPlaceholder && groupEdgeClass(column),
@@ -1071,7 +1083,7 @@ function DataTableInner<TData extends RowData>(
     );
   };
 
-  const stickyLeading = cn(cellDensity, sticky && 'sticky top-0 z-20 bg-surface');
+  const stickyLeading = cn(cellDensity, sticky && 'sticky top-0 z-20 bg-surface border-b-0 line-b');
   const leadingHeaderCells = (rowSpan: number) => (
     <>
       {enableRowSelection && (
