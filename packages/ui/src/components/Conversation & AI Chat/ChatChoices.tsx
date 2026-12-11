@@ -41,6 +41,7 @@ export interface ChatOptionRadioProps extends ChatOptionBaseProps {
   disabled?: boolean;
 }
 
+/** A single checkbox row. For a multiple-choice list use `ChatCheckboxOptions`, which adds "All of the above". */
 export interface ChatOptionCheckboxProps extends ChatOptionBaseProps {
   kind: 'checkbox';
   checked?: boolean;
@@ -51,7 +52,8 @@ export interface ChatOptionCheckboxProps extends ChatOptionBaseProps {
 
 export type ChatOptionProps = ChatOptionActionProps | ChatOptionRadioProps | ChatOptionCheckboxProps;
 
-const rowClasses = 'flex w-full flex-col gap-1 border-b border-border px-6 py-4 text-left text-body-small';
+// The last option has no bottom line: the container's own edge closes the list.
+const rowClasses = 'flex w-full flex-col gap-1 border-b border-border px-6 py-4 text-left text-body-small last:border-b-0';
 
 // Figma: Chat Input (56) › AI option — a quick reply (action), or a radio / checkbox choice with a description.
 // The ref reaches the button of an action option; radio and checkbox options take none.
@@ -105,3 +107,81 @@ export const ChatOption = React.forwardRef<HTMLButtonElement, ChatOptionProps>(f
   );
 });
 ChatOption.displayName = 'ChatOption';
+
+export interface ChatCheckboxOption {
+  value: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  disabled?: boolean;
+}
+
+export interface ChatCheckboxOptionsProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onSubmit'> {
+  options: ChatCheckboxOption[];
+  /** Checked option values (controlled). */
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+  /**
+   * Called with every checked value `submitDelay` ms after "All of the above" is checked, unless an option is unchecked first.
+   * Picking options one by one never submits on its own: the chat input sends those.
+   */
+  onSubmit?: (value: string[]) => void;
+  /** Label of the last option. */
+  allLabel?: React.ReactNode;
+  /** Milliseconds between checking "All of the above" and `onSubmit`. */
+  submitDelay?: number;
+}
+
+// Not in Figma: a multiple-choice list of ChatOption checkbox rows that always ends with "All of the above". Checking it checks
+// every enabled option, then submits after `submitDelay` (2000ms), so the answer goes without another click.
+export const ChatCheckboxOptions = React.forwardRef<HTMLDivElement, ChatCheckboxOptionsProps>(
+  (
+    { options, value, defaultValue = [], onValueChange, onSubmit, allLabel = 'All of the above', submitDelay = 2000, ...props },
+    ref,
+  ) => {
+    const [uncontrolled, setUncontrolled] = React.useState<string[]>(defaultValue);
+    const selected = value ?? uncontrolled;
+    const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+    const cancelSubmit = () => clearTimeout(timer.current);
+    React.useEffect(() => cancelSubmit, []);
+
+    const update = (next: string[]) => {
+      if (value === undefined) setUncontrolled(next);
+      onValueChange?.(next);
+    };
+    const enabled = options.filter((o) => !o.disabled).map((o) => o.value);
+    const allChecked = enabled.length > 0 && enabled.every((v) => selected.includes(v));
+
+    const toggle = (optionValue: string, checked: boolean) => {
+      cancelSubmit();
+      update(checked ? [...selected, optionValue] : selected.filter((v) => v !== optionValue));
+    };
+    const toggleAll = (checked: boolean) => {
+      cancelSubmit();
+      // Disabled options keep their state either way.
+      const locked = selected.filter((v) => !enabled.includes(v));
+      const next = checked ? [...locked, ...enabled] : locked;
+      update(next);
+      if (checked) timer.current = setTimeout(() => onSubmit?.(next), submitDelay);
+    };
+
+    return (
+      <div ref={ref} role="group" {...props}>
+        {options.map((o) => (
+          <ChatOption
+            key={o.value}
+            kind="checkbox"
+            title={o.title}
+            description={o.description}
+            disabled={o.disabled}
+            checked={selected.includes(o.value)}
+            onCheckedChange={(checked) => toggle(o.value, checked)}
+          />
+        ))}
+        <ChatOption kind="checkbox" title={allLabel} checked={allChecked} onCheckedChange={toggleAll} />
+      </div>
+    );
+  },
+);
+ChatCheckboxOptions.displayName = 'ChatCheckboxOptions';
