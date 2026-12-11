@@ -81,3 +81,12 @@ pnpm lint                # turbo: oxlint every package/app
 pnpm changeset          # record a change to tokens/ui for the changelog (run before opening a PR)
 pnpm version-packages   # apply pending changesets: bump versions + write CHANGELOGs
 ```
+
+## Notifications
+
+GitHub emails every participant, so automation speaks only when someone must
+act: a bot comments only when there's something to do, in one comment per PR
+edited in place; a check waiting for a person sets a pending status, never a
+failure (a failed run emails the pusher on every push); `@`-mention only the
+person who must act; batch small fixes to one component into one PR. Details
+on the Contributing page.
