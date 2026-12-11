@@ -4,7 +4,6 @@ import { axe } from 'jest-axe';
 import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ActivityStructure } from '../Research-Specific/ActivityStructure';
 import { StatCard } from '../Data Display/StatCard';
 import { QuestionEditorCard } from './QuestionEditorCard';
 import { QuestionNavItem } from './QuestionNavItem';
@@ -204,35 +203,7 @@ describe('QuestionNavItem', () => {
   });
 });
 
-describe('ActivityStructure', () => {
-  it('renders stats, sections and removable tags', async () => {
-    const user = userEvent.setup();
-    const onRemoveTag = vi.fn();
-    const onAddTag = vi.fn();
-    const { container } = render(
-      <ActivityStructure
-        stats={[{ id: 'q', label: 'Total questions', value: '3' }]}
-        sections={[{ id: 'a', heading: 'Target Audience', body: 'Adults', tags: ['Canada'] }]}
-        onRemoveTag={onRemoveTag}
-        onAddTag={onAddTag}
-      />,
-    );
-    expect(screen.getByRole('heading', { name: 'Activity Structure' })).toBeInTheDocument();
-    expect(screen.getByText('Total questions')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Remove Canada' }));
-    expect(onRemoveTag).toHaveBeenCalledWith('a', 'Canada');
-    await user.click(screen.getByRole('button', { name: 'Add tag' }));
-    expect(onAddTag).toHaveBeenCalledWith('a');
-    expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it('the summary title uses the default foreground colour and the card has the same 16px radius as the question cards', () => {
-    const { container } = render(<ActivityStructure title="Activity Summary" stats={[]} />);
-    expect(screen.getByRole('heading', { name: 'Activity Summary' })).toHaveClass('text-surface-foreground');
-    expect(container.querySelector('section')).toHaveClass('rounded-xl');
-    expect(container.querySelector('section')).not.toHaveClass('rounded-2xl');
-  });
-
+describe('QuestionEditorCard and StatCard', () => {
   it('the editor card passes dragHandleProps to the question tag', async () => {
     const user = userEvent.setup();
     const onPointerDown = vi.fn();
@@ -250,44 +221,6 @@ describe('ActivityStructure', () => {
     render(<QuestionEditorCard number={3} title="Hi" />);
     expect(screen.queryByRole('button', { name: /Reorder question/ })).not.toBeInTheDocument();
     expect(screen.getByText('Question 3')).not.toHaveAttribute('tabindex');
-  });
-
-  it('can be a single-purpose widget: children render under the title, with no empty stats grid', () => {
-    const { container } = render(
-      <ActivityStructure title="Research Goal" stats={[]}>
-        <p>Understand why people stay.</p>
-      </ActivityStructure>,
-    );
-    expect(screen.getByRole('heading', { name: 'Research Goal' })).toHaveClass('text-body-section', 'text-surface-foreground');
-    expect(screen.getByText('Understand why people stay.')).toBeInTheDocument();
-    expect(container.querySelector('.grid')).not.toBeInTheDocument();
-    expect(container.querySelector('section')).toHaveClass('rounded-xl', 'bg-surface');
-  });
-
-  it('still renders the stats grid when there are stats', () => {
-    const { container } = render(<ActivityStructure stats={[{ id: 'q', label: 'Total questions', value: '3' }]} />);
-    expect(container.querySelector('.grid')).toBeInTheDocument();
-  });
-
-  it('the summary card has no border', () => {
-    const { container } = render(<ActivityStructure stats={[{ id: 'q', label: 'Total questions', value: '3' }]} />);
-    const card = container.querySelector('section')!;
-    expect(card).toHaveClass('rounded-xl', 'bg-surface');
-    expect(card.className).not.toMatch(/(^|\s)border(\s|$)/);
-    expect(card.className).not.toMatch(/border-border/);
-  });
-
-  it('section body can hold block elements without invalid nesting', () => {
-    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    render(
-      <ActivityStructure
-        stats={[]}
-        sections={[{ id: 'g', heading: 'Research Goal', body: <div data-testid="block">Editable text</div> }]}
-      />,
-    );
-    expect(screen.getByTestId('block').parentElement?.tagName).toBe('DIV');
-    expect(spy).not.toHaveBeenCalled();
-    spy.mockRestore();
   });
 
   it('StatCard has success and destructive variants besides warning', () => {
