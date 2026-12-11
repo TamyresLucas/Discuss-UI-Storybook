@@ -71,6 +71,16 @@ starts; merge on green required checks; `.github/CODEOWNERS` files need the
 maintainer's review; update only your own tracker row (no hand-kept counts).
 See the Contributing page (`packages/ui/src/docs/Introduction/Contributing.mdx`).
 
+**Releasing.** Merge PRs one at a time; before merging one that shares files
+with a PR merged since it last ran CI, update it from `main` and wait for its
+checks again. Merge the "Version Packages" PR only when (1) the Release run on
+`main` for the last merged PR has finished, (2) its diff lists exactly the
+changesets meant to ship, and (3) its own checks have run and passed — never
+seconds after the bot updated it. Then confirm the new version is npm's
+`latest`. A PR preview that says the Git author "must have access to the
+project on Vercel" means the commit was made with an email Vercel doesn't
+accept: fix the email (`git config user.email`), don't skip the preview.
+
 ## Everyday commands
 
 ```bash
