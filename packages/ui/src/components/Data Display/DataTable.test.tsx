@@ -90,6 +90,40 @@ describe('DataTable', () => {
     expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
   });
 
+  it('shows its toolbar buttons at the regular size, the search bar\'s 40px height', () => {
+    render(
+      <DataTable aria-label="People" columns={columns} data={data} enableColumnVisibility enableDensityToggle enableGlobalFilter />,
+    );
+    for (const name of [/columns/i, /compact/i]) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveClass('h-10');
+      expect(button).not.toHaveClass('h-8');
+    }
+  });
+
+  it('keeps sized columns at the same width while loading, with a number placeholder on the right', () => {
+    const sizedColumns: DataTableColumnDef<Person>[] = [
+      { accessorKey: 'name', header: 'Name', size: 240 },
+      { accessorKey: 'age', header: 'Age', size: 80, meta: { align: 'right' } },
+    ];
+    const { container, rerender } = render(<DataTable aria-label="People" columns={sizedColumns} data={data} loading />);
+    const widths = () => [...container.querySelectorAll('thead th')].map((th) => (th as HTMLElement).style.width);
+    expect(container.querySelector('table')).toHaveStyle({ tableLayout: 'fixed' });
+    expect(widths()).toEqual(['240px', '80px']);
+    const placeholders = container.querySelectorAll('tbody tr:first-child span[aria-hidden]');
+    expect(placeholders[0]).not.toHaveClass('ml-auto');
+    expect(placeholders[1]).toHaveClass('ml-auto');
+    rerender(<DataTable aria-label="People" columns={sizedColumns} data={data} />);
+    expect(widths()).toEqual(['240px', '80px']);
+  });
+
+  it('keeps the header in view by default when it loads more rows on scroll', () => {
+    const { rerender } = render(<DataTable aria-label="People" columns={columns} data={data} onLoadMore={() => {}} hasMore />);
+    expect(screen.getByRole('columnheader', { name: /Name/ })).toHaveClass('sticky', 'top-0');
+    rerender(<DataTable aria-label="People" columns={columns} data={data} onLoadMore={() => {}} hasMore stickyHeader={false} />);
+    expect(screen.getByRole('columnheader', { name: /Name/ })).not.toHaveClass('sticky');
+  });
+
   it('toggles column visibility from the Columns menu', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="People" columns={columns} data={data} enableColumnVisibility />);
@@ -175,6 +209,11 @@ describe('DataTable features', () => {
     expect(name).toHaveStyle({ position: 'sticky', insetInlineStart: '0px' });
     expect(salary).toHaveStyle({ position: 'sticky', insetInlineEnd: '0px' });
     expect(screen.getByRole('columnheader', { name: 'Team' })).not.toHaveStyle({ position: 'sticky' });
+    // The pinned edges are 1px lines that travel with the sticky cell (a collapsed border would stay at the column's place in the grid).
+    expect(name).toHaveClass('after:right-0', 'after:w-px', 'after:bg-border');
+    expect(salary).toHaveClass('before:left-0', 'before:w-px', 'before:bg-border');
+    expect(screen.getByText('Ada').closest('td')).toHaveClass('after:bg-border');
+    expect(salary).not.toHaveClass('border-l');
   });
 
   it('applies column sizes and offers resize handles', () => {
@@ -232,7 +271,9 @@ describe('DataTable features', () => {
         initialState={{ grouping: ['team'] }}
       />,
     );
-    expect(screen.getByRole('button', { name: /Eng.*\(2\)/ })).toBeInTheDocument();
+    // The group label is a block-level flex button, so it sits in the middle of the row with no baseline gap under it.
+    expect(screen.getByRole('button', { name: /Eng.*\(2\)/ })).toHaveClass('flex', 'w-fit', 'items-center');
+    expect(screen.getByRole('button', { name: /Eng.*\(2\)/ })).not.toHaveClass('inline-flex');
     expect(screen.getByText('Σ 300')).toBeInTheDocument();
     expect(screen.getByText('Σ 700')).toBeInTheDocument();
     expect(screen.getByText('Total 1050')).toBeInTheDocument();
@@ -280,6 +321,9 @@ describe('DataTable features', () => {
     await user.click(screen.getAllByRole('button', { name: 'Pin row to top' })[3]!);
     expect(firstCell()).toBe('Margaret');
     expect(screen.getByRole('button', { name: 'Unpin row' })).toHaveAttribute('aria-pressed', 'true');
+    // Pinned shows the filled pin, not pinned the regular one: the same icon in two weights, so two different shapes.
+    const iconOf = (button: HTMLElement) => button.querySelector('svg path')?.getAttribute('d');
+    expect(iconOf(screen.getByRole('button', { name: 'Unpin row' }))).not.toBe(iconOf(screen.getAllByRole('button', { name: 'Pin row to top' })[0]!));
   });
 
   it('selects ranges of cells', async () => {
@@ -311,6 +355,18 @@ describe('DataTable features', () => {
     const eng = screen.getAllByText('Eng');
     expect(eng).toHaveLength(1);
     expect(eng[0]!.closest('td')).toHaveAttribute('rowspan', '2');
+    // Every cell in the merging column has a right border, merged or not, so the line runs unbroken; other columns' cells don't.
+    expect(eng[0]!.closest('td')).toHaveClass('border-r', 'border-r-border');
+    for (const cell of screen.getAllByRole('row').slice(1).map((row) => row.querySelector('td[rowspan]') ?? null)) {
+      if (cell) expect(cell).toHaveClass('border-r');
+    }
+    expect(screen.getByText('Ada').closest('td')).not.toHaveClass('border-r');
+  });
+
+  it('puts no right border on a cell spanning rows in the last column', () => {
+    const spanning: DataTableColumnDef<Employee>[] = [employeeColumns[0]!, { ...employeeColumns[1]!, spanRows: true }];
+    render(<DataTable aria-label="Staff" columns={spanning} data={employees} pageSize={20} />);
+    expect(screen.getAllByText('Eng')[0]!.closest('td')).not.toHaveClass('border-r');
   });
 
   it('renders grouped headers with colSpan', () => {
@@ -321,6 +377,25 @@ describe('DataTable features', () => {
     render(<DataTable aria-label="Staff" columns={grouped} data={employees} />);
     expect(screen.getByRole('columnheader', { name: 'Who' })).toHaveAttribute('colspan', '2');
     expect(screen.getByRole('columnheader', { name: 'Name' })).toBeInTheDocument();
+  });
+
+  it('marks a header group with a left and right border down every row', () => {
+    // Name | [Details: Team, Salary] | the group sits between two plain columns, so it gets both edges.
+    const grouped: DataTableColumnDef<Employee>[] = [
+      employeeColumns[0]!,
+      { id: 'details', header: 'Details', columns: [employeeColumns[1]!, employeeColumns[2]!] },
+      { id: 'note', header: 'Note', accessorFn: () => '' },
+    ];
+    render(<DataTable aria-label="Staff" columns={grouped} data={employees} pageSize={20} />);
+    expect(screen.getByRole('columnheader', { name: 'Details' })).toHaveClass('border-l', 'border-r');
+    expect(screen.getByRole('columnheader', { name: /^Team/ })).toHaveClass('border-l');
+    expect(screen.getByRole('columnheader', { name: /^Team/ })).not.toHaveClass('border-r');
+    expect(screen.getByRole('columnheader', { name: /^Salary/ })).toHaveClass('border-r');
+    const adaRow = screen.getByText('Ada').closest('tr')!;
+    const [name, team, salary] = [...adaRow.querySelectorAll('td')];
+    expect(name).not.toHaveClass('border-l', 'border-r');
+    expect(team).toHaveClass('border-l', 'border-l-border');
+    expect(salary).toHaveClass('border-r', 'border-r-border');
   });
 
   it('leaves sorting, filtering and paging to the server', async () => {

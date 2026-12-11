@@ -35,19 +35,22 @@ const statusVariant = { Completed: 'success', 'In Progress': 'neutral', Delayed:
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
+// Each column sets its `size`, so the widths stay the same while `loading` and once the rows arrive; the amount column is narrow.
 const columns: DataTableColumnDef<Project>[] = [
-  { accessorKey: 'name', header: 'Project', meta: { label: 'Project' } },
-  { accessorKey: 'role', header: 'Role', enableSorting: false, meta: { muted: true, label: 'Role' } },
+  { accessorKey: 'name', header: 'Project', size: 280, meta: { label: 'Project' } },
+  { accessorKey: 'role', header: 'Role', size: 140, enableSorting: false, meta: { muted: true, label: 'Role' } },
   {
     accessorKey: 'status',
     header: 'Status',
+    size: 140,
     meta: { label: 'Status' },
     cell: ({ row }) => <Tag variant={statusVariant[row.original.status]}>{row.original.status}</Tag>,
   },
-  { accessorKey: 'date', header: 'Date', enableSorting: false, meta: { muted: true, label: 'Date' } },
+  { accessorKey: 'date', header: 'Date', size: 140, enableSorting: false, meta: { muted: true, label: 'Date' } },
   {
     accessorKey: 'amount',
     header: 'Amount',
+    size: 120,
     meta: { align: 'right', label: 'Amount' },
     cell: ({ row }) => currency.format(row.original.amount),
   },
@@ -145,6 +148,7 @@ export const WithToolbar: Story = {
   },
 };
 
+/** Placeholder rows while the first page loads. The columns set their `size`, so they're as wide as they will be once the rows arrive. */
 export const Loading: Story = { args: { loading: true, enableRowSelection: true } };
 
 export const Empty: Story = {
