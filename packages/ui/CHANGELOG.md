@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.53.3
+
+### Patch Changes
+
+- [#226](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/226) [`0839cb2`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/0839cb2c637b5cf49951d1cc1dd546a58d3379a1) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Table (and DataTable): rows are now 44px, the header's height, even when a cell holds a tag, a small button or an avatar. Cells keep 6px above and below their content (was 12px) and centre it in the 44px row, so a 26px tag no longer stretches the row to 51px. Text-only rows look the same; taller content, such as wrapped text, still grows the row.
+
 ## 0.53.2
 
 ### Patch Changes
