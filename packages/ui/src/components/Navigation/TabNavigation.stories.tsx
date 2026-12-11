@@ -41,6 +41,7 @@ export const TableFilter: Story = {
   ),
 };
 
+/** Icon-only tabs: each names itself in a tooltip on hover (`tooltip`). On hover an unselected icon goes from the lighter grey to the regular text colour. A selected tab shows its icon filled (`selectedIcon`) where the icon has a filled version; Code has none, so it stays the same. */
 export const ModeToggle: Story = {
   // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
   parameters: { a11y: { test: 'todo' } },
@@ -48,12 +49,14 @@ export const ModeToggle: Story = {
   render: (args) => (
     <Tabs defaultValue="code">
       <TabNavigation {...args}>
-        <TabItem value="code" aria-label="Code">
-          <Code size={16} aria-hidden />
-        </TabItem>
-        <TabItem value="chat" aria-label="Chat">
-          <ChatsCircle size={16} aria-hidden />
-        </TabItem>
+        <TabItem value="code" aria-label="Code" tooltip="Code" icon={<Code size={16} aria-hidden />} />
+        <TabItem
+          value="chat"
+          aria-label="Chat"
+          tooltip="Chat"
+          icon={<ChatsCircle size={16} aria-hidden />}
+          selectedIcon={<ChatsCircle size={16} weight="fill" aria-hidden />}
+        />
       </TabNavigation>
     </Tabs>
   ),

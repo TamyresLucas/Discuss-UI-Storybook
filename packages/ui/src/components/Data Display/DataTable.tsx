@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { CaretDown, CaretRight, PushPin, PushPinSlash, Rows, Sliders, Stack } from '@phosphor-icons/react';
+import { CaretDown, CaretRight, PushPin, Rows, Sliders, Stack } from '@phosphor-icons/react';
 import {
   aggregationFn_count,
   aggregationFn_extent,
@@ -205,7 +205,10 @@ export interface DataTableProps<TData extends RowData>
   enableColumnVisibility?: boolean;
   /** Stick columns to the start or end edge. Pin with `initialState.columnPinning` or `column.pin('start' | 'end')`. */
   enableColumnPinning?: boolean;
-  /** Apply each column's `size` (and `minSize` / `maxSize`) as its width. Implied by column pinning and resizing. */
+  /**
+   * Apply each column's `size` (and `minSize` / `maxSize`) as its width. Implied by column pinning and resizing, and by any column that sets a
+   * `size`: then every column keeps the same width while `loading` and once the rows arrive (without sizes, widths follow the content).
+   */
   enableColumnSizing?: boolean;
   /** Drag the header edge to resize columns. Size columns with `size`, `minSize` and `maxSize` in the column definition. */
   enableColumnResizing?: boolean;
@@ -223,7 +226,10 @@ export interface DataTableProps<TData extends RowData>
   enableGrouping?: boolean;
   /** Add a disclosure column to expand sub-rows (`getSubRows`) or a detail panel (`renderSubComponent`). */
   enableExpanding?: boolean;
-  /** Add a column with a button that pins the row to the top of the table. */
+  /**
+   * Add a column with a button that pins the row to the top of the table. A pinned row takes the alternate background
+   * (`background`) to set it apart, so `striped` is ignored while row pinning is on: zebra rows would look pinned.
+   */
   enableRowPinning?: boolean;
   /** Spreadsheet-style selection of cell ranges: drag, Shift-click, Ctrl/Cmd-click, arrow keys, Ctrl/Cmd + A. */
   enableCellSelection?: boolean;
@@ -293,7 +299,7 @@ export interface DataTableProps<TData extends RowData>
 
   /** Render only the visible rows. Give the table a bounded height with `containerClassName`, e.g. `max-h-96`. */
   virtualized?: boolean;
-  /** Row height in pixels used before a row has been measured. Match `h-10` (40) unless rows are taller. */
+  /** Row height in pixels used before a row has been measured: a row's 44px minimum (`h-11`) plus its 1px line, unless rows are taller. */
   estimateRowHeight?: number;
   /** Infinite scrolling: called when the end of the table scrolls into view and `hasMore` is true. Disables pagination. Bound the height with `containerClassName` to scroll inside the table. */
   onLoadMore?: () => void;
@@ -302,7 +308,7 @@ export interface DataTableProps<TData extends RowData>
   /** A page of rows is loading; shows placeholder rows at the end. */
   loadingMore?: boolean;
 
-  /** Keep the header in view while the table scrolls. On by default with row pinning and virtualization. */
+  /** Keep the header in view while the table scrolls. On by default with row pinning, virtualization and infinite scrolling (`onLoadMore`). */
   stickyHeader?: boolean;
   /** Show placeholder rows instead of data. */
   loading?: boolean;
@@ -333,6 +339,10 @@ function useControllable<T>(value: T | undefined, initial: T, onChange?: (next: 
 
 const ALL = '__all__';
 
+// Whether any column (or a column inside a header group) sets its own `size`.
+const declaresSize = <TData extends RowData>(defs: readonly DataTableColumnDef<TData>[]): boolean =>
+  defs.some((def) => def.size != null || ('columns' in def && Array.isArray(def.columns) && declaresSize(def.columns as DataTableColumnDef<TData>[])));
+
 const labelOf = <TData extends RowData>(column: Column<typeof features, TData>) =>
   getMeta(column.columnDef.meta).label ?? (typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id);
 
@@ -354,8 +364,10 @@ function pinning<TData extends RowData>(column: Column<typeof features, TData>, 
     ? cn(
         header ? 'z-30' : 'z-10',
         'bg-surface',
-        side === 'start' && column.getIsLastColumn('start') && 'border-r border-border',
-        side === 'end' && column.getIsFirstColumn('end') && 'border-l border-border',
+        // The edge line is a 1px pseudo-element, not a border: in a border-collapse table a cell's border is drawn at the column's place in
+        // the grid, not where a sticky cell sticks, so an end-pinned column's left border was off-screen and a start-pinned one's scrolled away.
+        side === 'start' && column.getIsLastColumn('start') && 'after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border',
+        side === 'end' && column.getIsFirstColumn('end') && 'before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border',
       )
     : undefined;
   return { style, className };
@@ -526,7 +538,7 @@ function DataTableInner<TData extends RowData>(
     onCellSelectionChange,
     onCellEdit,
     virtualized = false,
-    estimateRowHeight = 40,
+    estimateRowHeight = 45,
     onLoadMore,
     hasMore = false,
     loadingMore = false,
@@ -593,8 +605,10 @@ function DataTableInner<TData extends RowData>(
   const infinite = Boolean(onLoadMore);
   const paginate = !virtualized && !infinite;
   const compact = density === 'compact';
-  const sized = enableColumnSizing || enableColumnResizing || enableColumnPinning;
-  const sticky = stickyHeader ?? (enableRowPinning || virtualized);
+  // A column with its own `size` fixes the widths, so loading rows and loaded rows line up the same.
+  const sized = enableColumnSizing || enableColumnResizing || enableColumnPinning || declaresSize(columns);
+  // The header stays in view by default wherever the table scrolls its own rows: pinned rows, virtualized and infinite scrolling.
+  const sticky = stickyHeader ?? (enableRowPinning || virtualized || infinite);
 
   const table = useTable({
     features,
@@ -653,6 +667,33 @@ function DataTableInner<TData extends RowData>(
 
   const headerGroups = table.getHeaderGroups();
   const leafColumns = table.getVisibleLeafColumns();
+  // Grouped headers: a group ("Details" over Role and Status) is marked by a left and right border down every row, header to footer.
+  // The left border sits on the group's first column and the right on its last, except at the table's own edges, and a right border is
+  // left out when the next column starts a group of its own (its left border is already there).
+  const topGroup = (column: Column<typeof features, TData>) => {
+    let group = column.parent;
+    while (group?.parent) group = group.parent;
+    return group;
+  };
+  const groupEdgeClass = (() => {
+    const classes = new Map<string, string>();
+    leafColumns.forEach((column, index) => {
+      const group = topGroup(column);
+      if (!group) return;
+      const previous = leafColumns[index - 1];
+      const next = leafColumns[index + 1];
+      const left = previous != null && topGroup(previous) !== group;
+      const right = next != null && topGroup(next) !== group && !topGroup(next);
+      classes.set(column.id, cn(left && 'border-l border-l-border', right && 'border-r border-r-border'));
+    });
+    // A group header takes the left edge of its first column and the right edge of its last.
+    return (column: Column<typeof features, TData>) => {
+      const leaves = column.getLeafColumns().filter((leaf) => leaf.getIsVisible());
+      const first = classes.get(leaves[0]?.id ?? '') ?? '';
+      const last = classes.get(leaves[leaves.length - 1]?.id ?? '') ?? '';
+      return cn(first.includes('border-l') && 'border-l border-l-border', last.includes('border-r') && 'border-r border-r-border');
+    };
+  })();
   const hasExpander = enableExpanding;
   const leadingCount = (enableRowSelection ? 1 : 0) + (hasExpander ? 1 : 0) + (enableRowPinning ? 1 : 0);
   const columnSpan = leafColumns.length + leadingCount;
@@ -741,11 +782,16 @@ function DataTableInner<TData extends RowData>(
 
   const skeletonRow = (rowKey: string) => (
     <TableRow key={rowKey} className="hover:bg-transparent">
-      {Array.from({ length: columnSpan }, (_, cell) => (
-        <TableCell key={cell} checkbox={enableRowSelection && cell === 0} className={cellDensity}>
-          <span aria-hidden className="block h-4 w-3/4 animate-pulse rounded-xs bg-border" />
-        </TableCell>
-      ))}
+      {Array.from({ length: columnSpan }, (_, cell) => {
+        // A right-aligned column (numbers) puts its placeholder on the right, where its values will be.
+        const column = leafColumns[cell - leadingCount];
+        const right = column != null && getMeta(column.columnDef.meta).align === 'right';
+        return (
+          <TableCell key={cell} checkbox={enableRowSelection && cell === 0} className={cn(cellDensity, column && groupEdgeClass(column))}>
+            <span aria-hidden className={cn('block h-4 w-3/4 animate-pulse rounded-xs bg-border', right && 'ml-auto')} />
+          </TableCell>
+        );
+      })}
     </TableRow>
   );
 
@@ -755,7 +801,8 @@ function DataTableInner<TData extends RowData>(
   ) => {
     const { pinned, pinnedIndex = 0, pinnedCount = 1, virtualIndex } = options;
     const grouped = row.getIsGrouped();
-    const rowUnits = compact ? 8 : 10;
+    // A row's minimum height in spacing units (h-8 compact, h-11 regular), which is the header's too: where each pinned row sticks.
+    const rowUnits = compact ? 8 : 11;
     const pinStyle: React.CSSProperties | undefined = pinned
       ? pinned === 'top'
         ? { position: 'sticky', top: `calc(var(--spacing) * ${rowUnits * (pinnedIndex + 1)})` }
@@ -771,7 +818,8 @@ function DataTableInner<TData extends RowData>(
           selected={row.getIsSelected()}
           style={pinStyle}
           onClick={onRowClick && !grouped ? () => onRowClick(row.original) : undefined}
-          className={cn(pinned && 'z-20 bg-surface', grouped && 'bg-background', onRowClick && !grouped && 'cursor-pointer')}
+          // A pinned row takes the alternate background, the colour a zebra table gives its even rows.
+          className={cn(row.getIsPinned() && 'bg-background', pinned && 'z-20', grouped && 'bg-background', onRowClick && !grouped && 'cursor-pointer')}
         >
           {enableRowSelection && (
             <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
@@ -812,7 +860,8 @@ function DataTableInner<TData extends RowData>(
                   aria-pressed={Boolean(row.getIsPinned())}
                   onClick={() => row.pin(row.getIsPinned() ? false : 'top')}
                 >
-                  {row.getIsPinned() ? <PushPinSlash size={16} aria-hidden /> : <PushPin size={16} aria-hidden />}
+                  {/* Pinned: the filled pin (the button is pressed); not pinned: the regular one. */}
+                  <PushPin size={16} weight={row.getIsPinned() ? 'fill' : 'regular'} aria-hidden />
                 </Button>
               )}
             </TableCell>
@@ -829,9 +878,11 @@ function DataTableInner<TData extends RowData>(
             let content: React.ReactNode;
             if (cell.getIsGrouped()) {
               content = (
+                // A block-level flex button (not inline-flex on the text baseline) so the label sits in the middle of the row and the row keeps
+                // the regular height, with no descender space under it.
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 rounded-xs text-ui-label"
+                  className="flex w-fit items-center gap-1 rounded-xs text-ui-label"
                   aria-expanded={row.getIsExpanded()}
                   onClick={row.getToggleExpandedHandler()}
                 >
@@ -874,7 +925,14 @@ function DataTableInner<TData extends RowData>(
                 className={cn(
                   cellDensity,
                   pin.className,
+                  // A pinned column's cell carries its own background (so scrolled cells pass under it); in a pinned row it's the row's.
+                  pin.className && row.getIsPinned() && 'bg-background',
                   enableCellSelection && 'select-none',
+                  groupEdgeClass(cell.column),
+                  // A column that merges rows (`spanRows`) gets a right border on every cell, merged or not, so it runs unbroken and the rows
+                  // beside a merged cell read as belonging to it. Not on the last column, where the table's own border already sits. The
+                  // selection outline below replaces it when selected.
+                  cell.column.columnDef.spanRows && cell.column.id !== leafColumns[leafColumns.length - 1]?.id && 'border-r border-r-border',
                   edges && 'bg-accent-soft',
                   edges?.top && 'border-t-2 border-t-input-accent',
                   edges?.bottom && 'border-b-2 border-b-input-accent',
@@ -949,6 +1007,7 @@ function DataTableInner<TData extends RowData>(
           sticky && column.getIsPinned() && 'top-0',
           reorderable && 'cursor-grab',
           !leaf && 'text-center',
+          !header.isPlaceholder && groupEdgeClass(column),
         )}
         resizer={
           enableColumnResizing && column.getCanResize() ? (
@@ -1019,11 +1078,11 @@ function DataTableInner<TData extends RowData>(
             {toolbar}
           </div>
           <div className="flex items-center gap-2">
+            {/* Toolbar buttons are the regular size (40px), the search bar's height. */}
             {enableDensityToggle && (
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 aria-pressed={compact}
                 onClick={() => setDensity(compact ? 'default' : 'compact')}
               >
@@ -1034,7 +1093,7 @@ function DataTableInner<TData extends RowData>(
             {enableGrouping && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline" size="sm">
+                  <Button type="button" variant="outline">
                     <Stack size={16} aria-hidden />
                     Group by
                   </Button>
@@ -1057,7 +1116,7 @@ function DataTableInner<TData extends RowData>(
             {enableColumnVisibility && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline" size="sm">
+                  <Button type="button" variant="outline">
                     <Sliders size={16} aria-hidden />
                     Columns
                   </Button>
@@ -1085,7 +1144,7 @@ function DataTableInner<TData extends RowData>(
         ref={ref}
         containerRef={setScrollRef}
         containerClassName={containerClassName}
-        striped={striped}
+        striped={striped && !enableRowPinning}
         aria-busy={loading || loadingMore || undefined}
         style={sized ? { width: table.getTotalSize(), minWidth: '100%', tableLayout: 'fixed', ...tableStyle } : tableStyle}
         onKeyDown={enableCellSelection ? onGridKeyDown : undefined}
@@ -1107,7 +1166,7 @@ function DataTableInner<TData extends RowData>(
                   <TableHead
                     key={column.id}
                     style={pin.style}
-                    className={cn('h-auto py-2 font-normal', pin.className, sticky && !column.getIsPinned() && 'bg-surface')}
+                    className={cn('h-auto py-2 font-normal', pin.className, sticky && !column.getIsPinned() && 'bg-surface', groupEdgeClass(column))}
                   >
                     {column.getCanFilter() ? <ColumnFilter column={column} /> : null}
                   </TableHead>
@@ -1169,7 +1228,7 @@ function DataTableInner<TData extends RowData>(
                       align={align}
                       colSpan={header.colSpan > 1 ? header.colSpan : undefined}
                       style={pin.style}
-                      className={cn('text-ui-label', pin.className, cellDensity)}
+                      className={cn('text-ui-label', pin.className, cellDensity, !header.isPlaceholder && groupEdgeClass(header.column))}
                     >
                       {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
                     </TableCell>

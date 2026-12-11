@@ -3,6 +3,9 @@ import { CaretDown } from '@phosphor-icons/react';
 
 import { cn } from '../../lib/utils';
 
+import { NavRailItem } from './NavRail';
+import { ProjectSidebarCollapsedContext } from './projectSidebarContext';
+
 export interface SidebarNavItemProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** A 16px Phosphor icon. */
   icon: React.ReactNode;
@@ -15,9 +18,14 @@ export interface SidebarNavItemProps extends Omit<React.ButtonHTMLAttributes<HTM
   expanded?: boolean;
 }
 
-/** One row of a `ProjectSidebar` (Figma "Secondary menu items"): a 16px icon, the label and, for a group, a caret; 32px high. */
+/** One row of a `ProjectSidebar` (Figma "Secondary menu items"): a 16px icon, the label and, for a group, a caret; 32px high. In a collapsed sidebar it is a `NavRailItem`. */
 export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItemProps>(
-  ({ className, icon, label, selected = false, expandable = false, expanded = false, type = 'button', ...props }, ref) => (
+  ({ className, icon, label, selected = false, expandable = false, expanded = false, type = 'button', ...props }, ref) => {
+    // In a collapsed ProjectSidebar the row is a rail item: icon square, caption under it, no caret.
+    if (React.useContext(ProjectSidebarCollapsedContext)) {
+      return <NavRailItem ref={ref} type={type} icon={icon} label={label} selected={selected} className={className} {...props} />;
+    }
+    return (
     <li className="w-full">
       <button
         ref={ref}
@@ -25,9 +33,13 @@ export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItem
         aria-current={selected ? 'page' : undefined}
         aria-expanded={expandable ? expanded : undefined}
         className={cn(
-          'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-body-small text-surface-foreground outline-offset-2 transition-colors disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0',
-          // Selected (Figma): the secondary fill with overlay-dark-5 over it.
-          selected ? 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5' : 'hover:bg-accent-soft hover:text-accent-soft-foreground',
+          'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-body-small outline-offset-2 transition-colors disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0',
+          // Selected (Figma): the secondary fill with overlay-dark-5 over it, and the regular text colour in semibold.
+          // Not selected: secondary-muted-foreground, the support-text colour (as in DropdownMenu and Select).
+          // Hover, selected or not: the orchid accent-soft fill with the ghost button's hover text colour.
+          selected
+            ? 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 font-semibold text-surface-foreground hover:bg-accent-soft hover:bg-none hover:text-accent-soft-foreground'
+            : 'text-secondary-muted-foreground hover:bg-accent-soft hover:text-accent-soft-foreground',
           className,
         )}
         {...props}
@@ -39,6 +51,7 @@ export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItem
         {expandable && <CaretDown aria-hidden="true" className={cn('transition-transform', expanded && 'rotate-180')} />}
       </button>
     </li>
-  ),
+    );
+  },
 );
 SidebarNavItem.displayName = 'SidebarNavItem';

@@ -6,6 +6,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { InputWithAction } from './InputWithAction';
 
 describe('InputWithAction', () => {
+  it('hugs its button: the same 4px above, below and to the right of it', () => {
+    render(<InputWithAction aria-label="Emails" actionLabel="Invite" />);
+    const box = screen.getByRole('button', { name: 'Invite' }).parentElement;
+    expect(box).toHaveClass('py-1', 'pr-1');
+    expect(box).not.toHaveClass('py-2');
+  });
+
   it('fires the action and accepts typing', async () => {
     const user = userEvent.setup();
     const onAction = vi.fn();

@@ -97,6 +97,32 @@ describe('DropdownMenu', () => {
     expect(screen.getByRole('menuitemradio', { name: 'Sales' })).not.toBeChecked();
   });
 
+  it('gives the selected item the side navigation oat fill', async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Team</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuRadioGroup value="design">
+            <DropdownMenuRadioItem value="design">Design</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    screen.getByRole('button', { name: 'Team' }).focus();
+    await user.keyboard('{Enter}');
+
+    const item = await screen.findByRole('menuitemradio', { name: 'Design' });
+    expect(item.className).toContain('data-[state=checked]:bg-secondary');
+    expect(item.className).toContain('data-[state=checked]:from-overlay-dark-5');
+    expect(item.className).toContain('data-[state=checked]:text-surface-foreground');
+    expect(item.className).toContain('data-[state=checked]:font-semibold');
+    expect(item.className).toContain('data-[state=unchecked]:text-secondary-muted-foreground');
+    expect(item.className).toContain('data-[state=checked]:data-[highlighted]:text-accent-soft-foreground');
+    expect(item.className).toContain('data-[state=unchecked]:data-[highlighted]:text-accent-soft-foreground');
+  });
+
   it('has no accessibility violations when open', async () => {
     const user = userEvent.setup();
     const { container } = render(<Menu />);
