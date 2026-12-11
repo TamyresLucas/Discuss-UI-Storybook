@@ -87,6 +87,14 @@ describe('AskAiInput', () => {
     await user.type(screen.getByRole('textbox', { name: 'Ask AI' }), 'I want{enter}');
     expect(onSubmit).toHaveBeenCalledWith('I want');
   });
+
+  it('has a round send button, empty or filled', async () => {
+    const user = userEvent.setup();
+    render(<AskAiInput aria-label="Ask AI" onSubmit={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Send' })).toHaveClass('rounded-full');
+    await user.type(screen.getByRole('textbox', { name: 'Ask AI' }), 'Shorter');
+    expect(screen.getByRole('button', { name: 'Send' })).toHaveClass('rounded-full');
+  });
 });
 
 describe('ProjectSelector', () => {
