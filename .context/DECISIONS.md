@@ -12,6 +12,38 @@ covered by [COMPONENT_CONTRACTS.md](./COMPONENT_CONTRACTS.md) or
 
 ---
 
+## PRs merge themselves: the "Merge when ready" workflow
+
+**Decision (2026-12-11, Tamyres Lucas):** Nobody clicks Merge on a feature PR.
+`.github/workflows/merge-when-ready.yml` (`scripts/merge-when-ready.mjs`) merges
+an approved PR once every check on it has passed and it's up to date with
+`main`, one PR at a time, oldest first; a green PR behind `main` is updated and
+merged only after its checks pass again. Approved means: the maintainer's own
+PR (she asked for the change; design sign-off on it is automatic), or anyone
+else's PR with an approving review from someone other than its author, and
+the maintainer's approval when it touches a `CODEOWNERS` path. High risk still
+waits for the maintainer's `risk-approved` label (she can say it in chat and
+Claude adds it). The "Version Packages" PR stays a manual merge: releasing is
+the maintainer's last check. `do-not-merge` keeps a PR out.
+
+Why a workflow: GitHub's auto-merge and merge queue need branch protection,
+which this private repo's free plan doesn't have. It merges with
+`RELEASE_TOKEN`, because a merge made with `GITHUB_TOKEN` starts no Release and
+sends no email. On the free plan the rules stay advisory: anyone with write
+access can still click Merge, so the team agrees not to. A GitHub Team
+organisation would enforce them (required checks and reviews, code-owner
+review) and make most of the workflow GitHub's own auto-merge.
+
+**Changes:** teammates' PRs now need a review from someone other than the
+author (the entry below had none outside `CODEOWNERS` paths): with merging
+automatic, the review is the one human check left. Any teammate can review,
+so the maintainer is not the bottleneck the entry below rejected.
+
+**Rejected:** merging every green PR with no approval (nothing would check a
+teammate's work); a third-party merge bot such as Mergify (another service
+with write access, for what one script does); merging the release PR
+automatically.
+
 ## Contributing on GitHub: CI gates, review only for shared parts
 
 **Decision (2026-12-07, Tamyres Lucas):** With more designers contributing, the
