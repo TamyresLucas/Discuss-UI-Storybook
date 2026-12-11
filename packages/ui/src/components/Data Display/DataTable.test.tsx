@@ -309,6 +309,9 @@ describe('DataTable features', () => {
     await user.click(screen.getAllByRole('button', { name: 'Pin row to top' })[3]!);
     expect(firstCell()).toBe('Margaret');
     expect(screen.getByRole('button', { name: 'Unpin row' })).toHaveAttribute('aria-pressed', 'true');
+    // Pinned shows the filled pin, not pinned the regular one: the same icon in two weights, so two different shapes.
+    const iconOf = (button: HTMLElement) => button.querySelector('svg path')?.getAttribute('d');
+    expect(iconOf(screen.getByRole('button', { name: 'Unpin row' }))).not.toBe(iconOf(screen.getAllByRole('button', { name: 'Pin row to top' })[0]!));
   });
 
   it('selects ranges of cells', async () => {

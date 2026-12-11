@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { CaretDown, CaretRight, PushPin, PushPinSlash, Rows, Sliders, Stack } from '@phosphor-icons/react';
+import { CaretDown, CaretRight, PushPin, Rows, Sliders, Stack } from '@phosphor-icons/react';
 import {
   aggregationFn_count,
   aggregationFn_extent,
@@ -825,7 +825,8 @@ function DataTableInner<TData extends RowData>(
                   aria-pressed={Boolean(row.getIsPinned())}
                   onClick={() => row.pin(row.getIsPinned() ? false : 'top')}
                 >
-                  {row.getIsPinned() ? <PushPinSlash size={16} aria-hidden /> : <PushPin size={16} aria-hidden />}
+                  {/* Pinned: the filled pin (the button is pressed); not pinned: the regular one. */}
+                  <PushPin size={16} weight={row.getIsPinned() ? 'fill' : 'regular'} aria-hidden />
                 </Button>
               )}
             </TableCell>
