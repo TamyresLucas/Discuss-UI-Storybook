@@ -29,6 +29,8 @@ jobs:
       # component changed without its story (scripts/check-story-coverage.mjs).
       - run: node scripts/check-story-coverage.mjs ${{ github.event_name == 'pull_request' && '--since origin/main' || '' }}
       - run: pnpm --filter @discuss-ds/ui test
+      # The merge workflow's decisions (scripts/merge-when-ready.mjs).
+      - run: node --test scripts/merge-when-ready.test.mjs
       # Claude Design renders the components with React 18: every story must render there too, and refs must reach the DOM.
       - run: pnpm --filter @discuss-ds/claude-design check:react18
       # A change to code that ships in tokens or ui needs a changeset (see CLAUDE.md); stories, tests, docs pages, CI and

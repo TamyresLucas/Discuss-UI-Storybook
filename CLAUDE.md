@@ -71,13 +71,17 @@ edit a package's `CHANGELOG.md` by hand. See
 [.changeset/README.md](.changeset/README.md).
 
 **Working on GitHub.** One component per PR, opened as a draft when work
-starts; merge on green required checks; `.github/CODEOWNERS` files need the
-maintainer's review; update only your own tracker row (no hand-kept counts).
-See the Contributing page (`packages/ui/src/docs/Introduction/Contributing.mdx`).
+starts; update only your own tracker row (no hand-kept counts). Don't merge
+feature PRs by hand: the Merge when ready workflow merges an approved PR once
+it's green and up to date, one at a time. The maintainer's own PRs (including
+Claude's for her) are approved by being opened; a teammate's needs another
+person's approving review, and the maintainer's for `.github/CODEOWNERS` files.
+High risk waits for `risk-approved`, which only the maintainer gives: Claude
+adds it only when she says so in chat. See the Contributing page
+(`packages/ui/src/docs/Introduction/Contributing.mdx`).
 
-**Releasing.** Merge PRs one at a time; before merging one that shares files
-with a PR merged since it last ran CI, update it from `main` and wait for its
-checks again. Merge the "Version Packages" PR only when (1) the Release run on
+**Releasing.** The "Version Packages" PR is the one merged by hand, by the
+maintainer or by Claude when she asks. Merge it only when (1) the Release run on
 `main` for the last merged PR has finished, (2) its diff lists exactly the
 changesets meant to ship, and (3) its own checks have run and passed — never
 seconds after the bot updated it. Then confirm the new version is npm's

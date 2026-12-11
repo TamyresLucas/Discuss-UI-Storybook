@@ -1,0 +1,54 @@
+name: Merge when ready
+
+# Merges approved, green, up-to-date PRs into main one at a time, and updates the next one from main
+# (scripts/merge-when-ready.mjs; the rules are on the Contributing page, "Merging"). Every trigger below runs this
+# file and the script from main, never a PR's copy, so a PR can't change how it gets merged.
+on:
+  # A check finished, or a review was submitted (review-submitted.yml relays it from the PR's side).
+  workflow_run:
+    workflows: [CI, Risk, Sign-off label, Overlap, Review submitted]
+    types: [completed]
+  # Statuses from apps (the Vercel preview, the risk approval).
+  status:
+  # Labels (risk-approved, do-not-merge) and drafts marked ready.
+  pull_request_target:
+    branches: [main]
+    types: [labeled, unlabeled, ready_for_review, reopened]
+  # Something merged: update the next PR in line.
+  push:
+    branches: [main]
+  # A safety net for an event GitHub didn't deliver; every three hours to spare Actions minutes.
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+# One run at a time; a newer trigger waits and re-reads everything, so nothing is lost.
+concurrency:
+  group: merge-when-ready
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: read
+  checks: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: scripts/merge-when-ready.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Reads with GITHUB_TOKEN. Merges and branch updates use RELEASE_TOKEN (Contents, Pull requests and Workflows:
+      # read and write on this repo): pushes made with GITHUB_TOKEN start no workflows, so a merge with it would run
+      # no Release and send no email. Without the secret the job only reports what it would do.
+      - run: node scripts/merge-when-ready.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_TOKEN: ${{ secrets.RELEASE_TOKEN }}

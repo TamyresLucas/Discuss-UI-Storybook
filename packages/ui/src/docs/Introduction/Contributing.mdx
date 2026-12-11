@@ -36,9 +36,16 @@ Built so three people can work at once without waiting on each other:
   The **Overlap** check comments when another open PR touches the same component; agree who goes first, and the
   other rebases after it merges.
 - **Keep branches short.** Merge within a few days; rebase on `main` if it moves under you.
-- **Merge your own PR when CI is green.** No reviewer is needed, except for the shared parts that everything else
-  depends on (tokens, shared helpers, `Button`, `Card`, `Field`, `Label`, `Checkbox`, dependencies, CI and the
-  rules in `.context/`): `CODEOWNERS` asks the maintainer to review those.
+- **PRs merge themselves.** Don't click Merge: the **Merge when ready** workflow merges a PR once it's approved,
+  every check on it has passed and it's up to date with `main`, one PR at a time, oldest first. A green PR behind
+  `main` is updated first and merges after its checks pass again, so two PRs that each passed alone can't break
+  `main` together. If it conflicts with `main`, its author gets one comment and resolves it.
+  - **Approved:** the maintainer's own PRs are approved by being opened. Anyone else's needs an approving review from
+    a teammate (not its author), and the maintainer's when it touches the shared parts everything else depends on
+    (tokens, shared helpers, `Button`, `Card`, `Field`, `Label`, `Checkbox`, dependencies, CI and the rules in
+    `.context/`, listed in `CODEOWNERS`). "Changes requested" holds a PR until that reviewer approves.
+  - **High risk** waits for the maintainer's `risk-approved` label.
+  - **Not yet:** label a PR `do-not-merge`, or keep it a draft.
 - **Required checks:** `check` (lint, tests, story coverage, changeset, build), `storybook-tests` (interaction and
   accessibility), `risk` (a high-risk PR waits for the maintainer's `risk-approved` label) and `label`
   (`design-signoff` or `no-signoff`, see [Stable sign-off](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/.context/STABLE_SIGNOFF.md)).
@@ -46,8 +53,7 @@ Built so three people can work at once without waiting on each other:
   [Component Status](?path=/docs/introduction-component-status--docs) are worked out from the rows.
 - **Releases:** the maintainer merges the "Version Packages" PR, which publishes to npm. Merge it only after the
   Release run on `main` has finished updating it, its diff lists exactly the changes meant to ship, and its own
-  checks have passed; then check the new version on npm. Merge feature PRs one at a time, and re-run CI on a PR that
-  shares files with one merged since its last run.
+  checks have passed; then check the new version on npm. It's the only PR merged by hand.
 - **Design review isn't a GitHub step:** merged work goes to the weekly sign-off in Slack, so it never blocks a merge.
 
 ## Notifications

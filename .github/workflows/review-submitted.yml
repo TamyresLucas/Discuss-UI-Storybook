@@ -1,0 +1,15 @@
+name: Review submitted
+
+# Lets "Merge when ready" see a new review. A pull_request_review run uses the PR's own copy of the workflow, so this
+# one does nothing and has no secrets or permissions; its completion starts merge-when-ready.yml from main.
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Review on #${{ github.event.pull_request.number }}; Merge when ready picks it up."
