@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { VariantGrid } from '../shared/VariantGrid';
 import { InlineEdit } from './InlineEdit';
@@ -174,7 +174,9 @@ export const ChangedWhileOpen: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /value when the field was opened/ }));
+    // A plain .click() keeps focus in the field (userEvent.click would leave it and save). The open field takes the new value in an effect, a render
+    // later, so wait for it rather than asserting at once (that raced, and failed in CI).
     canvas.getByRole('button', { name: 'Change the value from outside' }).click();
-    await expect(canvas.getByRole('textbox')).toHaveValue('A value set from outside the field');
+    await waitFor(() => expect(canvas.getByRole('textbox')).toHaveValue('A value set from outside the field'));
   },
 };

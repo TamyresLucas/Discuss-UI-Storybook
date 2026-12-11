@@ -6,8 +6,20 @@ import { cn } from '../../lib/utils';
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-export const DropdownMenuGroup = DropdownMenuPrimitive.Group;
-export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
+// Options are 4px (space-1) apart, inside a group as well as directly in the menu, so adjacent fills (selected, hover) never touch.
+const optionGap = 'flex flex-col gap-1';
+
+export const DropdownMenuGroup = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Group>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Group>
+>(({ className, ...props }, ref) => <DropdownMenuPrimitive.Group ref={ref} className={cn(optionGap, className)} {...props} />);
+DropdownMenuGroup.displayName = 'DropdownMenuGroup';
+
+export const DropdownMenuRadioGroup = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.RadioGroup>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioGroup>
+>(({ className, ...props }, ref) => <DropdownMenuPrimitive.RadioGroup ref={ref} className={cn(optionGap, className)} {...props} />);
+DropdownMenuRadioGroup.displayName = 'DropdownMenuRadioGroup';
 export const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 
 // Figma: Dropdown Menu (50) — white card, 1px border, 8px radius, 4px padding and 2px between items.
@@ -48,7 +60,7 @@ export const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       style={{ zIndex: 'var(--sys-z-30)' }}
-      className={cn(contentClasses, 'group/menu flex flex-col gap-0.5', className)}
+      className={cn(contentClasses, 'group/menu', optionGap, className)}
       {...useKeyboardModality(onKeyDown, onPointerMove)}
       {...props}
     />
@@ -60,7 +72,10 @@ const itemBase =
   'relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-body-base text-surface-foreground outline-none select-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50';
 const itemHover =
   'data-[highlighted]:bg-accent-soft group-data-[keyboard]/menu:data-[highlighted]:outline-solid group-data-[keyboard]/menu:data-[highlighted]:outline-2 group-data-[keyboard]/menu:data-[highlighted]:-outline-offset-2 group-data-[keyboard]/menu:data-[highlighted]:outline-ring';
-const selectedItem = 'data-[state=checked]:text-ui-label-large data-[state=checked]:text-accent-foreground';
+// Selected: the side panel navigation's selected fill (secondary/oat with overlay-dark-5 over it) and the regular surface-foreground text in semibold, so a chosen option reads the same everywhere. Hovered, any option (selected or not) shows the orchid hover fill with the ghost button's hover text colour (accent-soft-foreground), as Select does.
+// Not selected: secondary-muted-foreground, the support-text colour.
+const selectedItem =
+  'data-[state=unchecked]:text-secondary-muted-foreground data-[state=checked]:bg-secondary data-[state=checked]:bg-linear-to-r data-[state=checked]:from-overlay-dark-5 data-[state=checked]:to-overlay-dark-5 data-[state=checked]:font-semibold data-[state=checked]:text-surface-foreground data-[state=checked]:data-[highlighted]:bg-accent-soft data-[state=checked]:data-[highlighted]:bg-none data-[state=checked]:data-[highlighted]:text-accent-soft-foreground data-[state=unchecked]:data-[highlighted]:text-accent-soft-foreground';
 
 export interface DropdownMenuItemProps extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> {
   /** Secondary line under the label. */
@@ -116,7 +131,7 @@ export interface DropdownMenuSelectableItemProps {
   description?: React.ReactNode;
 }
 
-/** A checkable item: the selected state is accent-coloured with a trailing check (Figma: State = Selected). */
+/** A checkable item: the selected state has the side navigation's oat fill, semibold regular-colour text and a trailing check (Figma: State = Selected). */
 export const DropdownMenuCheckboxItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem> & DropdownMenuSelectableItemProps
@@ -168,7 +183,7 @@ export const DropdownMenuSubContent = React.forwardRef<
     <DropdownMenuPrimitive.SubContent
       ref={ref}
       style={{ zIndex: 'var(--sys-z-30)' }}
-      className={cn(contentClasses, 'group/menu flex flex-col gap-0.5', className)}
+      className={cn(contentClasses, 'group/menu', optionGap, className)}
       {...useKeyboardModality(onKeyDown, onPointerMove)}
       {...props}
     />

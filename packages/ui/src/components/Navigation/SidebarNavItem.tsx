@@ -33,9 +33,13 @@ export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItem
         aria-current={selected ? 'page' : undefined}
         aria-expanded={expandable ? expanded : undefined}
         className={cn(
-          'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-body-small text-surface-foreground outline-offset-2 transition-colors disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0',
-          // Selected (Figma): the secondary fill with overlay-dark-5 over it.
-          selected ? 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5' : 'hover:bg-accent-soft hover:text-accent-soft-foreground',
+          'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-body-small outline-offset-2 transition-colors disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0',
+          // Selected (Figma): the secondary fill with overlay-dark-5 over it, and the regular text colour in semibold.
+          // Not selected: secondary-muted-foreground, the support-text colour (as in DropdownMenu and Select).
+          // Hover, selected or not: the orchid accent-soft fill with the ghost button's hover text colour.
+          selected
+            ? 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 font-semibold text-surface-foreground hover:bg-accent-soft hover:bg-none hover:text-accent-soft-foreground'
+            : 'text-secondary-muted-foreground hover:bg-accent-soft hover:text-accent-soft-foreground',
           className,
         )}
         {...props}
