@@ -83,8 +83,6 @@ const preview: Preview = {
             ['Overview', '*'],
             'Question Types',
             ['Overview', '*'],
-            'Research',
-            ['Overview', '*'],
           ],
         ],
       },
