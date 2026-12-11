@@ -42,7 +42,10 @@ Built so three people can work at once without waiting on each other:
   (`design-signoff` or `no-signoff`, see [Stable sign-off](https://github.com/TamyresLucas/Discuss-UI-Storybook/blob/main/.context/STABLE_SIGNOFF.md)).
 - **The tracker:** update only your component's row in `.context/COMPONENT_STATUS.md`. The counts on
   [Component Status](?path=/docs/introduction-component-status--docs) are worked out from the rows.
-- **Releases:** the maintainer merges the "Version Packages" PR, which publishes to npm.
+- **Releases:** the maintainer merges the "Version Packages" PR, which publishes to npm. Merge it only after the
+  Release run on `main` has finished updating it, its diff lists exactly the changes meant to ship, and its own
+  checks have passed; then check the new version on npm. Merge feature PRs one at a time, and re-run CI on a PR that
+  shares files with one merged since its last run.
 - **Design review isn't a GitHub step:** merged work goes to the weekly sign-off in Slack, so it never blocks a merge.
 
 ## Stories

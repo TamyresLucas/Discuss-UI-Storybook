@@ -114,6 +114,17 @@ does not know how to fetch a session or what "deleting" does downstream. If a
 story or the playground app needs realistic data, that data is inlined as
 story args/fixtures — never fetched.
 
+## Never assume another component's size
+
+A component that positions things by another component's size (a sticky offset under a header, a virtualizer's row
+estimate, a skeleton row's height) reads that size where it renders: measure it (`offsetHeight` with a
+`ResizeObserver`) or take it from the same token both use. Never copy the number. When a size changes, everything
+built on it follows, and nothing breaks unseen: `Table`'s rows growing from 40px to 44px once left `DataTable`'s
+pinned rows sticking 4px under the header, because `DataTable` had its own `10` spacing units for a row.
+
+When you change `Table`'s row or header size, check `DataTable`'s sticky header, pinned rows, virtualized rows and
+loading skeleton in Storybook.
+
 ## Composition over reinvention
 
 See [TECH_STACK_DS.md](./TECH_STACK_DS.md) for the primitive-first rule: any
