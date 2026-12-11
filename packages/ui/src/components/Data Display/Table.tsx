@@ -164,7 +164,8 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         scope="col"
         aria-sort={sortable ? ariaSort[sort] : undefined}
         className={cn(
-          'h-10 border-b border-border text-ui-label whitespace-nowrap',
+          // The header is at least as tall as a row (h-11, 44px), so a header with a 16px label line matches a cell's 20px line plus padding.
+          'h-11 border-b border-border text-ui-label whitespace-nowrap',
           checkbox ? 'w-13 px-0 text-center' : 'px-4 py-3',
           align === 'right' ? 'text-right' : 'text-left',
           resizer && 'relative',
@@ -203,13 +204,13 @@ export interface TableCellProps extends Omit<React.TdHTMLAttributes<HTMLTableCel
   actions?: boolean;
 }
 
-// Figma: Table Row (29) › Table Cell — 40px tall, 16px inline padding, 14/20 value.
+// Figma: Table Row (29) › Table Cell — 16px inline padding, 14/20 value. At least 44px tall (12px padding around the 20px line), the header's height too.
 export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, align = 'left', muted, checkbox, actions, children, ...props }, ref) => (
     <td
       ref={ref}
       className={cn(
-        'h-10 text-body-small',
+        'h-11 text-body-small',
         'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-input-accent',
         checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-3',
         align === 'right' && 'text-right',
