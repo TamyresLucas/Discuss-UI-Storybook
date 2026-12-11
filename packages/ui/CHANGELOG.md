@@ -1,5 +1,31 @@
 # @discuss-ds/ui
 
+## 0.52.0
+
+### Minor Changes
+
+- [#204](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/204) [`e2e4e0f`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/e2e4e0ff9c87d7329a60c327a3cabff1d32c9c09) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DropdownMenu and Select: the selected option now has the same oat fill as the selected item in the side panel navigation (`bg-secondary` with the 5% dark overlay) and the regular `surface-foreground` text in semibold; options that aren't selected use the support-text colour, `secondary-muted-foreground`. Hovering any option, selected or not, shows the orchid hover fill; its text takes the ghost button's hover text colour (`accent-soft-foreground`). In Select, the check mark now sits on the right of the selected option. In both, options are 4px apart (DropdownMenu's options inside a group used to touch).
+  
+  SidebarNavItem (ProjectSidebar) matches: items that aren't selected use `secondary-muted-foreground`, the selected item is semibold `surface-foreground` on its oat fill, and hovering the selected item now shows the orchid hover too.
+  
+  TabNavigation (filter variant): unselected tabs are now regular weight in `secondary-muted-foreground`, the support-text colour, matching the menus and the side nav. The selected tab keeps its label weight and the regular text colour. Hovering any filter tab, selected or not, now shows the dropdown's hover: the orchid `accent-soft` fill with `accent-soft-foreground` text (unselected tabs used to only turn their text orchid). The underline variant gets the same hover, selected or not. The toggle variant has no fill on hover: an unselected tab's icon or label goes from the lighter grey to the regular text colour.
+  
+  TabItem: new `tooltip` prop, shown in the design system's Tooltip on hover and keyboard focus, e.g. to name an icon-only toggle tab.
+
+- [#205](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/205) [`9018a4b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9018a4b4b2dafd28e1ed2092d39db7ce452f784b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - ProjectSidebar: the header is gone. **Breaking:** the `project` and `action` props are removed, along with the 64px header that showed the project's name and an action such as a collapse button. The project's name now lives in the top bar above the page, and the sidebar's section label and items start at the top. To update, stop passing `project` and `action`, and show the project's name in your top bar.
+  
+  ProjectSidebar also gets a very light oat tint: the new `overlay-oat-5` token (oat-500 at 5%) laid over its surface.
+  
+  New `collapsed` prop: the sidebar turns into the builder's secondary rail (`NavRail`, Figma "Design rail"), 64px wide with the same oat tint, and each `SidebarNavItem` becomes an icon square with its caption under it. The section label and the group carets are hidden while collapsed. You own the state and the control that toggles it (e.g. a button in the top bar).
+  
+  NavRail (secondary): the selected item's square now has the same fill as a selected `SidebarNavItem`, `secondary` with the 5% dark overlay, so it stands out on the oat-tinted collapsed sidebar. This also applies to the builder's rail. Hovering it still shows the orchid fill.
+
+### Patch Changes
+
+- [#206](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/206) [`b334bd3`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b334bd3f12806c837b7cca5d24e41b5ae90a1af9) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - InlineEdit: the "Changed while open" story's test now waits for the open field to take the outside value instead of checking at once, which raced and failed in CI. The component itself is unchanged.
+- Updated dependencies [[`9018a4b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9018a4b4b2dafd28e1ed2092d39db7ce452f784b)]:
+  - @discuss-ds/tokens@0.5.0
+
 ## 0.51.1
 
 ### Patch Changes
