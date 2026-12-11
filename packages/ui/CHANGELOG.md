@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.53.2
+
+### Patch Changes
+
+- [#220](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/220) [`f554c21`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/f554c21b2a212850dbeebf89f2f5b74d5134225b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: pinned rows now stick where they actually fit — under the header (filter row included) and the pinned rows above, measured from the rendered sizes instead of assumed row heights. Rows taller than the minimum (a tag, wrapped text) no longer overlap the pinned row below them, and a change to the table's row or header size can't leave pinned rows under the header again.
+
 ## 0.53.1
 
 ### Patch Changes
