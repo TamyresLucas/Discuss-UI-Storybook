@@ -1,5 +1,25 @@
 # @discuss-ds/ui
 
+## 0.54.0
+
+### Minor Changes
+
+- [#234](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/234) [`9fa7443`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9fa74438c7a7353ce19457f055488019151434a7) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - ChatChoices: the last option has no bottom line. New `ChatCheckboxOptions` for multiple choice always ends with "All of the above": checking it checks every enabled option and calls `onSubmit` after `submitDelay` (2000ms), unless an option is unchecked first.
+
+- [#230](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/230) [`230805d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/230805d3a6471695438fa77be9b925fc46968544) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DiffText: `whole` mode now uses the same colours as `words` mode, with no highlight: the old text struck through in the destructive foreground, the new text semibold in the success foreground. `tone` is deprecated and has no effect (`accent`'s purple new text and `success`'s grey old text and green highlight are gone); remove it from your code, it will be deleted in the next major version.
+
+- [#237](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/237) [`b55126b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b55126b64446841c6663a7b581aad9a22c1adb60) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - **Breaking:** `ActivityStructure` is removed; it was project-specific and out of date. Copy it into your app if you still use it. `StatCard` and `EditableTag` are unchanged.
+
+### Patch Changes
+
+- [#231](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/231) [`6c5d696`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/6c5d6964fb722571582975658121a21df16bc252) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - AskAiInput: the send button is round in both states, like the pill-shaped field. It was round only once text was typed; the empty (outline) state had rounded corners.
+
+- [#233](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/233) [`9b23f71`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9b23f713a73d37dccc51081450a67164874ed4b5) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - AskAiToggle: the disabled state looks like a disabled ghost button: no fill, a muted icon, full opacity (was the normal look at 50% opacity).
+
+- [#235](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/235) [`3ba92fe`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/3ba92fef2d887bb9d90ff0c7d24d4522d92c1e54) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - QuoteChip: the "With reply" tag is the oat `Badge` (`type="secondary"`) instead of a purple chip.
+
+- [#236](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/236) [`9c1da9e`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/9c1da9e46e8f06d78379bbaa51cef6e196f2b473) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - RatingScale: points are regular weight in the lighter grey; the selected point keeps the grey border and uses the default text colour on the secondary (oat) background, instead of an accent border and accent text.
+
 ## 0.53.4
 
 ### Patch Changes
