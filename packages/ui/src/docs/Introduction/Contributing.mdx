@@ -24,7 +24,9 @@ component). Otherwise it stays in the product as a recipe or a one-off. See
 - **Radix for behavior.** Dialogs, popovers, menus, tooltips, tabs and similar wrap the matching
   Radix primitive instead of hand-rolled keyboard and ARIA logic.
 - **No business logic.** Components never fetch data, read app state or know about routing.
-- **A changeset** (`pnpm changeset`) for any change to `@discuss-ds/ui` or `@discuss-ds/tokens`.
+- **A changeset** (`pnpm changeset`) for any change to code that ships in `@discuss-ds/ui` or `@discuss-ds/tokens`.
+  Stories, tests, docs pages, CI and scripts need none, and never an empty one: an empty changeset left on `main`
+  stops the next release from publishing.
 
 ## Working on GitHub
 
