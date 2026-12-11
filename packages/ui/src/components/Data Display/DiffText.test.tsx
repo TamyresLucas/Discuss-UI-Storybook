@@ -35,12 +35,17 @@ describe('DiffText', () => {
     expect(container.querySelector('s')).toHaveTextContent('Old wording');
     expect(container.querySelector('s')).toHaveClass('text-destructive-foreground');
     expect(container.querySelector('s + span, span > span')).toHaveTextContent('New wording');
+    // The same colours as words mode: the new text in the success foreground, with no highlight.
+    expect(container.querySelector('span > span')).toHaveClass('font-semibold', 'text-success-foreground');
+    expect(container.querySelector('span > span')).not.toHaveClass('bg-success-soft');
   });
 
-  it('whole mode with nothing before shows only the new text, in the success tone', () => {
+  it('whole mode with nothing before shows only the new text; the deprecated tone changes nothing', () => {
     const { container } = render(<DiffText mode="whole" tone="success" before="" after="A new question" />);
     expect(container.querySelector('s')).toBeNull();
-    expect(container.querySelector('span > span')).toHaveClass('bg-success-soft');
+    expect(container.querySelector('span > span')).toHaveClass('text-success-foreground');
+    expect(container.querySelector('span > span')).not.toHaveClass('bg-success-soft');
+    expect(container.firstChild).not.toHaveAttribute('tone');
   });
 
   it('passes className to the root and has no axe violations', async () => {
