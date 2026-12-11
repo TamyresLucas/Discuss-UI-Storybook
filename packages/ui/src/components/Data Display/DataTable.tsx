@@ -780,6 +780,47 @@ function DataTableInner<TData extends RowData>(
     }
   };
 
+  // Where each pinned row sticks, measured rather than assumed: a top row sits under the header (filter row included)
+  // and the top rows above it, a bottom row above the bottom rows below it. Re-measured when the header or a pinned
+  // row changes size (density, wrapping text, a taller cell).
+  const [pinOffsets, setPinOffsets] = React.useState<{ top: number[]; bottom: number[] }>({ top: [], bottom: [] });
+  const pinnedKey = `${topRows.map((row) => row.id).join(',')}|${bottomRows.map((row) => row.id).join(',')}`;
+  React.useLayoutEffect(() => {
+    const container = scrollRef.current;
+    if (!container || !enableRowPinning) return;
+    const measure = () => {
+      const head = container.querySelector('thead');
+      const tops = Array.from(container.querySelectorAll<HTMLTableRowElement>('tr[data-pinned="top"]'));
+      const bottoms = Array.from(container.querySelectorAll<HTMLTableRowElement>('tr[data-pinned="bottom"]'));
+      let top = head?.offsetHeight ?? 0;
+      const topOffsets = tops.map((row) => {
+        const offset = top;
+        top += row.offsetHeight;
+        return offset;
+      });
+      let bottom = 0;
+      const bottomOffsets = bottoms
+        .reverse()
+        .map((row) => {
+          const offset = bottom;
+          bottom += row.offsetHeight;
+          return offset;
+        })
+        .reverse();
+      setPinOffsets((previous) =>
+        previous.top.join() === topOffsets.join() && previous.bottom.join() === bottomOffsets.join()
+          ? previous
+          : { top: topOffsets, bottom: bottomOffsets },
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    const head = container.querySelector('thead');
+    if (head) observer.observe(head);
+    container.querySelectorAll('tr[data-pinned]').forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, [enableRowPinning, pinnedKey, compact]);
+
   const skeletonRow = (rowKey: string) => (
     <TableRow key={rowKey} className="hover:bg-transparent">
       {Array.from({ length: columnSpan }, (_, cell) => {
@@ -797,16 +838,14 @@ function DataTableInner<TData extends RowData>(
 
   const renderRow = (
     row: Row<typeof features, TData>,
-    options: { pinned?: 'top' | 'bottom'; pinnedIndex?: number; pinnedCount?: number; virtualIndex?: number } = {},
+    options: { pinned?: 'top' | 'bottom'; pinnedIndex?: number; virtualIndex?: number } = {},
   ) => {
-    const { pinned, pinnedIndex = 0, pinnedCount = 1, virtualIndex } = options;
+    const { pinned, pinnedIndex = 0, virtualIndex } = options;
     const grouped = row.getIsGrouped();
-    // A row's minimum height in spacing units (h-8 compact, h-11 regular), which is the header's too: where each pinned row sticks.
-    const rowUnits = compact ? 8 : 11;
     const pinStyle: React.CSSProperties | undefined = pinned
       ? pinned === 'top'
-        ? { position: 'sticky', top: `calc(var(--spacing) * ${rowUnits * (pinnedIndex + 1)})` }
-        : { position: 'sticky', bottom: `calc(var(--spacing) * ${rowUnits * (pinnedCount - 1 - pinnedIndex)})` }
+        ? { position: 'sticky', top: pinOffsets.top[pinnedIndex] ?? 0 }
+        : { position: 'sticky', bottom: pinOffsets.bottom[pinnedIndex] ?? 0 }
       : undefined;
     const cells = row.getVisibleCells();
 
@@ -815,6 +854,7 @@ function DataTableInner<TData extends RowData>(
         <TableRow
           ref={virtualized && virtualIndex !== undefined ? virtualizer.measureElement : undefined}
           data-index={virtualIndex}
+          data-pinned={pinned}
           selected={row.getIsSelected()}
           style={pinStyle}
           onClick={onRowClick && !grouped ? () => onRowClick(row.original) : undefined}
@@ -1186,7 +1226,7 @@ function DataTableInner<TData extends RowData>(
             </TableRow>
           ) : (
             <>
-              {topRows.map((row, index) => renderRow(row, { pinned: 'top', pinnedIndex: index, pinnedCount: topRows.length }))}
+              {topRows.map((row, index) => renderRow(row, { pinned: 'top', pinnedIndex: index }))}
               {virtualized && paddingTop > 0 && (
                 <tr aria-hidden>
                   <td colSpan={columnSpan} style={{ height: paddingTop }} />
@@ -1201,7 +1241,7 @@ function DataTableInner<TData extends RowData>(
                 </tr>
               )}
               {bottomRows.map((row, index) =>
-                renderRow(row, { pinned: 'bottom', pinnedIndex: index, pinnedCount: bottomRows.length }),
+                renderRow(row, { pinned: 'bottom', pinnedIndex: index }),
               )}
             </>
           )}

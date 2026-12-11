@@ -326,6 +326,21 @@ describe('DataTable features', () => {
     expect(iconOf(screen.getByRole('button', { name: 'Unpin row' }))).not.toBe(iconOf(screen.getAllByRole('button', { name: 'Pin row to top' })[0]!));
   });
 
+  it('sticks pinned rows at measured offsets: under the header and the pinned rows above', async () => {
+    const user = userEvent.setup();
+    // jsdom has no layout: give the header and every row a height so the offsets can be measured.
+    const heights = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.tagName === 'THEAD' ? 50 : this.tagName === 'TR' ? 44 : 0;
+    });
+    render(<DataTable aria-label="Staff" columns={employeeColumns} data={employees} getRowId={(r) => r.id} enableRowPinning />);
+    await user.click(screen.getAllByRole('button', { name: 'Pin row to top' })[3]!);
+    await user.click(screen.getAllByRole('button', { name: 'Pin row to top' })[0]!);
+    const pinned = screen.getAllByRole('button', { name: 'Unpin row' }).map((button) => button.closest('tr')!);
+    expect(pinned[0]).toHaveStyle({ position: 'sticky', top: '50px' });
+    expect(pinned[1]).toHaveStyle({ position: 'sticky', top: '94px' });
+    heights.mockRestore();
+  });
+
   it('gives a pinned row the alternate background and never stripes a table with row pinning', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="Staff" columns={employeeColumns} data={employees} getRowId={(r) => r.id} enableRowPinning striped />);
