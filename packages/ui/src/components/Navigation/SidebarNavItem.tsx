@@ -3,6 +3,9 @@ import { CaretDown } from '@phosphor-icons/react';
 
 import { cn } from '../../lib/utils';
 
+import { NavRailItem } from './NavRail';
+import { ProjectSidebarCollapsedContext } from './projectSidebarContext';
+
 export interface SidebarNavItemProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** A 16px Phosphor icon. */
   icon: React.ReactNode;
@@ -15,9 +18,14 @@ export interface SidebarNavItemProps extends Omit<React.ButtonHTMLAttributes<HTM
   expanded?: boolean;
 }
 
-/** One row of a `ProjectSidebar` (Figma "Secondary menu items"): a 16px icon, the label and, for a group, a caret; 32px high. */
+/** One row of a `ProjectSidebar` (Figma "Secondary menu items"): a 16px icon, the label and, for a group, a caret; 32px high. In a collapsed sidebar it is a `NavRailItem`. */
 export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItemProps>(
-  ({ className, icon, label, selected = false, expandable = false, expanded = false, type = 'button', ...props }, ref) => (
+  ({ className, icon, label, selected = false, expandable = false, expanded = false, type = 'button', ...props }, ref) => {
+    // In a collapsed ProjectSidebar the row is a rail item: icon square, caption under it, no caret.
+    if (React.useContext(ProjectSidebarCollapsedContext)) {
+      return <NavRailItem ref={ref} type={type} icon={icon} label={label} selected={selected} className={className} {...props} />;
+    }
+    return (
     <li className="w-full">
       <button
         ref={ref}
@@ -43,6 +51,7 @@ export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItem
         {expandable && <CaretDown aria-hidden="true" className={cn('transition-transform', expanded && 'rotate-180')} />}
       </button>
     </li>
-  ),
+    );
+  },
 );
 SidebarNavItem.displayName = 'SidebarNavItem';

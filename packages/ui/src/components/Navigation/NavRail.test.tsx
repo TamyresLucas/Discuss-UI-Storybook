@@ -28,7 +28,7 @@ describe('NavRail', () => {
     const outline = screen.getByRole('button', { name: 'Outline' });
     const ask = screen.getByRole('button', { name: 'Ask AI' });
     expect(outline).toHaveClass('text-surface-foreground');
-    expect(outline.firstElementChild).toHaveClass('bg-secondary');
+    expect(outline.firstElementChild).toHaveClass('bg-secondary', 'from-overlay-dark-5', 'group-hover:bg-none');
     expect(ask).toHaveClass('text-secondary-muted-foreground');
     expect(ask.firstElementChild).not.toHaveClass('bg-secondary');
   });

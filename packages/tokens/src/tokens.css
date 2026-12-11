@@ -183,6 +183,8 @@
   --sys-color-overlay-dark-3: color-mix(in srgb, var(--sys-color-black-950) 3%, transparent);
   --sys-color-overlay-dark-5: color-mix(in srgb, var(--sys-color-black-950) 5%, transparent);
   --sys-color-overlay-dark-10: color-mix(in srgb, var(--sys-color-black-950) 10%, transparent);
+  /* A very light oat tint laid over a surface (the project sidebar): oat-500 at 5%. Over white it is lighter than the oat-50 page background, so the sidebar stands apart from the page, and lighter than the oat-100 selected fill. */
+  --sys-color-overlay-oat-5: color-mix(in srgb, var(--sys-color-oat-500) 5%, transparent);
   /* Hover fills as opaque colours (an overlay on top of the base fill). */
   --sys-color-primary-hover: var(--sys-color-accent-soft-foreground);
   --sys-color-destructive-hover: color-mix(in srgb, var(--sys-color-destructive), var(--sys-color-black-950) 10%);

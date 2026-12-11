@@ -69,9 +69,10 @@ export const NavRailItem = React.forwardRef<HTMLButtonElement, NavRailItemProps>
           className={cn(
             'flex items-center justify-center rounded-md transition-colors',
             primary ? 'size-10 [&>svg]:size-6' : 'size-9 [&>svg]:size-4',
-            // Selected: secondary fill, or primary with the label colour on a primary rail. Hover fills the square with accent-soft, over the selected fill too.
-            selected ? (primary ? 'bg-primary text-primary-foreground' : 'bg-secondary') : '',
-            'group-hover:bg-accent-soft group-hover:text-accent-soft-foreground',
+            // Selected: on a secondary rail the same fill as a selected SidebarNavItem (secondary with overlay-dark-5 over it); on a primary rail, primary with the
+            // label colour. Hover fills the square with accent-soft, over the selected fill too (bg-none drops the overlay).
+            selected ? (primary ? 'bg-primary text-primary-foreground' : 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5') : '',
+            'group-hover:bg-accent-soft group-hover:bg-none group-hover:text-accent-soft-foreground',
           )}
         >
           {icon}
