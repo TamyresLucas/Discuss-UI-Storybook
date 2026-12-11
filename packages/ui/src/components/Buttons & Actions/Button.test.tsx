@@ -72,6 +72,18 @@ describe('Button', () => {
     }
   });
 
+  it('styles a disabled icon-only outline button like a disabled icon-only primary one', () => {
+    render(
+      <>
+        <Button size="icon" aria-label="Primary" disabled />
+        <Button variant="outline" size="icon" aria-label="Outline" disabled />
+      </>,
+    );
+    const disabledLook = ['disabled:border-border', 'disabled:bg-transparent', 'disabled:text-muted-foreground', 'disabled:opacity-100'];
+    expect(screen.getByRole('button', { name: 'Primary' })).toHaveClass(...disabledLook);
+    expect(screen.getByRole('button', { name: 'Outline' })).toHaveClass(...disabledLook);
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Button>Save changes</Button>);
     expect(await axe(container)).toHaveNoViolations();

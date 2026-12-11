@@ -48,7 +48,12 @@ const buttonVariants = cva(
         size: ['icon', 'icon-sm'],
         className: 'bg-transparent text-destructive hover:bg-destructive-soft-hover',
       },
-      { variant: 'outline', size: ['icon', 'icon-sm'], className: 'disabled:border-border' },
+      // Disabled icon-only outline looks exactly like disabled icon-only primary: the border colour, no fill, muted icon, at full opacity.
+      {
+        variant: 'outline',
+        size: ['icon', 'icon-sm'],
+        className: 'disabled:border-border disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-100',
+      },
       // Links have no box of their own: no height, minimum width or padding from the size, so a link sits inline in text and lines up with the text around it.
       { variant: 'link', className: 'h-auto min-w-0 rounded-sm bg-transparent p-0' },
     ],
