@@ -24,8 +24,9 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
     const tableRef = React.useRef<HTMLTableElement | null>(null);
     const viewportRef = React.useRef<HTMLDivElement | null>(null);
     const [headerHeight, setHeaderHeight] = React.useState(0);
-    // Whether the rows overflow vertically: then the viewport keeps a gutter for the scrollbar, so the bar never covers a cell.
+    // Whether the table overflows vertically or horizontally: then the viewport keeps a gutter for that scrollbar, so the bar never covers a cell.
     const [overflowY, setOverflowY] = React.useState(false);
+    const [overflowX, setOverflowX] = React.useState(false);
     const setViewportRef = React.useCallback(
       (node: HTMLDivElement | null) => {
         viewportRef.current = node;
@@ -50,6 +51,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
       const update = () => {
         setHeaderHeight(table?.tHead?.offsetHeight ?? 0);
         setOverflowY(viewport != null && viewport.scrollHeight > viewport.clientHeight);
+        setOverflowX(viewport != null && viewport.scrollWidth > viewport.clientWidth);
       };
       update();
       const observer = new ResizeObserver(update);
@@ -63,7 +65,8 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
         <ScrollArea.Viewport
           ref={setViewportRef}
           data-overflow-y={overflowY ? '' : undefined}
-          className={cn('w-full', overflowY && 'pr-2.5', containerClassName)}
+          data-overflow-x={overflowX ? '' : undefined}
+          className={cn('w-full', overflowY && 'pr-2.5', overflowX && 'pb-2.5', containerClassName)}
         >
           <table
             ref={setTableRef}
@@ -83,7 +86,8 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
         >
           <ScrollArea.Thumb className={thumb} />
         </ScrollArea.Scrollbar>
-        <ScrollArea.Scrollbar orientation="horizontal" className={cn(scrollbar, 'h-2.5 flex-col')}>
+        {/* A top border separates the bottom gutter from the cells. */}
+        <ScrollArea.Scrollbar orientation="horizontal" data-slot="table-scrollbar-x" className={cn(scrollbar, 'h-2.5 flex-col border-t border-border')}>
           <ScrollArea.Thumb className={thumb} />
         </ScrollArea.Scrollbar>
         <ScrollArea.Corner />
