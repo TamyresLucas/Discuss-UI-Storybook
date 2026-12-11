@@ -27,11 +27,74 @@ describe('TabNavigation / TabItem', () => {
     expect(screen.getByText('All rows')).toBeVisible();
   });
 
-  it('turns the text of an unselected filter tab accent-foreground on hover', () => {
+  it('gives a filter tab the dropdown hover, selected or not: accent-soft fill and accent-soft-foreground text', () => {
+    render(<Example />);
+    for (const name of ['All', 'Active']) {
+      const tab = screen.getByRole('tab', { name });
+      expect(tab).toHaveClass('hover:bg-accent-soft', 'hover:text-accent-soft-foreground');
+    }
+    expect(screen.getByRole('tab', { name: 'Active' })).toHaveClass('data-[state=inactive]:hover:text-accent-soft-foreground');
+  });
+
+  it('shows an unselected filter tab in regular weight and the support-text colour', () => {
     render(<Example />);
     const tab = screen.getByRole('tab', { name: 'Active' });
-    expect(tab).toHaveClass('hover:text-accent-foreground');
-    expect(tab).not.toHaveClass('hover:text-accent');
+    expect(tab).toHaveAttribute('data-state', 'inactive');
+    expect(tab).toHaveClass('data-[state=inactive]:font-normal', 'data-[state=inactive]:text-secondary-muted-foreground');
+  });
+
+  it('gives underline tabs the dropdown hover too', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabNavigation aria-label="Views" variant="underline">
+          <TabItem value="a">A</TabItem>
+          <TabItem value="b">B</TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    for (const name of ['A', 'B']) {
+      expect(screen.getByRole('tab', { name })).toHaveClass('hover:bg-accent-soft', 'hover:text-accent-soft-foreground', 'data-[state=active]:hover:text-accent-soft-foreground');
+    }
+  });
+
+  it('on hover, turns an unselected toggle tab to the regular text colour, with no fill', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabNavigation aria-label="Mode" variant="toggle">
+          <TabItem value="a">A</TabItem>
+          <TabItem value="b">B</TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    const tab = screen.getByRole('tab', { name: 'B' });
+    expect(tab).toHaveClass('text-secondary-muted-foreground', 'hover:text-surface-foreground');
+    expect(tab.className).not.toMatch(/hover:bg-/);
+  });
+
+  it('shows its tooltip on hover and keeps the tab state', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs defaultValue="code">
+        <TabNavigation aria-label="Mode" variant="toggle">
+          <TabItem value="code" aria-label="Code" tooltip="Code">
+            <svg aria-hidden />
+          </TabItem>
+          <TabItem value="chat" aria-label="Chat" tooltip="Chat">
+            <svg aria-hidden />
+          </TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    const code = screen.getByRole('tab', { name: 'Code' });
+    const chat = screen.getByRole('tab', { name: 'Chat' });
+    expect(code).toHaveAttribute('data-state', 'active');
+    expect(chat).toHaveAttribute('data-state', 'inactive');
+    await user.hover(chat);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Chat');
+    expect(chat).toHaveAttribute('data-state', 'inactive');
+    await user.click(chat);
+    expect(chat).toHaveAttribute('aria-selected', 'true');
+    expect(chat).toHaveAttribute('data-state', 'active');
   });
 
   it('switches tabs on click', async () => {

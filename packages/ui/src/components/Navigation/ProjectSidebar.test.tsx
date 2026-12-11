@@ -63,6 +63,15 @@ describe('ProjectSidebar', () => {
     expect(screen.getByRole('button', { name: 'Calendar' })).not.toHaveAttribute('aria-current');
   });
 
+  it('shows the selected item in semibold regular text and the others in the support-text colour, with the orchid hover on both', () => {
+    render(<Sidebar />);
+    const overview = screen.getByRole('button', { name: 'Overview' });
+    expect(overview).toHaveClass('font-semibold', 'text-surface-foreground', 'hover:bg-accent-soft', 'hover:bg-none', 'hover:text-accent-soft-foreground');
+    const calendar = screen.getByRole('button', { name: 'Calendar' });
+    expect(calendar).toHaveClass('text-secondary-muted-foreground', 'hover:bg-accent-soft', 'hover:text-accent-soft-foreground');
+    expect(calendar).not.toHaveClass('font-semibold');
+  });
+
   it('shows a caret and aria-expanded only on expandable items', () => {
     render(<Sidebar />);
     const insights = screen.getByRole('button', { name: 'Insights' });
