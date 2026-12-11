@@ -90,6 +90,17 @@ describe('DataTable', () => {
     expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
   });
 
+  it('shows its toolbar buttons at the regular size, the search bar\'s 40px height', () => {
+    render(
+      <DataTable aria-label="People" columns={columns} data={data} enableColumnVisibility enableDensityToggle enableGlobalFilter />,
+    );
+    for (const name of [/columns/i, /compact/i]) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveClass('h-10');
+      expect(button).not.toHaveClass('h-8');
+    }
+  });
+
   it('toggles column visibility from the Columns menu', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="People" columns={columns} data={data} enableColumnVisibility />);

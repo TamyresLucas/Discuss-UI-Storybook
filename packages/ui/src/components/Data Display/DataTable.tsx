@@ -1019,11 +1019,11 @@ function DataTableInner<TData extends RowData>(
             {toolbar}
           </div>
           <div className="flex items-center gap-2">
+            {/* Toolbar buttons are the regular size (40px), the search bar's height. */}
             {enableDensityToggle && (
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 aria-pressed={compact}
                 onClick={() => setDensity(compact ? 'default' : 'compact')}
               >
@@ -1034,7 +1034,7 @@ function DataTableInner<TData extends RowData>(
             {enableGrouping && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline" size="sm">
+                  <Button type="button" variant="outline">
                     <Stack size={16} aria-hidden />
                     Group by
                   </Button>
@@ -1057,7 +1057,7 @@ function DataTableInner<TData extends RowData>(
             {enableColumnVisibility && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline" size="sm">
+                  <Button type="button" variant="outline">
                     <Sliders size={16} aria-hidden />
                     Columns
                   </Button>
