@@ -22,7 +22,18 @@ const thumb = 'relative flex-1 rounded-full bg-border hover:bg-input-muted';
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, containerRef, striped, children, ...props }, ref) => {
     const tableRef = React.useRef<HTMLTableElement | null>(null);
+    const viewportRef = React.useRef<HTMLDivElement | null>(null);
     const [headerHeight, setHeaderHeight] = React.useState(0);
+    // Whether the rows overflow vertically: then the viewport keeps a gutter for the scrollbar, so the bar never covers a cell.
+    const [overflowY, setOverflowY] = React.useState(false);
+    const setViewportRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        viewportRef.current = node;
+        if (typeof containerRef === 'function') containerRef(node);
+        else if (containerRef) containerRef.current = node;
+      },
+      [containerRef],
+    );
     const setTableRef = React.useCallback(
       (node: HTMLTableElement | null) => {
         tableRef.current = node;
@@ -34,18 +45,26 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
 
     // Keep the measured header height current as the header changes (filter row, grouped headers, density).
     React.useLayoutEffect(() => {
-      const head = tableRef.current?.tHead;
-      const update = () => setHeaderHeight(head?.offsetHeight ?? 0);
+      const table = tableRef.current;
+      const viewport = viewportRef.current;
+      const update = () => {
+        setHeaderHeight(table?.tHead?.offsetHeight ?? 0);
+        setOverflowY(viewport != null && viewport.scrollHeight > viewport.clientHeight);
+      };
       update();
-      if (!head) return;
       const observer = new ResizeObserver(update);
-      observer.observe(head);
+      if (table) observer.observe(table);
+      if (viewport) observer.observe(viewport);
       return () => observer.disconnect();
     }, [children]);
 
     return (
       <ScrollArea.Root type="auto" className="relative w-full overflow-hidden rounded-lg border border-border bg-surface">
-        <ScrollArea.Viewport ref={containerRef} className={cn('w-full', containerClassName)}>
+        <ScrollArea.Viewport
+          ref={setViewportRef}
+          data-overflow-y={overflowY ? '' : undefined}
+          className={cn('w-full', overflowY && 'pr-2.5', containerClassName)}
+        >
           <table
             ref={setTableRef}
             data-striped={striped ? '' : undefined}
@@ -55,7 +74,13 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
             {children}
           </table>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar orientation="vertical" data-slot="table-scrollbar" className={cn(scrollbar, 'w-2.5')} style={{ top: headerHeight }}>
+        {/* Starts on the header's bottom line and carries that line across the gutter. */}
+        <ScrollArea.Scrollbar
+          orientation="vertical"
+          data-slot="table-scrollbar"
+          className={cn(scrollbar, 'w-2.5', headerHeight > 0 && 'border-t border-border')}
+          style={{ top: Math.max(headerHeight - 1, 0) }}
+        >
           <ScrollArea.Thumb className={thumb} />
         </ScrollArea.Scrollbar>
         <ScrollArea.Scrollbar orientation="horizontal" className={cn(scrollbar, 'h-2.5 flex-col')}>
