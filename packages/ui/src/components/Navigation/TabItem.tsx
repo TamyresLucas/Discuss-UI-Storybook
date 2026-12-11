@@ -2,9 +2,13 @@ import * as React from 'react';
 import { Tabs as TabsPrimitive } from 'radix-ui';
 
 import { cn } from '../../lib/utils';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../Overlays & Feedback/Tooltip';
 import { TabNavigationContext } from './TabNavigation';
 
-export type TabItemProps = React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>;
+export interface TabItemProps extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> {
+  /** Shown in a tooltip on hover and keyboard focus, e.g. the name of an icon-only tab ("Code"). */
+  tooltip?: React.ReactNode;
+}
 
 // Figma: Tab Item (08). The shape and states follow the parent TabNavigation variant.
 const base =
@@ -15,10 +19,10 @@ const base =
 // The inactive hover and disabled rules repeat the state so they win over the inactive colour.
 const filter =
   'relative rounded-full text-surface-foreground data-[state=inactive]:font-normal data-[state=inactive]:text-secondary-muted-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=inactive]:hover:text-accent-soft-foreground disabled:text-muted-foreground data-[state=inactive]:disabled:text-muted-foreground';
-// Toggle hover, selected or not: only a darker overlay (overlay-dark-5) over what is behind the tab (the oat bar, or the selected tab's white indicator);
-// the icon and label keep their colour.
+// Toggle: no fill on hover; an unselected tab's icon or label goes from the lighter support-text grey to the regular text colour (the selected one
+// already has it).
 const toggle =
-  'relative rounded-sm text-secondary-muted-foreground data-[state=active]:text-surface-foreground hover:bg-linear-to-r hover:from-overlay-dark-5 hover:to-overlay-dark-5';
+  'relative rounded-sm text-secondary-muted-foreground data-[state=active]:text-surface-foreground hover:text-surface-foreground';
 
 // Hover in the filter and underline variants is the dropdown's: the accent-soft fill with accent-soft-foreground text, selected or not.
 // Page-level tab bar: the tab fills the bar's height; the active one is semibold with a 2px accent underline.
@@ -26,14 +30,27 @@ const underline =
   'relative h-full rounded-none px-4 py-3 font-medium text-secondary-muted-foreground data-[state=active]:font-semibold data-[state=active]:text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=active]:hover:text-accent-soft-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:after:bg-accent';
 
 export const TabItem = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, TabItemProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, tooltip, children, ...props }, ref) => {
     const variant = React.useContext(TabNavigationContext);
+    const classes = cn(base, variant === 'toggle' ? toggle : variant === 'underline' ? underline : filter, className);
+    if (tooltip == null) {
+      return (
+        <TabsPrimitive.Trigger ref={ref} className={classes} {...props}>
+          {children}
+        </TabsPrimitive.Trigger>
+      );
+    }
+    // The tab wraps the tooltip's trigger (not the other way round) so the tab's data-state (active/inactive), which the styles above key on, wins over
+    // the tooltip's. Its own provider keeps TabItem usable without one higher up.
     return (
-      <TabsPrimitive.Trigger
-        ref={ref}
-        className={cn(base, variant === 'toggle' ? toggle : variant === 'underline' ? underline : filter, className)}
-        {...props}
-      />
+      <TooltipProvider>
+        <Tooltip>
+          <TabsPrimitive.Trigger ref={ref} className={classes} asChild {...props}>
+            <TooltipTrigger>{children}</TooltipTrigger>
+          </TabsPrimitive.Trigger>
+          <TooltipContent>{tooltip}</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
     );
   },
 );

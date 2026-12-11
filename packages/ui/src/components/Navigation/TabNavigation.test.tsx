@@ -57,7 +57,7 @@ describe('TabNavigation / TabItem', () => {
     }
   });
 
-  it('darkens toggle tabs on hover with an overlay only, keeping the icon and label colour', () => {
+  it('on hover, turns an unselected toggle tab to the regular text colour, with no fill', () => {
     render(
       <Tabs defaultValue="a">
         <TabNavigation aria-label="Mode" variant="toggle">
@@ -66,11 +66,35 @@ describe('TabNavigation / TabItem', () => {
         </TabNavigation>
       </Tabs>,
     );
-    for (const name of ['A', 'B']) {
-      const tab = screen.getByRole('tab', { name });
-      expect(tab).toHaveClass('hover:from-overlay-dark-5', 'hover:to-overlay-dark-5');
-      expect(tab.className).not.toMatch(/hover:text-|hover:bg-accent/);
-    }
+    const tab = screen.getByRole('tab', { name: 'B' });
+    expect(tab).toHaveClass('text-secondary-muted-foreground', 'hover:text-surface-foreground');
+    expect(tab.className).not.toMatch(/hover:bg-/);
+  });
+
+  it('shows its tooltip on hover and keeps the tab state', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs defaultValue="code">
+        <TabNavigation aria-label="Mode" variant="toggle">
+          <TabItem value="code" aria-label="Code" tooltip="Code">
+            <svg aria-hidden />
+          </TabItem>
+          <TabItem value="chat" aria-label="Chat" tooltip="Chat">
+            <svg aria-hidden />
+          </TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    const code = screen.getByRole('tab', { name: 'Code' });
+    const chat = screen.getByRole('tab', { name: 'Chat' });
+    expect(code).toHaveAttribute('data-state', 'active');
+    expect(chat).toHaveAttribute('data-state', 'inactive');
+    await user.hover(chat);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Chat');
+    expect(chat).toHaveAttribute('data-state', 'inactive');
+    await user.click(chat);
+    expect(chat).toHaveAttribute('aria-selected', 'true');
+    expect(chat).toHaveAttribute('data-state', 'active');
   });
 
   it('switches tabs on click', async () => {
