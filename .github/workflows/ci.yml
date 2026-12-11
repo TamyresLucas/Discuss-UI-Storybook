@@ -31,10 +31,11 @@ jobs:
       - run: pnpm --filter @discuss-ds/ui test
       # Claude Design renders the components with React 18: every story must render there too, and refs must reach the DOM.
       - run: pnpm --filter @discuss-ds/claude-design check:react18
-      # Every change to tokens or ui needs a changeset (see CLAUDE.md). Not the release PR: it is the one that consumes them.
+      # A change to code that ships in tokens or ui needs a changeset (see CLAUDE.md); stories, tests, docs pages, CI and
+      # scripts don't, so they never need an empty one (scripts/check-changeset.mjs). Not the release PR: it consumes them.
       - name: Changeset present
         if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
-        run: pnpm exec changeset status --since=origin/main
+        run: node scripts/check-changeset.mjs --since origin/main
       # Builds tokens, ui (type-checked via tsup), Storybook and the playground.
       - run: pnpm build
 
