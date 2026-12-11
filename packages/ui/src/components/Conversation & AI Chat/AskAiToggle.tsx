@@ -6,7 +6,8 @@ import { Toggle as TogglePrimitive } from 'radix-ui';
 import { cn } from '../../lib/utils';
 
 const askAiToggleVariants = cva(
-  'inline-flex shrink-0 items-center justify-center text-surface-foreground transition-colors disabled:pointer-events-none disabled:opacity-50',
+  // Disabled looks like the disabled ghost button: no fill, muted icon, full opacity.
+  'inline-flex shrink-0 items-center justify-center text-surface-foreground transition-colors disabled:pointer-events-none disabled:bg-transparent disabled:bg-none disabled:text-muted-foreground disabled:opacity-100',
   {
     variants: {
       type: {
