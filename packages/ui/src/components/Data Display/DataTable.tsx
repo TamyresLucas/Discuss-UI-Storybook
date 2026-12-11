@@ -842,9 +842,11 @@ function DataTableInner<TData extends RowData>(
             let content: React.ReactNode;
             if (cell.getIsGrouped()) {
               content = (
+                // A block-level flex button (not inline-flex on the text baseline) so the label sits in the middle of the row and the row keeps
+                // the regular height, with no descender space under it.
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 rounded-xs text-ui-label"
+                  className="flex w-fit items-center gap-1 rounded-xs text-ui-label"
                   aria-expanded={row.getIsExpanded()}
                   onClick={row.getToggleExpandedHandler()}
                 >

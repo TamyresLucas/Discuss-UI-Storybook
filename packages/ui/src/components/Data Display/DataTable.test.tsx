@@ -259,7 +259,9 @@ describe('DataTable features', () => {
         initialState={{ grouping: ['team'] }}
       />,
     );
-    expect(screen.getByRole('button', { name: /Eng.*\(2\)/ })).toBeInTheDocument();
+    // The group label is a block-level flex button, so it sits in the middle of the row with no baseline gap under it.
+    expect(screen.getByRole('button', { name: /Eng.*\(2\)/ })).toHaveClass('flex', 'w-fit', 'items-center');
+    expect(screen.getByRole('button', { name: /Eng.*\(2\)/ })).not.toHaveClass('inline-flex');
     expect(screen.getByText('Σ 300')).toBeInTheDocument();
     expect(screen.getByText('Σ 700')).toBeInTheDocument();
     expect(screen.getByText('Total 1050')).toBeInTheDocument();
