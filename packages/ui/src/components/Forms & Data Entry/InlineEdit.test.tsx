@@ -382,7 +382,17 @@ describe('InlineEdit', () => {
     const { rerender } = render(<InlineEdit aria-label="Name" defaultValue="Alpha" />);
     expect(screen.getByRole('button')).toHaveClass('enabled:cursor-text');
     rerender(<InlineEdit aria-label="Name" defaultValue="Alpha" disabled />);
-    expect(screen.getByRole('button')).toHaveClass('disabled:cursor-not-allowed');
+    expect(screen.getByRole('button')).toHaveClass('disabled:cursor-default');
+  });
+
+  it('reads as plain text when disabled: no fade, no pencil, no "Edit" in its name', () => {
+    const { container, rerender } = render(<InlineEdit aria-label="Name" defaultValue="Alpha" />);
+    expect(container.querySelector('svg')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Name: Alpha. Edit' })).toBeInTheDocument();
+    rerender(<InlineEdit aria-label="Name" defaultValue="Alpha" disabled />);
+    const button = screen.getByRole('button', { name: 'Name: Alpha' });
+    expect(button.className).not.toMatch(/disabled:opacity/);
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
   });
 
   it('shows the placeholder in the regular text colour when placeholderTone is regular', () => {
