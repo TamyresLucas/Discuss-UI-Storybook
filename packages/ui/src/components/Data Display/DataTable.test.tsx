@@ -101,6 +101,22 @@ describe('DataTable', () => {
     }
   });
 
+  it('keeps sized columns at the same width while loading, with a number placeholder on the right', () => {
+    const sizedColumns: DataTableColumnDef<Person>[] = [
+      { accessorKey: 'name', header: 'Name', size: 240 },
+      { accessorKey: 'age', header: 'Age', size: 80, meta: { align: 'right' } },
+    ];
+    const { container, rerender } = render(<DataTable aria-label="People" columns={sizedColumns} data={data} loading />);
+    const widths = () => [...container.querySelectorAll('thead th')].map((th) => (th as HTMLElement).style.width);
+    expect(container.querySelector('table')).toHaveStyle({ tableLayout: 'fixed' });
+    expect(widths()).toEqual(['240px', '80px']);
+    const placeholders = container.querySelectorAll('tbody tr:first-child span[aria-hidden]');
+    expect(placeholders[0]).not.toHaveClass('ml-auto');
+    expect(placeholders[1]).toHaveClass('ml-auto');
+    rerender(<DataTable aria-label="People" columns={sizedColumns} data={data} />);
+    expect(widths()).toEqual(['240px', '80px']);
+  });
+
   it('toggles column visibility from the Columns menu', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="People" columns={columns} data={data} enableColumnVisibility />);

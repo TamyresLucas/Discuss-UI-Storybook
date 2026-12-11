@@ -205,7 +205,10 @@ export interface DataTableProps<TData extends RowData>
   enableColumnVisibility?: boolean;
   /** Stick columns to the start or end edge. Pin with `initialState.columnPinning` or `column.pin('start' | 'end')`. */
   enableColumnPinning?: boolean;
-  /** Apply each column's `size` (and `minSize` / `maxSize`) as its width. Implied by column pinning and resizing. */
+  /**
+   * Apply each column's `size` (and `minSize` / `maxSize`) as its width. Implied by column pinning and resizing, and by any column that sets a
+   * `size`: then every column keeps the same width while `loading` and once the rows arrive (without sizes, widths follow the content).
+   */
   enableColumnSizing?: boolean;
   /** Drag the header edge to resize columns. Size columns with `size`, `minSize` and `maxSize` in the column definition. */
   enableColumnResizing?: boolean;
@@ -332,6 +335,10 @@ function useControllable<T>(value: T | undefined, initial: T, onChange?: (next: 
 }
 
 const ALL = '__all__';
+
+// Whether any column (or a column inside a header group) sets its own `size`.
+const declaresSize = <TData extends RowData>(defs: readonly DataTableColumnDef<TData>[]): boolean =>
+  defs.some((def) => def.size != null || ('columns' in def && Array.isArray(def.columns) && declaresSize(def.columns as DataTableColumnDef<TData>[])));
 
 const labelOf = <TData extends RowData>(column: Column<typeof features, TData>) =>
   getMeta(column.columnDef.meta).label ?? (typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id);
@@ -593,7 +600,8 @@ function DataTableInner<TData extends RowData>(
   const infinite = Boolean(onLoadMore);
   const paginate = !virtualized && !infinite;
   const compact = density === 'compact';
-  const sized = enableColumnSizing || enableColumnResizing || enableColumnPinning;
+  // A column with its own `size` fixes the widths, so loading rows and loaded rows line up the same.
+  const sized = enableColumnSizing || enableColumnResizing || enableColumnPinning || declaresSize(columns);
   const sticky = stickyHeader ?? (enableRowPinning || virtualized);
 
   const table = useTable({
@@ -741,11 +749,16 @@ function DataTableInner<TData extends RowData>(
 
   const skeletonRow = (rowKey: string) => (
     <TableRow key={rowKey} className="hover:bg-transparent">
-      {Array.from({ length: columnSpan }, (_, cell) => (
-        <TableCell key={cell} checkbox={enableRowSelection && cell === 0} className={cellDensity}>
-          <span aria-hidden className="block h-4 w-3/4 animate-pulse rounded-xs bg-border" />
-        </TableCell>
-      ))}
+      {Array.from({ length: columnSpan }, (_, cell) => {
+        // A right-aligned column (numbers) puts its placeholder on the right, where its values will be.
+        const column = leafColumns[cell - leadingCount];
+        const right = column != null && getMeta(column.columnDef.meta).align === 'right';
+        return (
+          <TableCell key={cell} checkbox={enableRowSelection && cell === 0} className={cellDensity}>
+            <span aria-hidden className={cn('block h-4 w-3/4 animate-pulse rounded-xs bg-border', right && 'ml-auto')} />
+          </TableCell>
+        );
+      })}
     </TableRow>
   );
 
