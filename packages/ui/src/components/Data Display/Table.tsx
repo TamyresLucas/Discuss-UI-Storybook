@@ -74,11 +74,11 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
             {children}
           </table>
         </ScrollArea.Viewport>
-        {/* Starts on the header's bottom line and carries that line across the gutter. */}
+        {/* Starts on the header's bottom line and carries that line across the gutter; a left border separates the gutter from the cells. */}
         <ScrollArea.Scrollbar
           orientation="vertical"
           data-slot="table-scrollbar"
-          className={cn(scrollbar, 'w-2.5', headerHeight > 0 && 'border-t border-border')}
+          className={cn(scrollbar, 'w-2.5 border-l border-border', headerHeight > 0 && 'border-t')}
           style={{ top: Math.max(headerHeight - 1, 0) }}
         >
           <ScrollArea.Thumb className={thumb} />
