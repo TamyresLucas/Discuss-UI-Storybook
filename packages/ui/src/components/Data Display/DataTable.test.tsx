@@ -343,6 +343,18 @@ describe('DataTable features', () => {
     const eng = screen.getAllByText('Eng');
     expect(eng).toHaveLength(1);
     expect(eng[0]!.closest('td')).toHaveAttribute('rowspan', '2');
+    // Every cell in the merging column has a right border, merged or not, so the line runs unbroken; other columns' cells don't.
+    expect(eng[0]!.closest('td')).toHaveClass('border-r', 'border-r-border');
+    for (const cell of screen.getAllByRole('row').slice(1).map((row) => row.querySelector('td[rowspan]') ?? null)) {
+      if (cell) expect(cell).toHaveClass('border-r');
+    }
+    expect(screen.getByText('Ada').closest('td')).not.toHaveClass('border-r');
+  });
+
+  it('puts no right border on a cell spanning rows in the last column', () => {
+    const spanning: DataTableColumnDef<Employee>[] = [employeeColumns[0]!, { ...employeeColumns[1]!, spanRows: true }];
+    render(<DataTable aria-label="Staff" columns={spanning} data={employees} pageSize={20} />);
+    expect(screen.getAllByText('Eng')[0]!.closest('td')).not.toHaveClass('border-r');
   });
 
   it('renders grouped headers with colSpan', () => {
@@ -353,6 +365,25 @@ describe('DataTable features', () => {
     render(<DataTable aria-label="Staff" columns={grouped} data={employees} />);
     expect(screen.getByRole('columnheader', { name: 'Who' })).toHaveAttribute('colspan', '2');
     expect(screen.getByRole('columnheader', { name: 'Name' })).toBeInTheDocument();
+  });
+
+  it('marks a header group with a left and right border down every row', () => {
+    // Name | [Details: Team, Salary] | the group sits between two plain columns, so it gets both edges.
+    const grouped: DataTableColumnDef<Employee>[] = [
+      employeeColumns[0]!,
+      { id: 'details', header: 'Details', columns: [employeeColumns[1]!, employeeColumns[2]!] },
+      { id: 'note', header: 'Note', accessorFn: () => '' },
+    ];
+    render(<DataTable aria-label="Staff" columns={grouped} data={employees} pageSize={20} />);
+    expect(screen.getByRole('columnheader', { name: 'Details' })).toHaveClass('border-l', 'border-r');
+    expect(screen.getByRole('columnheader', { name: /^Team/ })).toHaveClass('border-l');
+    expect(screen.getByRole('columnheader', { name: /^Team/ })).not.toHaveClass('border-r');
+    expect(screen.getByRole('columnheader', { name: /^Salary/ })).toHaveClass('border-r');
+    const adaRow = screen.getByText('Ada').closest('tr')!;
+    const [name, team, salary] = [...adaRow.querySelectorAll('td')];
+    expect(name).not.toHaveClass('border-l', 'border-r');
+    expect(team).toHaveClass('border-l', 'border-l-border');
+    expect(salary).toHaveClass('border-r', 'border-r-border');
   });
 
   it('leaves sorting, filtering and paging to the server', async () => {

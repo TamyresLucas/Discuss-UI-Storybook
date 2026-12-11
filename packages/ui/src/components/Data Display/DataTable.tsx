@@ -661,6 +661,33 @@ function DataTableInner<TData extends RowData>(
 
   const headerGroups = table.getHeaderGroups();
   const leafColumns = table.getVisibleLeafColumns();
+  // Grouped headers: a group ("Details" over Role and Status) is marked by a left and right border down every row, header to footer.
+  // The left border sits on the group's first column and the right on its last, except at the table's own edges, and a right border is
+  // left out when the next column starts a group of its own (its left border is already there).
+  const topGroup = (column: Column<typeof features, TData>) => {
+    let group = column.parent;
+    while (group?.parent) group = group.parent;
+    return group;
+  };
+  const groupEdgeClass = (() => {
+    const classes = new Map<string, string>();
+    leafColumns.forEach((column, index) => {
+      const group = topGroup(column);
+      if (!group) return;
+      const previous = leafColumns[index - 1];
+      const next = leafColumns[index + 1];
+      const left = previous != null && topGroup(previous) !== group;
+      const right = next != null && topGroup(next) !== group && !topGroup(next);
+      classes.set(column.id, cn(left && 'border-l border-l-border', right && 'border-r border-r-border'));
+    });
+    // A group header takes the left edge of its first column and the right edge of its last.
+    return (column: Column<typeof features, TData>) => {
+      const leaves = column.getLeafColumns().filter((leaf) => leaf.getIsVisible());
+      const first = classes.get(leaves[0]?.id ?? '') ?? '';
+      const last = classes.get(leaves[leaves.length - 1]?.id ?? '') ?? '';
+      return cn(first.includes('border-l') && 'border-l border-l-border', last.includes('border-r') && 'border-r border-r-border');
+    };
+  })();
   const hasExpander = enableExpanding;
   const leadingCount = (enableRowSelection ? 1 : 0) + (hasExpander ? 1 : 0) + (enableRowPinning ? 1 : 0);
   const columnSpan = leafColumns.length + leadingCount;
@@ -754,7 +781,7 @@ function DataTableInner<TData extends RowData>(
         const column = leafColumns[cell - leadingCount];
         const right = column != null && getMeta(column.columnDef.meta).align === 'right';
         return (
-          <TableCell key={cell} checkbox={enableRowSelection && cell === 0} className={cellDensity}>
+          <TableCell key={cell} checkbox={enableRowSelection && cell === 0} className={cn(cellDensity, column && groupEdgeClass(column))}>
             <span aria-hidden className={cn('block h-4 w-3/4 animate-pulse rounded-xs bg-border', right && 'ml-auto')} />
           </TableCell>
         );
@@ -891,6 +918,11 @@ function DataTableInner<TData extends RowData>(
                   cellDensity,
                   pin.className,
                   enableCellSelection && 'select-none',
+                  groupEdgeClass(cell.column),
+                  // A column that merges rows (`spanRows`) gets a right border on every cell, merged or not, so it runs unbroken and the rows
+                  // beside a merged cell read as belonging to it. Not on the last column, where the table's own border already sits. The
+                  // selection outline below replaces it when selected.
+                  cell.column.columnDef.spanRows && cell.column.id !== leafColumns[leafColumns.length - 1]?.id && 'border-r border-r-border',
                   edges && 'bg-accent-soft',
                   edges?.top && 'border-t-2 border-t-input-accent',
                   edges?.bottom && 'border-b-2 border-b-input-accent',
@@ -965,6 +997,7 @@ function DataTableInner<TData extends RowData>(
           sticky && column.getIsPinned() && 'top-0',
           reorderable && 'cursor-grab',
           !leaf && 'text-center',
+          !header.isPlaceholder && groupEdgeClass(column),
         )}
         resizer={
           enableColumnResizing && column.getCanResize() ? (
@@ -1123,7 +1156,7 @@ function DataTableInner<TData extends RowData>(
                   <TableHead
                     key={column.id}
                     style={pin.style}
-                    className={cn('h-auto py-2 font-normal', pin.className, sticky && !column.getIsPinned() && 'bg-surface')}
+                    className={cn('h-auto py-2 font-normal', pin.className, sticky && !column.getIsPinned() && 'bg-surface', groupEdgeClass(column))}
                   >
                     {column.getCanFilter() ? <ColumnFilter column={column} /> : null}
                   </TableHead>
@@ -1185,7 +1218,7 @@ function DataTableInner<TData extends RowData>(
                       align={align}
                       colSpan={header.colSpan > 1 ? header.colSpan : undefined}
                       style={pin.style}
-                      className={cn('text-ui-label', pin.className, cellDensity)}
+                      className={cn('text-ui-label', pin.className, cellDensity, !header.isPlaceholder && groupEdgeClass(header.column))}
                     >
                       {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
                     </TableCell>
