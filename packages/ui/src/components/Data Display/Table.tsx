@@ -219,9 +219,12 @@ export interface TableCellTwoLinesProps extends React.HTMLAttributes<HTMLDivElem
 }
 
 /** Primary + support text stack for a `TableCell` (Figma: Type = Two Lines / Option). Set the row/cell height to `h-14`. */
-export function TableCellTwoLines({ primary, secondary, avatar, className, ...props }: TableCellTwoLinesProps) {
+export const TableCellTwoLines = React.forwardRef<HTMLDivElement, TableCellTwoLinesProps>(function TableCellTwoLines(
+  { primary, secondary, avatar, className, ...props },
+  ref,
+) {
   return (
-    <div className={cn('flex items-center gap-2', className)} {...props}>
+    <div ref={ref} className={cn('flex items-center gap-2', className)} {...props}>
       {avatar}
       <div className="flex flex-col gap-0.5 whitespace-nowrap">
         <span className="text-ui-label text-surface-foreground">{primary}</span>
@@ -229,4 +232,5 @@ export function TableCellTwoLines({ primary, secondary, avatar, className, ...pr
       </div>
     </div>
   );
-}
+});
+TableCellTwoLines.displayName = 'TableCellTwoLines';

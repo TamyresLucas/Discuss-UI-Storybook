@@ -54,7 +54,8 @@ export type ChatOptionProps = ChatOptionActionProps | ChatOptionRadioProps | Cha
 const rowClasses = 'flex w-full flex-col gap-1 border-b border-border px-6 py-4 text-left text-body-small';
 
 // Figma: Chat Input (56) › AI option — a quick reply (action), or a radio / checkbox choice with a description.
-export function ChatOption(props: ChatOptionProps) {
+// The ref reaches the button of an action option; radio and checkbox options take none.
+export const ChatOption = React.forwardRef<HTMLButtonElement, ChatOptionProps>(function ChatOption(props, ref) {
   const id = React.useId();
   const descriptionId = `${id}-description`;
 
@@ -93,6 +94,7 @@ export function ChatOption(props: ChatOptionProps) {
   const { title, description, className, kind: _kind, ...buttonProps } = props;
   return (
     <button
+      ref={ref}
       type="button"
       className={cn(rowClasses, 'transition-colors hover:bg-accent-soft', className)}
       {...buttonProps}
@@ -101,4 +103,5 @@ export function ChatOption(props: ChatOptionProps) {
       {description && <span className="text-body-small text-secondary-muted-foreground">{description}</span>}
     </button>
   );
-}
+});
+ChatOption.displayName = 'ChatOption';
