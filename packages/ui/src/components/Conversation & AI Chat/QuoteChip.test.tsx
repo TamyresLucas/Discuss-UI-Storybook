@@ -25,6 +25,8 @@ describe('QuoteChip', () => {
     expect(screen.queryByText('With reply')).not.toBeInTheDocument();
     rerender(<QuoteChip quote="Q1" hasComment />);
     expect(screen.getByText('With reply')).toBeInTheDocument();
+    // The oat (secondary) Badge.
+    expect(screen.getByText('With reply')).toHaveClass('bg-secondary', 'text-secondary-muted-foreground');
   });
 
   it('removes on X, and has no X without onRemove', async () => {
