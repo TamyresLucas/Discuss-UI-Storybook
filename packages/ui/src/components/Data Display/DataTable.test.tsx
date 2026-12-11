@@ -341,6 +341,19 @@ describe('DataTable features', () => {
     heights.mockRestore();
   });
 
+  it('keeps the header and pinned-row lines on the sticky cells, and shows an unpinned pin only on hover or focus', async () => {
+    const user = userEvent.setup();
+    render(<DataTable aria-label="Staff" columns={employeeColumns} data={employees} getRowId={(r) => r.id} enableRowPinning />);
+    // Lines drawn inside the cells travel with them while they stick; a collapsed border would stay behind.
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveClass('line-b', 'border-b-0');
+    const unpinned = screen.getAllByRole('button', { name: 'Pin row to top' })[3]!;
+    expect(unpinned).toHaveClass('opacity-0', 'group-hover/row:opacity-100', 'focus-visible:opacity-100');
+    await user.click(unpinned);
+    const pinned = screen.getByRole('button', { name: 'Unpin row' });
+    expect(pinned).not.toHaveClass('opacity-0');
+    expect(pinned.closest('tr')).toHaveClass('*:line-b', 'border-b-0');
+  });
+
   it('gives a pinned row the alternate background and never stripes a table with row pinning', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="Staff" columns={employeeColumns} data={employees} getRowId={(r) => r.id} enableRowPinning striped />);

@@ -297,6 +297,15 @@
   --shadow-none: var(--sys-shadow-none);
 }
 
+/* 1px divider lines drawn inside a cell (an inset shadow, not a border). In a border-collapse table a border is painted
+   at the cell's place in the grid, so a sticky cell scrolls away from its own border; these lines travel with it. */
+@utility line-b {
+  box-shadow: inset 0 -1px 0 var(--color-border);
+}
+@utility line-t {
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
 /* Composite type styles — one class per Figma text style. Built only from
    --sys-text-* tokens (packages/tokens/src/tokens.css). */
 @utility text-heading-h1 {
