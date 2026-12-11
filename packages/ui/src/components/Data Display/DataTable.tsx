@@ -226,7 +226,10 @@ export interface DataTableProps<TData extends RowData>
   enableGrouping?: boolean;
   /** Add a disclosure column to expand sub-rows (`getSubRows`) or a detail panel (`renderSubComponent`). */
   enableExpanding?: boolean;
-  /** Add a column with a button that pins the row to the top of the table. */
+  /**
+   * Add a column with a button that pins the row to the top of the table. A pinned row takes the alternate background
+   * (`background`) to set it apart, so `striped` is ignored while row pinning is on: zebra rows would look pinned.
+   */
   enableRowPinning?: boolean;
   /** Spreadsheet-style selection of cell ranges: drag, Shift-click, Ctrl/Cmd-click, arrow keys, Ctrl/Cmd + A. */
   enableCellSelection?: boolean;
@@ -798,7 +801,8 @@ function DataTableInner<TData extends RowData>(
   ) => {
     const { pinned, pinnedIndex = 0, pinnedCount = 1, virtualIndex } = options;
     const grouped = row.getIsGrouped();
-    const rowUnits = compact ? 8 : 10;
+    // A row's minimum height in spacing units (h-8 compact, h-11 regular), which is the header's too: where each pinned row sticks.
+    const rowUnits = compact ? 8 : 11;
     const pinStyle: React.CSSProperties | undefined = pinned
       ? pinned === 'top'
         ? { position: 'sticky', top: `calc(var(--spacing) * ${rowUnits * (pinnedIndex + 1)})` }
@@ -814,7 +818,8 @@ function DataTableInner<TData extends RowData>(
           selected={row.getIsSelected()}
           style={pinStyle}
           onClick={onRowClick && !grouped ? () => onRowClick(row.original) : undefined}
-          className={cn(pinned && 'z-20 bg-surface', grouped && 'bg-background', onRowClick && !grouped && 'cursor-pointer')}
+          // A pinned row takes the alternate background, the colour a zebra table gives its even rows.
+          className={cn(row.getIsPinned() && 'bg-background', pinned && 'z-20', grouped && 'bg-background', onRowClick && !grouped && 'cursor-pointer')}
         >
           {enableRowSelection && (
             <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
@@ -920,6 +925,8 @@ function DataTableInner<TData extends RowData>(
                 className={cn(
                   cellDensity,
                   pin.className,
+                  // A pinned column's cell carries its own background (so scrolled cells pass under it); in a pinned row it's the row's.
+                  pin.className && row.getIsPinned() && 'bg-background',
                   enableCellSelection && 'select-none',
                   groupEdgeClass(cell.column),
                   // A column that merges rows (`spanRows`) gets a right border on every cell, merged or not, so it runs unbroken and the rows
@@ -1137,7 +1144,7 @@ function DataTableInner<TData extends RowData>(
         ref={ref}
         containerRef={setScrollRef}
         containerClassName={containerClassName}
-        striped={striped}
+        striped={striped && !enableRowPinning}
         aria-busy={loading || loadingMore || undefined}
         style={sized ? { width: table.getTotalSize(), minWidth: '100%', tableLayout: 'fixed', ...tableStyle } : tableStyle}
         onKeyDown={enableCellSelection ? onGridKeyDown : undefined}
