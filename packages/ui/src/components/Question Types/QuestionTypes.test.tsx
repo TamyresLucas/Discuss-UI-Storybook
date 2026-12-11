@@ -354,6 +354,14 @@ describe('RatingScale', () => {
     expect(screen.getByRole('radio', { name: '4' })).toBeChecked();
     expect(screen.getAllByRole('radio')).toHaveLength(5);
   });
+
+  it('shows points in regular grey, and the selected one on the oat background with the same border', () => {
+    render(<RatingScale aria-label="Rating" defaultValue={4} />);
+    const point = screen.getByRole('radio', { name: '1' });
+    expect(point).toHaveClass('text-body-base', 'text-secondary-muted-foreground', 'border-border');
+    expect(point).toHaveClass('data-[state=on]:bg-secondary', 'data-[state=on]:text-surface-foreground');
+    expect(point.className).not.toMatch(/data-\[state=on\]:(border|text)-accent/);
+  });
 });
 
 describe('OpenEndAnswer', () => {

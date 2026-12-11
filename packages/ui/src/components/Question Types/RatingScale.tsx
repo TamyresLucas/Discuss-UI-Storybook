@@ -17,7 +17,8 @@ export interface RatingScaleProps
   highLabel?: React.ReactNode;
 }
 
-// Figma: Question input (282:1490) › Rating scale item — equal-width 48px buttons; selected has a 2px accent border.
+// Figma: Question input (282:1490) › Rating scale item — equal-width 48px buttons with a 2px border. Not selected: regular weight in the
+// lighter grey. Selected: the same border, medium weight in the default text colour, on the secondary (oat) background.
 export const RatingScale = React.forwardRef<React.ElementRef<typeof ToggleGroupPrimitive.Root>, RatingScaleProps>(
   ({ className, max = 5, value, defaultValue, onValueChange, lowLabel, highLabel, ...props }, ref) => {
     const [internal, setInternal] = React.useState<number | undefined>(defaultValue);
@@ -42,9 +43,9 @@ export const RatingScale = React.forwardRef<React.ElementRef<typeof ToggleGroupP
               value={String(n)}
               aria-label={`${n}`}
               className={cn(
-                'flex h-12 min-w-0 flex-1 items-center justify-center rounded-sm border-2 border-border bg-surface text-ui-label-large text-surface-foreground transition-colors',
+                'flex h-12 min-w-0 flex-1 items-center justify-center rounded-sm border-2 border-border bg-surface text-body-base text-secondary-muted-foreground transition-colors',
                 'hover:bg-accent-soft',
-                'data-[state=on]:border-accent-foreground data-[state=on]:text-accent-foreground',
+                'data-[state=on]:bg-secondary data-[state=on]:text-ui-label-large data-[state=on]:text-surface-foreground',
               )}
             >
               {n}
