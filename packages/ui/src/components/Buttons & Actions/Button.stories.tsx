@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The system button. **Primary** (`default`) is the filled call to action (New activity, Join Meeting); `subtle`, `outline` and `ghost` are the secondary types (Upload, Filter); `destructive` and `link` complete the set. A `link` has no box of its own at any size (no height or padding), so it sits inline in a sentence. Sizes: `md` (40px), `sm` (32px, the compact reaction buttons: thumbs up/down, copy), `lg`, and the square icon-only `icon` (40px; a circle for primary) and `icon-sm` (32px). An icon-only button always needs an `aria-label`. **Cancel is always `ghost`**: any button that dismisses without acting (Cancel, Not now, Keep editing) uses the ghost variant, beside the action it declines, which is `default`, or `destructive` for a deletion. Source: shadcn. Figma: Buttons (13), Button (Small/Reaction) (16).',
+          'The system button. **Primary** (`default`) is the filled call to action (New activity, Join Meeting); `subtle`, `outline` and `ghost` are the secondary types (Upload, Filter); `destructive` and `link` complete the set. A `link` has no box of its own at any size (no height or padding), so it sits inline in a sentence. Sizes: `md` (40px), `sm` (32px, the compact reaction buttons: thumbs up/down, copy), `lg`, and the square icon-only `icon` (40px; a circle for primary) and `icon-sm` (32px). Icon-only destructive tints the icon with no fill; add `filled` to keep the red fill for an action that must read as the strongest on screen, such as ending a call (a circle at 40px). An icon-only button always needs an `aria-label`. **Cancel is always `ghost`**: any button that dismisses without acting (Cancel, Not now, Keep editing) uses the ghost variant, beside the action it declines, which is `default`, or `destructive` for a deletion. Source: shadcn. Figma: Buttons (13), Button (Small/Reaction) (16).',
       },
     },
   },
@@ -79,6 +79,8 @@ export const Sizes: Story = {
         { name: 'icon (primary)', args: { size: 'icon', variant: 'default' } },
         { name: 'icon-sm (ghost)', args: { size: 'icon-sm', variant: 'ghost' } },
         { name: 'icon (destructive)', args: { size: 'icon', variant: 'destructive' } },
+        { name: 'icon (destructive, filled)', args: { size: 'icon', variant: 'destructive', filled: true } },
+        { name: 'icon-sm (destructive, filled)', args: { size: 'icon-sm', variant: 'destructive', filled: true } },
       ]}
       render={(a) => meta.render(a, context)}
     />

@@ -62,6 +62,29 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('size-10');
   });
 
+  it('keeps the red fill on icon-only destructive when filled, as a circle at 40px', () => {
+    render(
+      <>
+        <Button variant="destructive" size="icon" aria-label="Delete" />
+        <Button variant="destructive" size="icon" filled aria-label="End call" />
+        <Button variant="destructive" size="icon-sm" filled aria-label="End call small" />
+        <Button variant="destructive" filled>
+          Delete all
+        </Button>
+      </>,
+    );
+    const tinted = screen.getByRole('button', { name: 'Delete' });
+    expect(tinted).toHaveClass('bg-transparent', 'text-destructive');
+    const filled = screen.getByRole('button', { name: 'End call' });
+    expect(filled).toHaveClass('bg-destructive', 'text-label', 'rounded-full', 'size-10');
+    expect(filled).not.toHaveClass('bg-transparent', 'text-destructive');
+    const small = screen.getByRole('button', { name: 'End call small' });
+    expect(small).toHaveClass('bg-destructive', 'rounded-sm');
+    expect(small).not.toHaveClass('rounded-full');
+    expect(screen.getByRole('button', { name: 'Delete all' })).toHaveClass('bg-destructive', 'h-10');
+    expect(screen.getByRole('button', { name: 'Delete all' })).not.toHaveAttribute('filled');
+  });
+
   it('gives a link no box of its own at any size', () => {
     const { rerender } = render(<Button variant="link">Link</Button>);
     for (const size of ['md', 'sm', 'lg'] as const) {

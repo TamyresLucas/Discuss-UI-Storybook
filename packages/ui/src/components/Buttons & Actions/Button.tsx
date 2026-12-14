@@ -35,6 +35,8 @@ const buttonVariants = cva(
         icon: 'size-10 rounded-md p-0',
         'icon-sm': 'size-8 rounded-sm p-0',
       },
+      // Only changes icon-only destructive (see `filled` on ButtonProps).
+      filled: { true: '', false: '' },
     },
     compoundVariants: [
       // Primary icon-only is a circle at 40px (and a rounded square at 32px).
@@ -50,6 +52,14 @@ const buttonVariants = cva(
         size: ['icon', 'icon-sm'],
         className: 'bg-transparent text-destructive hover:bg-destructive-soft-hover',
       },
+      // `filled` keeps the red fill on icon-only destructive (ending a call): a circle at 40px like primary.
+      {
+        variant: 'destructive',
+        size: ['icon', 'icon-sm'],
+        filled: true,
+        className: 'bg-destructive text-label hover:bg-destructive-hover',
+      },
+      { variant: 'destructive', size: 'icon', filled: true, className: 'rounded-full' },
       // Links have no box of their own: no height, minimum width or padding from the size, so a link sits inline in text and lines up with the text around it.
       { variant: 'link', className: 'h-auto min-w-0 rounded-sm bg-transparent p-0' },
     ],
@@ -71,12 +81,19 @@ export interface ButtonProps
    * an `HTMLButtonElement`.
    */
   asChild?: boolean;
+  /**
+   * Icon-only destructive (`size="icon"` / `"icon-sm"`) normally drops its fill
+   * and tints the icon. `filled` keeps the red fill instead, for an action that
+   * must read as the strongest on screen, such as ending a call; at 40px it is
+   * a circle, like icon-only primary. Ignored by every other variant and size.
+   */
+  filled?: boolean;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, filled = false, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot.Root : 'button';
-    return <Comp ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+    return <Comp ref={ref} className={cn(buttonVariants({ variant, size, filled }), className)} {...props} />;
   },
 );
 Button.displayName = 'Button';
