@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.56.0
+
+### Minor Changes
+
+- [#241](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/241) [`e0923d5`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/e0923d583eab1eb5d4433bff2bf40d270287813b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Progress: new optional `flush` prop. The bar is unchanged by default (rounded track and indicator); with `flush` both have square ends, for a bar that runs edge to edge, such as across the top of a screen.
+
 ## 0.55.0
 
 ### Minor Changes
