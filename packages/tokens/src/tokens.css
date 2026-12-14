@@ -320,6 +320,12 @@
      (heading/h1…body/xxs, ui/*). Size/line-height are rem (px ÷ 16); Figma's
      `p` and `table-head` styles (auto line-height, no role) are not mirrored.
      Figma sets ui/code in Inter, so it is not mapped to the mono family. */
+  /* heading/display: very large display text, such as one question shown full screen. Code-only for now (not yet a Figma text style). */
+  --sys-text-heading-display-font-family: var(--sys-font-family-display);
+  --sys-text-heading-display-font-weight: var(--sys-font-weight-semibold);
+  --sys-text-heading-display-font-size: 5rem;
+  --sys-text-heading-display-line-height: 5.5rem;
+  --sys-text-heading-display-letter-spacing: -0.025rem;
   --sys-text-heading-h1-font-family: var(--sys-font-family-display);
   --sys-text-heading-h1-font-weight: var(--sys-font-weight-semibold);
   --sys-text-heading-h1-font-size: 2rem;

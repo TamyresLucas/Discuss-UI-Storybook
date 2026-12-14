@@ -308,6 +308,14 @@
 
 /* Composite type styles — one class per Figma text style. Built only from
    --sys-text-* tokens (packages/tokens/src/tokens.css). */
+@utility text-heading-display {
+  font-family: var(--sys-text-heading-display-font-family);
+  font-weight: var(--sys-text-heading-display-font-weight);
+  font-size: var(--sys-text-heading-display-font-size);
+  line-height: var(--sys-text-heading-display-line-height);
+  letter-spacing: var(--sys-text-heading-display-letter-spacing);
+}
+
 @utility text-heading-h1 {
   font-family: var(--sys-text-heading-h1-font-family);
   font-weight: var(--sys-text-heading-h1-font-weight);
