@@ -31,6 +31,20 @@ describe('Progress', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
   });
 
+  it('rounds the track and indicator by default, and squares them when flush', () => {
+    const { rerender } = render(<Progress value={40} aria-label="Step" />);
+    let bar = screen.getByRole('progressbar');
+    expect(bar).toHaveClass('rounded-full');
+    expect(bar.firstElementChild).toHaveClass('rounded-full');
+
+    rerender(<Progress value={40} aria-label="Step" flush />);
+    bar = screen.getByRole('progressbar');
+    expect(bar).toHaveClass('rounded-none');
+    expect(bar).not.toHaveClass('rounded-full');
+    expect(bar.firstElementChild).toHaveClass('rounded-none');
+    expect(bar).not.toHaveAttribute('flush');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Progress value={40} aria-label="Upload" />);
     expect(await axe(container)).toHaveNoViolations();

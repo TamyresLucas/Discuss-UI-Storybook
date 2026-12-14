@@ -38,3 +38,9 @@ export const WithDetails: Story = {
     detailsEnd: 'Est. 3 days remaining',
   },
 };
+
+/** `flush`: square ends, for a bar that runs edge to edge, such as across the top of a screen. */
+export const Flush: Story = {
+  args: { flush: true, value: 35 },
+  parameters: { layout: 'fullscreen' },
+};
