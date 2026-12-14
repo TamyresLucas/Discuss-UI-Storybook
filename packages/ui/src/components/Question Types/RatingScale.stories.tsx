@@ -29,5 +29,10 @@ export const Default: Story = {
     await expect(args.onValueChange).toHaveBeenCalledWith(4);
   },
 };
-export const Selected: Story = { args: { defaultValue: 4 } };
+export const Selected: Story = {
+  args: { defaultValue: 4 },
+  parameters: {
+    docs: { description: { story: 'The selected point looks like a selected Question Option: the accent border on the white background, in medium weight.' } },
+  },
+};
 export const TenPoints: Story = { args: { max: 10, lowLabel: '0', highLabel: '10' } };

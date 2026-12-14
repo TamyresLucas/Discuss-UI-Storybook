@@ -355,12 +355,13 @@ describe('RatingScale', () => {
     expect(screen.getAllByRole('radio')).toHaveLength(5);
   });
 
-  it('shows points in regular grey, and the selected one on the oat background with the same border', () => {
+  it('shows points in regular grey, and the selected one like a selected option: accent border on the white background', () => {
     render(<RatingScale aria-label="Rating" defaultValue={4} />);
     const point = screen.getByRole('radio', { name: '1' });
-    expect(point).toHaveClass('text-body-base', 'text-secondary-muted-foreground', 'border-border');
-    expect(point).toHaveClass('data-[state=on]:bg-secondary', 'data-[state=on]:text-surface-foreground');
-    expect(point.className).not.toMatch(/data-\[state=on\]:(border|text)-accent/);
+    expect(point).toHaveClass('text-body-base', 'text-secondary-muted-foreground', 'border-border', 'bg-surface');
+    expect(point).toHaveClass('data-[state=on]:border-accent-foreground', 'data-[state=on]:text-surface-foreground');
+    // No fill of its own when selected (hover keeps the soft accent fill), and the text stays the default colour.
+    expect(point.className).not.toMatch(/data-\[state=on\]:bg-|data-\[state=on\]:text-accent/);
   });
 });
 
