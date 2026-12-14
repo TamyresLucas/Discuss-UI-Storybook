@@ -12,11 +12,16 @@ export interface ProgressProps extends React.ComponentPropsWithoutRef<typeof Pro
   detailsStart?: React.ReactNode;
   /** Right caption below the track (e.g. "Est. 3 days remaining"). */
   detailsEnd?: React.ReactNode;
+  /**
+   * The bar runs edge to edge (e.g. across the top of a screen), so the track
+   * and the indicator have square ends instead of rounded ones.
+   */
+  flush?: boolean;
 }
 
-// Figma: Progress Bar (36). Track is `secondary`, indicator is `accent`, both full-radius, 8px tall.
+// Figma: Progress Bar (36). Track is `secondary`, indicator is `accent`, both full-radius, 8px tall; `flush` squares both ends for a bar that runs edge to edge.
 export const Progress = React.forwardRef<React.ElementRef<typeof ProgressPrimitive.Root>, ProgressProps>(
-  ({ className, value = 0, label, valueLabel, detailsStart, detailsEnd, ...props }, ref) => {
+  ({ className, value = 0, label, valueLabel, detailsStart, detailsEnd, flush = false, ...props }, ref) => {
     const hasHeader = label != null || valueLabel != null;
     const hasDetails = detailsStart != null || detailsEnd != null;
     const clamped = Math.min(100, Math.max(0, value ?? 0));
@@ -31,11 +36,11 @@ export const Progress = React.forwardRef<React.ElementRef<typeof ProgressPrimiti
         <ProgressPrimitive.Root
           ref={ref}
           value={clamped}
-          className="relative h-2 w-full overflow-hidden rounded-full bg-secondary"
+          className={cn('relative h-2 w-full overflow-hidden bg-secondary', flush ? 'rounded-none' : 'rounded-full')}
           {...props}
         >
           <ProgressPrimitive.Indicator
-            className="h-full rounded-full bg-accent transition-[width]"
+            className={cn('h-full bg-accent transition-[width]', flush ? 'rounded-none' : 'rounded-full')}
             style={{ width: `${clamped}%` }}
           />
         </ProgressPrimitive.Root>
