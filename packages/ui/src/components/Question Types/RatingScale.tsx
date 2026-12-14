@@ -18,7 +18,8 @@ export interface RatingScaleProps
 }
 
 // Figma: Question input (282:1490) › Rating scale item — equal-width 48px buttons with a 2px border. Not selected: regular weight in the
-// lighter grey. Selected: the same border, medium weight in the default text colour, on the secondary (oat) background.
+// lighter grey. Selected: like a selected QuestionOption, the accent border on the same white background (hover still shows the soft
+// accent fill), with medium weight in the default text colour.
 export const RatingScale = React.forwardRef<React.ElementRef<typeof ToggleGroupPrimitive.Root>, RatingScaleProps>(
   ({ className, max = 5, value, defaultValue, onValueChange, lowLabel, highLabel, ...props }, ref) => {
     const [internal, setInternal] = React.useState<number | undefined>(defaultValue);
@@ -45,7 +46,7 @@ export const RatingScale = React.forwardRef<React.ElementRef<typeof ToggleGroupP
               className={cn(
                 'flex h-12 min-w-0 flex-1 items-center justify-center rounded-sm border-2 border-border bg-surface text-body-base text-secondary-muted-foreground transition-colors',
                 'hover:bg-accent-soft',
-                'data-[state=on]:bg-secondary data-[state=on]:text-ui-label-large data-[state=on]:text-surface-foreground',
+                'data-[state=on]:border-accent-foreground data-[state=on]:text-ui-label-large data-[state=on]:text-surface-foreground',
               )}
             >
               {n}
