@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.56.1
+
+### Patch Changes
+
+- [#244](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/244) [`f41a73b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/f41a73b7daf24b5a01c71e61bf4737a52695a997) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - RatingScale: the selected point now looks like a selected QuestionOption — the accent border on the white background — instead of the grey (secondary) fill. Hover still shows the soft accent fill; text weight and colour are unchanged.
+
 ## 0.56.0
 
 ### Minor Changes
