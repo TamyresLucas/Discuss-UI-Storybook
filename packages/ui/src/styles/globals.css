@@ -236,6 +236,7 @@
   --radius-lg: var(--sys-radius-lg);
   --radius-xl: var(--sys-radius-xl);
   --radius-2xl: var(--sys-radius-2xl);
+  --radius-3xl: var(--sys-radius-3xl);
   --radius-full: var(--sys-radius-full);
 
   /* Spacing — CSS custom property names cannot contain a literal ".", so the

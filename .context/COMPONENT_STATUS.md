@@ -119,6 +119,7 @@ recorded rationale.
 | # | Component | Source | Stage |
 |---|---|---|---|
 | 48 | Dialog (Modal) | shadcn | Stable |
+| 48a | Drawer (Bottom sheet) | shadcn | Stable |
 | 49 | Popover | shadcn | Planned |
 | 50 | Dropdown Menu | shadcn | Stable |
 | 51 | Tooltip | shadcn | Stable |

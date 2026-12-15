@@ -243,6 +243,7 @@
   --sys-radius-lg: 0.75rem;
   --sys-radius-xl: 1rem;
   --sys-radius-2xl: 1.5rem;
+  --sys-radius-3xl: 2rem;
   --sys-radius-full: 9999px;
 
   /* sys.space — 4px base grid. Maps 1:1 to Tailwind spacing utilities via
