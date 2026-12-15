@@ -296,6 +296,7 @@
   "radius-lg": 12,
   "radius-xl": 16,
   "radius-2xl": 24,
+  "radius-3xl": 32,
   "radius-full": 9999,
   "radius": 8,
   "radius-xs": 4,
