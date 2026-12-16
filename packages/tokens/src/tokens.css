@@ -149,6 +149,8 @@
   --sys-color-destructive-foreground: var(--sys-color-coral-700);
   --sys-color-muted: var(--sys-color-plum-muted-200);
   --sys-color-muted-foreground: var(--sys-color-plum-muted-600);
+  /* A very light muted plum fill for a disabled or locked row (e.g. ColumnsPanel's locked column). Lighter than `muted`; never accent, so it can't read as selected. */
+  --sys-color-muted-soft: var(--sys-color-plum-muted-50);
   /* Figma foreground-secondary-muted. */
   --sys-color-secondary-muted-foreground: var(--sys-color-black-600);
   /* Figma background-accent-muted. */
@@ -498,6 +500,8 @@
   --sys-color-warning-foreground: var(--sys-color-dandelion-200);
   --sys-color-muted: var(--sys-color-plum-muted-800);
   --sys-color-muted-foreground: var(--sys-color-plum-muted-400);
+  /* Half of `muted` over the dark surface: a step lighter than the surface, as plum-muted-50 is over white. */
+  --sys-color-muted-soft: color-mix(in srgb, var(--sys-color-plum-muted-800) 50%, transparent);
 
   --sys-color-border: var(--sys-color-plum-muted-700);
   --sys-color-input: var(--sys-color-plum-muted-600);

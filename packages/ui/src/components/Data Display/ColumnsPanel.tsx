@@ -154,7 +154,7 @@ export const ColumnsPanel = React.forwardRef<HTMLElement, ColumnsPanelProps>(
                   <div
                     className={cn(
                       'flex min-h-9 min-w-0 flex-1 items-center gap-4 rounded-sm py-1 pl-1 pr-2',
-                      column.locked && 'bg-muted/50',
+                      column.locked && 'bg-muted-soft',
                     )}
                   >
                     <span className="flex size-6 shrink-0 items-center justify-center">

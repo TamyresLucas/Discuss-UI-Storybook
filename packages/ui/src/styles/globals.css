@@ -64,6 +64,7 @@
   --color-destructive-foreground: var(--sys-color-destructive-foreground);
   --color-muted: var(--sys-color-muted);
   --color-muted-foreground: var(--sys-color-muted-foreground);
+  --color-muted-soft: var(--sys-color-muted-soft);
 
   /* Structural */
   --color-border: var(--sys-color-border);
