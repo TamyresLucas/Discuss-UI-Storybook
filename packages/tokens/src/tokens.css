@@ -30,6 +30,8 @@
 
   /* sys.color — Orchid (secondary brand). Interactive accent; powers ring, accent, selected states. */
   --sys-color-orchid-50: #faf6fe;
+  /* Code-only step halfway between orchid-50 and orchid-100 (about #f6f0fe), not in Figma yet: a selected striped table row. */
+  --sys-color-orchid-75: color-mix(in srgb, var(--sys-color-orchid-50), var(--sys-color-orchid-100));
   --sys-color-orchid-100: #f2eafd;
   --sys-color-orchid-200: #e8d9fb;
   --sys-color-orchid-300: #d6bbf7;
@@ -242,8 +244,8 @@
   --sys-color-table-row-alternate: var(--sys-color-background);
   --sys-color-table-row-hover: var(--sys-color-accent-soft);
   --sys-color-table-row-selected: var(--sys-color-accent-subtle);
-  /* A selected row on an alternate stripe: the selected tint with the 5% oat the stripe adds, so the stripes still show through a selection. */
-  --sys-color-table-row-selected-alternate: color-mix(in srgb, var(--sys-color-accent-subtle), var(--sys-color-oat-500) 5%);
+  /* A selected row on an alternate stripe: one orchid step darker than selected (orchid-75), still lighter than hover (orchid-100). */
+  --sys-color-table-row-selected-alternate: var(--sys-color-orchid-75);
   --sys-color-table-row-header-selected: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
 
@@ -569,8 +571,8 @@
   --sys-color-table-row-alternate: var(--sys-color-background);
   --sys-color-table-row-hover: var(--sys-color-accent-soft);
   --sys-color-table-row-selected: var(--sys-color-accent-subtle);
-  /* A selected row on an alternate stripe: the selected tint with the 5% oat the stripe adds, so the stripes still show through a selection. */
-  --sys-color-table-row-selected-alternate: color-mix(in srgb, var(--sys-color-accent-subtle), var(--sys-color-oat-500) 5%);
+  /* A selected row on an alternate stripe: half orchid-800 over the darker alternate background, so it stays apart from selected and hover. */
+  --sys-color-table-row-selected-alternate: color-mix(in srgb, var(--sys-color-orchid-800) 50%, var(--sys-color-background));
   --sys-color-table-row-header-selected: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
 }

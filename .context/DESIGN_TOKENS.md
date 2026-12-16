@@ -185,7 +185,7 @@ under it.
 | `table-row-alternate` | `background` (oat-50) | an even row in a `striped` table |
 | `table-row-hover` | `accent-soft` (orchid-100) | the row under the pointer, selected or not |
 | `table-row-selected` | `accent-subtle` (orchid-50) | a selected row |
-| `table-row-selected-alternate` | `accent-subtle` mixed with 5% `oat-500` | a selected even row in a `striped` table |
+| `table-row-selected-alternate` | `orchid-75` | a selected even row in a `striped` table |
 | `table-row-header-selected` | `accent-soft` | the row header of a selected row |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
@@ -195,6 +195,9 @@ checkbox and, with row headers, a tinted row header. Hover wins over selected
 while the pointer is on the row. `accent-subtle` is the lightest accent tint
 (orchid-50); in Dark it is `accent-soft` mixed 50% with `surface-background`,
 so it stays a step lighter than hover there too.
+A selected stripe stays orchid, never oat mixed in: `orchid-75` is a code-only
+step halfway between orchid-50 (selected) and orchid-100 (hover). In Dark it is
+half orchid-800 over the darker `background`.
 
 ### Dark mode and Tailwind
 
