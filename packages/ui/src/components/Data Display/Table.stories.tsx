@@ -408,7 +408,8 @@ export const OatHeaders: Story = {
       <Table aria-label="Projects" headerTone="oat" striped={striped}>
         <TableHeader>
           <TableRow>
-            <TableHead checkbox>
+            {/* `divider` carries the row headers' right edge up through the header row. */}
+            <TableHead checkbox divider>
               <Checkbox
                 aria-label="Select all"
                 checked={selected.length === projects.length ? true : selected.length ? 'indeterminate' : false}

@@ -127,6 +127,20 @@ describe('Table', () => {
   it('keeps column headers as scope="col"', () => {
     render(<Example />);
     expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('scope', 'col');
+    expect(screen.getByRole('columnheader', { name: 'Name' })).not.toHaveClass('border-r');
+  });
+
+  it('draws the right divider on a column header with divider', () => {
+    render(
+      <Table aria-label="Projects">
+        <TableHeader>
+          <TableRow>
+            <TableHead divider>Row</TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>,
+    );
+    expect(screen.getByRole('columnheader', { name: 'Row' })).toHaveClass('border-r', 'border-border');
   });
 
   it('has no accessibility violations', async () => {

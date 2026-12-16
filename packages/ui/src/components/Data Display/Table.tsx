@@ -146,6 +146,11 @@ export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCel
    * fill with 5% `accent-soft-foreground`) when its row is selected, the row's hover colour, and the selected row's accent edge.
    */
   scope?: 'col' | 'row';
+  /**
+   * Draws the divider on the header's right edge. Row headers (`scope="row"`) always have it; set it on the column header above
+   * them so the line runs the full height of the table.
+   */
+  divider?: boolean;
   /** Render the label as a sort button. Provide `sort` and `onSort`. */
   sortable?: boolean;
   sort?: 'none' | 'asc' | 'desc';
@@ -160,7 +165,7 @@ const ariaSort = { none: 'none', asc: 'ascending', desc: 'descending' } as const
 
 // Figma: Table Header Row (28) › Table Header Cell — 40px, `ui/label` text; sortable cells show a caret.
 export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
-  ({ className, align = 'left', sortable, sort = 'none', onSort, checkbox, resizer, scope = 'col', children, ...props }, ref) => {
+  ({ className, align = 'left', sortable, sort = 'none', onSort, checkbox, resizer, scope = 'col', divider, children, ...props }, ref) => {
     const caret =
       sort === 'asc' ? <CaretUp size={16} aria-hidden className="shrink-0" /> : <CaretDown size={16} aria-hidden className="shrink-0" />;
     return (
@@ -172,10 +177,10 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           // The header is at least as tall as a row (h-11, 44px), so a header with a 16px label line matches a cell's 20px line plus padding.
           'h-11 border-b border-border text-ui-label whitespace-nowrap',
           'group-data-[header-tone=oat]/table:bg-table-header',
+          (divider || scope === 'row') && 'border-r border-border',
           scope === 'row' && [
-            // A row header sits in a body row: a cell's padding, a divider on its right to set it apart from the data, and the row's hover
-            // and selected states over the oat.
-            'py-1.5 border-r border-border',
+            // A row header sits in a body row: a cell's padding, and the row's hover and selected states over the oat.
+            'py-1.5',
             'group-data-[state=selected]/row:bg-table-row-header-selected',
             'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
             'group-hover/row:bg-table-row-hover',
