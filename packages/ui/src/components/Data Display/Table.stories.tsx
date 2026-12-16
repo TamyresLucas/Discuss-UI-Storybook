@@ -430,7 +430,9 @@ export const OatHeaders: Story = {
               </TableHead>
               <TableCell>{row.name}</TableCell>
               <TableCell muted>{row.role}</TableCell>
-              <TableCell>{row.status}</TableCell>
+              <TableCell>
+                <Tag variant={statusVariant[row.status as keyof typeof statusVariant]}>{row.status}</Tag>
+              </TableCell>
               <TableCell align="right">{row.amount}</TableCell>
             </TableRow>
           ))}
