@@ -187,7 +187,7 @@ under it.
 | `table-row-selected` | `orchid-50` | a selected row |
 | `table-row-selected-alternate` | `accent-soft` (orchid-100) | a selected even row in a `striped` table |
 | `table-row-header-selected` | `table-row-selected` + 5% `black-950` | the row header of a selected row |
-| `table-row-header-selected-alternate` | `accent-muted` (orchid-300) | the row header of a selected even row in a `striped` table |
+| `table-row-header-selected-alternate` | `table-row-selected-alternate` + 10% `black-950` | the row header of a selected even row in a `striped` table |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
 Selected must never be confused with hover, so they use different families:
@@ -197,8 +197,7 @@ selected row also carries the accent edge and the ticked checkbox; its row
 header takes the selected fill with the 5% dark overlay, a step darker than
 the row, as the oat header is. Hover wins over selected while the pointer is on
 the row. In Dark, selected is half orchid-800 over the surface and a selected stripe
-`accent-soft` (orchid-800); hover is orchid-700; a selected stripe's row header
-is `accent-muted` (orchid-600).
+`accent-soft` (orchid-800); hover is orchid-700.
 
 ### Dark mode and Tailwind
 
