@@ -141,8 +141,8 @@ export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCel
   align?: Align;
   /**
    * `col` (default) heads a column, in `TableHeader`. `row` heads a row: put it first in a `TableRow` in the body (e.g. the row's number or
-   * name). A row header takes the oat background with `headerTone="oat"` (kept when its row is selected), the
-   * row's hover colour, and the selected row's accent edge.
+   * name). A row header takes the oat background with `headerTone="oat"`, `table-row-header-selected` (the selected
+   * fill with a 5% dark overlay) when its row is selected, the row's hover colour, and the selected row's accent edge.
    */
   scope?: 'col' | 'row';
   /** Render the label as a sort button. Provide `sort` and `onSort`. */
@@ -174,7 +174,12 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           scope === 'row' && [
             // A row header sits in a body row: a cell's padding, and the row's hover and selected states over the oat.
             'py-1.5',
+            'group-data-[state=selected]/row:bg-table-row-header-selected',
+            'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
             'group-hover/row:bg-table-row-hover',
+            // Hover wins over selected: each selected rule has a hover rule just as specific.
+            'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
+            'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
             'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
           ],
           checkbox ? 'w-13 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',

@@ -109,8 +109,12 @@ describe('Table', () => {
     );
     const header = screen.getByRole('rowheader', { name: '1' });
     expect(header).toHaveAttribute('scope', 'row');
-    expect(header).toHaveClass('group-data-[header-tone=oat]/table:bg-table-header');
-    expect(header.className).not.toMatch(/state=selected\]\/row:bg-/);
+    expect(header).toHaveClass(
+      'group-data-[header-tone=oat]/table:bg-table-header',
+      'group-data-[state=selected]/row:bg-table-row-header-selected',
+      'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
+      'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
+    );
   });
 
   it('keeps column headers as scope="col"', () => {
