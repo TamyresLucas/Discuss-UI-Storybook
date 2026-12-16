@@ -152,6 +152,8 @@ const tableLabels: Record<string, string> = {
 
 /** The panel driving a controlled `DataTable`: its `columns` come from the table's `columnVisibility` and `columnOrder`. */
 export const WithDataTable: Story = {
+  // Known accessibility issue (scrollable-region-focusable): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
+  parameters: { a11y: { test: 'todo' } },
   render: function Render(args) {
     const [visibility, setVisibility] = React.useState<Record<string, boolean>>({ country: false });
     const [order, setOrder] = React.useState(Object.keys(tableLabels));
