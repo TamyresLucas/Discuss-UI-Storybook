@@ -137,20 +137,27 @@ function ProjectsTable() {
 interface RowExampleProps extends Pick<TableRowProps, 'selected' | 'className'> {
   withCheckbox?: boolean;
   striped?: boolean;
+  /** Makes the checkbox cell the row header (`TableHead scope="row" checkbox`), on the oat header tone. Needs `withCheckbox`. */
+  rowHeader?: boolean;
 }
 
-function RowExample({ withCheckbox, striped, selected, className }: RowExampleProps) {
+function RowExample({ withCheckbox, striped, rowHeader, selected, className }: RowExampleProps) {
   return (
-    <Table aria-label="Row example" className="w-240" striped={striped}>
+    <Table aria-label="Row example" className="w-240" striped={striped} headerTone={rowHeader ? 'oat' : 'default'}>
       <TableBody>
         {/* Striping targets even rows, so a throwaway first row keeps the example row striped. */}
         {striped && <TableRow aria-hidden="true" className="h-0 border-0" />}
         <TableRow selected={selected} className={className}>
-          {withCheckbox && (
-            <TableCell checkbox>
-              <Checkbox aria-label="Select row" defaultChecked={selected} />
-            </TableCell>
-          )}
+          {withCheckbox &&
+            (rowHeader ? (
+              <TableHead scope="row" checkbox>
+                <Checkbox aria-label="Select row" defaultChecked={selected} />
+              </TableHead>
+            ) : (
+              <TableCell checkbox>
+                <Checkbox aria-label="Select row" defaultChecked={selected} />
+              </TableCell>
+            ))}
           <TableCell>Cell value</TableCell>
           <TableCell>Cell value</TableCell>
           <TableCell muted>Secondary</TableCell>
@@ -361,23 +368,86 @@ export const Default: Story = {
   },
 };
 
-/** A row with default, hover (`accent-soft`), selected (accent left edge) and striped states. Figma: Table Row (29). */
+/**
+ * Every row state, each a `table-*` token. Selected is `table-row-selected` (orchid-50; `table-row-selected-alternate`, accent-soft on a
+ * stripe) and hover is orchid (`table-row-hover`), so they never read alike. A selected row also has the accent edge, the ticked checkbox
+ * Hover wins over selected. Figma: Table Row (29).
+ */
 export const RowStates: Story = {
   render: () => (
     <VariantGrid
       args={{} as RowExampleProps}
       direction="column"
       variants={[
-        { name: 'Default', args: {} },
-        { name: 'Hover', args: { className: 'bg-accent-soft' } },
-        { name: 'Selected', args: { selected: true } },
-        { name: 'With checkbox', args: { withCheckbox: true } },
-        { name: 'With checkbox, selected', args: { withCheckbox: true, selected: true } },
-        { name: 'Striped', args: { striped: true, withCheckbox: true } },
+        { name: 'Default', args: { withCheckbox: true } },
+        { name: 'Hover', args: { withCheckbox: true, className: 'bg-table-row-hover' } },
+        { name: 'Selected', args: { withCheckbox: true, selected: true } },
+        { name: 'Selected, hover', args: { withCheckbox: true, selected: true, className: 'data-[state=selected]:bg-table-row-hover' } },
+        { name: 'Striped (alternate)', args: { striped: true, withCheckbox: true } },
+        { name: 'Striped, selected', args: { striped: true, withCheckbox: true, selected: true } },
+        { name: 'Row header (oat)', args: { rowHeader: true, withCheckbox: true } },
+        { name: 'Row header (oat), selected', args: { rowHeader: true, withCheckbox: true, selected: true } },
+        { name: 'Without checkbox, selected', args: { selected: true } },
       ]}
       render={(a) => <RowExample {...a} />}
     />
   ),
+};
+
+/**
+ * `headerTone="oat"` gives the column header row and every row header (`TableHead scope="row"`) the oat `table-header` background,
+ * setting the headers apart from the data. A selected row's header takes `table-row-header-selected`: its row's colour with `accent-soft-foreground` mixed in (5%). Figma: Respondents table.
+ */
+export const OatHeaders: Story = {
+  args: { striped: false },
+  argTypes: { striped: { control: 'boolean' } },
+  render: function Render({ striped }) {
+    const [selected, setSelected] = React.useState<number[]>([3]);
+    const toggle = (id: number) => setSelected((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]));
+    return (
+      <Table aria-label="Projects" headerTone="oat" striped={striped}>
+        <TableHeader>
+          <TableRow>
+            {/* `divider` carries the row headers' right edge up through the header row. */}
+            <TableHead checkbox divider>
+              <Checkbox
+                aria-label="Select all"
+                checked={selected.length === projects.length ? true : selected.length ? 'indeterminate' : false}
+                onCheckedChange={(checked) => setSelected(checked === true ? projects.map((p) => p.id) : [])}
+              />
+            </TableHead>
+            <TableHead>Project</TableHead>
+            <TableHead>Role</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead align="right">Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {projects.map((row) => (
+            <TableRow key={row.id} selected={selected.includes(row.id)}>
+              {/* The checkbox column holds the row headers. */}
+              <TableHead scope="row" checkbox>
+                <Checkbox aria-label={`Select ${row.name}`} checked={selected.includes(row.id)} onCheckedChange={() => toggle(row.id)} />
+              </TableHead>
+              <TableCell>{row.name}</TableCell>
+              <TableCell muted>{row.role}</TableCell>
+              <TableCell>
+                <Tag variant={statusVariant[row.status as keyof typeof statusVariant]}>{row.status}</Tag>
+              </TableCell>
+              <TableCell align="right">{row.amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const first = canvas.getByRole('checkbox', { name: `Select ${projects[0]?.name}` });
+    await userEvent.click(first);
+    await expect(first.closest('tr')).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getAllByRole('rowheader')).toHaveLength(projects.length);
+  },
 };
 
 /** The header row: plain, with a select-all checkbox, and sortable columns with `aria-sort`. Figma: Table Header Row (28). */

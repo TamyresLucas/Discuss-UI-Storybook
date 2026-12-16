@@ -33,7 +33,7 @@ names follow shadcn's `X`/`X-foreground` convention exactly (`background`,
 `foreground`, `primary`, `secondary`, `muted`, `accent`, `destructive`,
 `border`, `input`, `ring`, `card`, `popover`), plus this system's own
 extensions (`success`/`warning`/`info`, the `X-soft`/`X-soft-foreground`/
-`X-soft-border` triplets, `chart-1..5`, `sidebar-*`) — see
+`X-soft-border` triplets, `chart-1..5`, `sidebar-*`, `table-*`) — see
 [design.md](../design.md) for what each one means and when to reach for it.
 
 **`comp.*`** (component layer) — aliases scoped to one component family, for
@@ -171,6 +171,34 @@ the `secondary` (oat-100) selected fill.
 **Ask design to create matching Figma variables** so these can join the drift
 check.
 
+### Table backgrounds
+
+`--sys-color-table-*` holds every background of `Table` and `DataTable`, so a
+row state is never picked ad hoc. Each is opaque, because a pinned (sticky)
+cell takes its row's background (`bg-inherit`) and must cover what scrolls
+under it.
+
+| Token | Light | Used for |
+| --- | --- | --- |
+| `table-header` | `secondary` (oat-100) | column header row and row headers (`TableHead scope="row"`) with `headerTone="oat"` |
+| `table-row` | `surface-background` (white) | a row |
+| `table-row-alternate` | `background` (oat-50) | an even row in a `striped` table |
+| `table-row-hover` | `orchid-200` | the row under the pointer, selected or not |
+| `table-row-selected` | `orchid-50` | a selected row |
+| `table-row-selected-alternate` | `accent-soft` (orchid-100) | a selected even row in a `striped` table |
+| `table-row-header-selected` | `table-row-selected` + 5% `accent-soft-foreground` | the row header of a selected row |
+| `table-row-header-selected-alternate` | `table-row-selected-alternate` + 5% `accent-soft-foreground` | the row header of a selected even row in a `striped` table |
+| `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
+
+Selected must never be confused with hover, so they use different families:
+selected is orchid-50 on a white row and `accent-soft` (orchid-100) on an
+oat-50 stripe, and hover is orchid-200, darker than both. A
+selected row also carries the accent edge and the ticked checkbox; its row
+header takes its row's fill with `accent-soft-foreground` mixed in (5%, on
+a stripe too), a step past the row, as the oat header is. Hover wins over selected while the pointer is on
+the row. In Dark, selected is half orchid-800 over the surface and a selected stripe
+`accent-soft` (orchid-800); hover is orchid-700.
+
 ### Dark mode and Tailwind
 
 `packages/ui/src/styles/globals.css` uses `@theme inline`. Without `inline`,
@@ -186,6 +214,9 @@ changing token must be redefined inside the `[data-theme='dark']` block.
 - The primary Tag uses the primitive `plum/500` for text: 2.63:1 in Dark. It
   needs a semantic token in Figma; build it with that token.
 - The 3/5/10% overlays have no Figma variables (see above).
+- The `table-*` tokens have no Figma variables yet; the Figma Respondents
+  table uses orchid-50 for selected rows, where code uses orchid-50, and accent-soft on a stripe. Ask design to add
+  them so they join the drift check.
 
 **Still placeholder:** `sys-motion-*` (duration/easing) — Figma has no motion
 variables yet; see [DECISIONS.md](./DECISIONS.md#motion-tokens-stay-placeholders-until-figma-defines-them).

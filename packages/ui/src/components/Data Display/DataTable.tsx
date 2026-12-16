@@ -363,7 +363,8 @@ function pinning<TData extends RowData>(column: Column<typeof features, TData>, 
   const className = side
     ? cn(
         header ? 'z-30' : 'z-10',
-        'bg-surface',
+        // A pinned body cell inherits its row's background (hover, selected, stripe); a pinned header keeps the header's own.
+        header ? 'bg-surface group-data-[header-tone=oat]/table:bg-table-header' : 'bg-inherit',
         // The edge line is a 1px pseudo-element, not a border: in a border-collapse table a cell's border is drawn at the column's place in
         // the grid, not where a sticky cell sticks, so an end-pinned column's left border was off-screen and a start-pinned one's scrolled away.
         side === 'start' && column.getIsLastColumn('start') && 'after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border',
@@ -1053,7 +1054,7 @@ function DataTableInner<TData extends RowData>(
         className={cn(
           pin.className,
           cellDensity,
-          sticky && !column.getIsPinned() && 'sticky top-0 z-20 bg-surface',
+          sticky && !column.getIsPinned() && 'sticky top-0 z-20 bg-surface group-data-[header-tone=oat]/table:bg-table-header',
           sticky && column.getIsPinned() && 'top-0',
           // The header's bottom line is drawn inside the cell, so it stays under the sticky header while the rows scroll.
           sticky && 'border-b-0 line-b',
@@ -1083,7 +1084,7 @@ function DataTableInner<TData extends RowData>(
     );
   };
 
-  const stickyLeading = cn(cellDensity, sticky && 'sticky top-0 z-20 bg-surface border-b-0 line-b');
+  const stickyLeading = cn(cellDensity, sticky && 'sticky top-0 z-20 bg-surface group-data-[header-tone=oat]/table:bg-table-header border-b-0 line-b');
   const leadingHeaderCells = (rowSpan: number) => (
     <>
       {enableRowSelection && (
@@ -1218,7 +1219,7 @@ function DataTableInner<TData extends RowData>(
                   <TableHead
                     key={column.id}
                     style={pin.style}
-                    className={cn('h-auto py-2 font-normal', pin.className, sticky && !column.getIsPinned() && 'bg-surface', groupEdgeClass(column))}
+                    className={cn('h-auto py-2 font-normal', pin.className, sticky && !column.getIsPinned() && 'bg-surface group-data-[header-tone=oat]/table:bg-table-header', groupEdgeClass(column))}
                   >
                     {column.getCanFilter() ? <ColumnFilter column={column} /> : null}
                   </TableHead>

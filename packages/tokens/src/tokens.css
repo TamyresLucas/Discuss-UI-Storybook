@@ -234,6 +234,24 @@
   --sys-color-sidebar-border: var(--sys-color-plum-muted-200);
   --sys-color-sidebar-ring: var(--sys-color-orchid-500);
 
+  /* sys.color.table — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
+     Selected is orchid-50 (accent-soft on a stripe) and hover is orchid-200; a selected row also carries the accent left edge
+     and a ticked checkbox. Hover wins over selected while the pointer is on the row. */
+  --sys-color-table-header: var(--sys-color-secondary);
+  --sys-color-table-row: var(--sys-color-surface-background);
+  --sys-color-table-row-alternate: var(--sys-color-background);
+  /* Hover: orchid-200, darker than every selected fill, so the row under the pointer always stands out. */
+  --sys-color-table-row-hover: var(--sys-color-orchid-200);
+  --sys-color-table-row-selected: var(--sys-color-orchid-50);
+  /* A selected row on an alternate stripe: accent-soft (orchid-100), a step past selected and short of hover. */
+  --sys-color-table-row-selected-alternate: var(--sys-color-accent-soft);
+  --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
+  /* A selected row's row header: the selected fill with 5% accent-soft-foreground over it (also 5% on a stripe, below). Opaque, so a pinned
+     header can take it. */
+  --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-accent-soft-foreground) 5%);
+  /* A selected striped row's row header: its row's colour with 5% accent-soft-foreground (orchid-900; orchid-100 in Dark) over it. */
+  --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-accent-soft-foreground) 5%);
+
   /* sys.radius — base --radius = 8px (0.5rem). radius-sm is a brand override
      at 6px (shadcn derives 4px) for a softer brand feel. */
   --sys-radius-none: 0px;
@@ -547,4 +565,23 @@
   --sys-color-sidebar-muted: var(--sys-color-muted);
   --sys-color-sidebar-muted-foreground: var(--sys-color-muted-foreground);
   --sys-color-sidebar-border: var(--sys-color-border);
+
+  /* sys.color.table, redefined so the aliases resolve in this scope — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
+     Selected is orchid-50 (accent-soft on a stripe) and hover is orchid-200; a selected row also carries the accent left edge
+     and a ticked checkbox. Hover wins over selected while the pointer is on the row. */
+  --sys-color-table-header: var(--sys-color-secondary);
+  --sys-color-table-row: var(--sys-color-surface-background);
+  --sys-color-table-row-alternate: var(--sys-color-background);
+  /* Hover: orchid-700, past every selected fill, as orchid-200 is in light mode. */
+  --sys-color-table-row-hover: var(--sys-color-orchid-700);
+  /* Half of hover (orchid-800) over the surface: lighter than hover, as orchid-50 is next to orchid-100 in light mode. */
+  --sys-color-table-row-selected: color-mix(in srgb, var(--sys-color-orchid-800) 50%, var(--sys-color-surface-background));
+  /* A selected row on an alternate stripe: accent-soft (orchid-800), short of hover (orchid-700). */
+  --sys-color-table-row-selected-alternate: var(--sys-color-accent-soft);
+  --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
+  /* A selected row's row header: the selected fill with 5% accent-soft-foreground over it (also 5% on a stripe, below). Opaque, so a pinned
+     header can take it. */
+  --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-accent-soft-foreground) 5%);
+  /* A selected striped row's row header: its row's colour with 5% accent-soft-foreground (orchid-900; orchid-100 in Dark) over it. */
+  --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-accent-soft-foreground) 5%);
 }

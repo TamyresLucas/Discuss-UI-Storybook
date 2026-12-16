@@ -134,6 +134,15 @@
   --color-sidebar-muted-foreground: var(--sys-color-sidebar-muted-foreground);
   --color-sidebar-border: var(--sys-color-sidebar-border);
   --color-sidebar-ring: var(--sys-color-sidebar-ring);
+  --color-table-header: var(--sys-color-table-header);
+  --color-table-row: var(--sys-color-table-row);
+  --color-table-row-alternate: var(--sys-color-table-row-alternate);
+  --color-table-row-hover: var(--sys-color-table-row-hover);
+  --color-table-row-selected: var(--sys-color-table-row-selected);
+  --color-table-row-selected-alternate: var(--sys-color-table-row-selected-alternate);
+  --color-table-row-selected-edge: var(--sys-color-table-row-selected-edge);
+  --color-table-row-header-selected: var(--sys-color-table-row-header-selected);
+  --color-table-row-header-selected-alternate: var(--sys-color-table-row-header-selected-alternate);
 
   /* Primitive scales — exposed for the rare case a component legitimately
      needs a raw step (e.g. a chart needing more than 5 series colors), not

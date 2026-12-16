@@ -7,6 +7,11 @@ import { cn } from '../../lib/utils';
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
   /** Alternate row backgrounds (Figma: Stripe = Yes). */
   striped?: boolean;
+  /**
+   * `oat` gives the column header row and every row header (`TableHead scope="row"`) the oat `table-header` background, to set the
+   * headers apart from the data (Figma: Respondents table). `default` leaves them on the surface.
+   */
+  headerTone?: 'default' | 'oat';
   /** Class names for the scroll area around the `<table>`, e.g. `max-h-96` to scroll the rows. */
   containerClassName?: string;
   /** Ref to the element that scrolls the `<table>`, e.g. for virtualization or infinite scrolling. */
@@ -20,7 +25,7 @@ const thumb = 'relative flex-1 rounded-full bg-border hover:bg-input-muted';
 // Scrolling uses Radix ScrollArea, so the vertical scrollbar can start below the header (its `top` is the header's measured height, a
 // data value like a column width) and the rows scroll under a sticky header without the bar running past it.
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, containerClassName, containerRef, striped, children, ...props }, ref) => {
+  ({ className, containerClassName, containerRef, striped, headerTone = 'default', children, ...props }, ref) => {
     const tableRef = React.useRef<HTMLTableElement | null>(null);
     const viewportRef = React.useRef<HTMLDivElement | null>(null);
     React.useImperativeHandle(ref, () => tableRef.current as HTMLTableElement, []);
@@ -56,7 +61,9 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
         >
           <table
             ref={tableRef}
+            data-slot="table"
             data-striped={striped ? '' : undefined}
+            data-header-tone={headerTone === 'oat' ? 'oat' : undefined}
             className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}
             {...props}
           >
@@ -101,11 +108,14 @@ export const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAtt
 TableBody.displayName = 'TableBody';
 
 export interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
-  /** Highlights the row and marks it with the accent edge (Figma: State = Selected). */
+  /** Fills the row with `table-row-selected` and marks it with the accent edge (Figma: State = Selected). */
   selected?: boolean;
 }
 
-// Figma: Table Row (29) — Default / Hover (`accent-soft`) / Selected (accent left edge on the first cell).
+// Figma: Table Row (29) — Default / Hover / Selected. Every state is a `table-*` token and opaque, so sticky cells can inherit it.
+// Selected is orchid-50 (accent-soft on a stripe) and hover is orchid-200, so they never read alike. A selected row also has the accent edge,
+// on the first cell, and a ticked checkbox.
+// Hover wins over selected while the pointer is on the row, so hover always looks the same.
 export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
   ({ className, selected, ...props }, ref) => (
     <tr
@@ -113,8 +123,11 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
       data-state={selected ? 'selected' : undefined}
       aria-selected={selected || undefined}
       className={cn(
-        'group/row border-b border-border transition-colors last:border-b-0',
-        'group-data-[striped]/table:even:bg-background hover:bg-accent-soft group-data-[striped]/table:even:hover:bg-accent-soft',
+        'group/row border-b border-border bg-table-row transition-colors last:border-b-0',
+        'group-data-[striped]/table:even:bg-table-row-alternate',
+        'data-[state=selected]:bg-table-row-selected group-data-[striped]/table:even:data-[state=selected]:bg-table-row-selected-alternate',
+        'hover:bg-table-row-hover group-data-[striped]/table:even:hover:bg-table-row-hover',
+        'data-[state=selected]:hover:bg-table-row-hover group-data-[striped]/table:even:data-[state=selected]:hover:bg-table-row-hover',
         className,
       )}
       {...props}
@@ -127,6 +140,17 @@ type Align = 'left' | 'right';
 
 export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCellElement>, 'align'> {
   align?: Align;
+  /**
+   * `col` (default) heads a column, in `TableHeader`. `row` heads a row: put it first in a `TableRow` in the body (e.g. the row's number or
+   * name). A row header takes the oat background with `headerTone="oat"`, `table-row-header-selected` (the selected
+   * fill with 5% `accent-soft-foreground`) when its row is selected, the row's hover colour, and the selected row's accent edge.
+   */
+  scope?: 'col' | 'row';
+  /**
+   * Draws the divider on the header's right edge. Row headers (`scope="row"`) always have it; set it on the column header above
+   * them so the line runs the full height of the table.
+   */
+  divider?: boolean;
   /** Render the label as a sort button. Provide `sort` and `onSort`. */
   sortable?: boolean;
   sort?: 'none' | 'asc' | 'desc';
@@ -141,18 +165,33 @@ const ariaSort = { none: 'none', asc: 'ascending', desc: 'descending' } as const
 
 // Figma: Table Header Row (28) › Table Header Cell — 40px, `ui/label` text; sortable cells show a caret.
 export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
-  ({ className, align = 'left', sortable, sort = 'none', onSort, checkbox, resizer, children, ...props }, ref) => {
+  ({ className, align = 'left', sortable, sort = 'none', onSort, checkbox, resizer, scope = 'col', divider, children, ...props }, ref) => {
     const caret =
       sort === 'asc' ? <CaretUp size={16} aria-hidden className="shrink-0" /> : <CaretDown size={16} aria-hidden className="shrink-0" />;
     return (
       <th
         ref={ref}
-        scope="col"
+        scope={scope}
         aria-sort={sortable ? ariaSort[sort] : undefined}
         className={cn(
           // The header is at least as tall as a row (h-11, 44px), so a header with a 16px label line matches a cell's 20px line plus padding.
           'h-11 border-b border-border text-ui-label whitespace-nowrap',
-          checkbox ? 'w-13 px-0 text-center' : 'px-4 py-3',
+          'group-data-[header-tone=oat]/table:bg-table-header',
+          (divider || scope === 'row') && 'border-r border-border',
+          scope === 'row' && [
+            // A row header sits in a body row: a cell's padding, and the row's hover and selected states over the oat.
+            'py-1.5',
+            'group-data-[state=selected]/row:bg-table-row-header-selected',
+            'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
+            'group-hover/row:bg-table-row-hover',
+            // ...and over the oat header tone, which is just as specific as plain hover.
+            'group-data-[header-tone=oat]/table:group-hover/row:bg-table-row-hover',
+            // Hover wins over selected: each selected rule has a hover rule just as specific.
+            'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
+            'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
+            'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
+          ],
+          checkbox ? 'w-13 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',
           align === 'right' ? 'text-right' : 'text-left',
           resizer && 'relative',
           className,
@@ -198,7 +237,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
       ref={ref}
       className={cn(
         'h-11 text-body-small',
-        'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-input-accent',
+        'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
         checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-1.5',
         align === 'right' && 'text-right',
         muted ? 'text-secondary-muted-foreground' : 'text-surface-foreground',
