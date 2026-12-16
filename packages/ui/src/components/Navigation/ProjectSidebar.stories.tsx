@@ -189,7 +189,14 @@ export const NavItemStates: Story = {
       ]}
       render={(a) => (
         <ul className="w-54">
-          <SidebarNavItem {...a} />
+          <SidebarNavItem {...a}>
+            {a.expandable && (
+              <>
+                <SidebarNavSubItem label="Live Interviews" />
+                <SidebarNavSubItem label="AI Interviews" />
+              </>
+            )}
+          </SidebarNavItem>
         </ul>
       )}
     />

@@ -109,12 +109,13 @@ export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItem
       <CollapsiblePrimitive.Root asChild open={expanded} defaultOpen={defaultExpanded || hasSelectedPage} onOpenChange={onExpandedChange}>
         <li className="w-full">
           <CollapsiblePrimitive.Trigger asChild>{row}</CollapsiblePrimitive.Trigger>
-          {children != null && (
-            <CollapsiblePrimitive.Content asChild>
-              {/* Figma "Submenu": a bordered list whose line sits under the row's icon, 4px between its 32px items. */}
-              <ul className={cn('ml-4 flex flex-col gap-1 border-l border-border pl-2', floating ? 'mt-1' : 'mt-2')}>{children}</ul>
-            </CollapsiblePrimitive.Content>
-          )}
+          {/* Always rendered so the row's aria-controls points at it; hidden while the group has no pages. */}
+          <CollapsiblePrimitive.Content asChild>
+            {/* Figma "Submenu": a bordered list whose line sits under the row's icon, 4px between its 32px items. */}
+            <ul className={cn('ml-4 flex flex-col gap-1 border-l border-border pl-2', floating ? 'mt-1' : 'mt-2', React.Children.count(children) === 0 && 'hidden')}>
+              {children}
+            </ul>
+          </CollapsiblePrimitive.Content>
         </li>
       </CollapsiblePrimitive.Root>
     );

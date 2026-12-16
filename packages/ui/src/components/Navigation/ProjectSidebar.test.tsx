@@ -211,6 +211,15 @@ describe('ProjectSidebar', () => {
     expect(screen.getByRole('button', { name: 'Fielding' })).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('has no accessibility violations for an open group with no pages', async () => {
+    const { container } = render(
+      <ProjectSidebar aria-label="Project">
+        <SidebarNavItem icon={<svg />} label="Research Design" expandable expanded />
+      </ProjectSidebar>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('follows a controlled expanded and reports clicks through onExpandedChange', () => {
     const onExpandedChange = vi.fn();
     render(
