@@ -118,12 +118,14 @@ describe('DataTable', () => {
     const { container, rerender } = render(<DataTable aria-label="People" columns={sizedColumns} data={data} loading />);
     const widths = () => [...container.querySelectorAll('thead th')].map((th) => (th as HTMLElement).style.width);
     expect(container.querySelector('table')).toHaveStyle({ tableLayout: 'fixed' });
-    expect(widths()).toEqual(['240px', '80px']);
+    // The last column has no set width, so it takes any extra room; the table's width still adds up to the sizes.
+    expect(widths()).toEqual(['240px', '']);
+    expect(container.querySelector('table')?.getAttribute('style')).toContain('320px');
     const placeholders = container.querySelectorAll('tbody tr:first-child span[aria-hidden]');
     expect(placeholders[0]).not.toHaveClass('ml-auto');
     expect(placeholders[1]).toHaveClass('ml-auto');
     rerender(<DataTable aria-label="People" columns={sizedColumns} data={data} />);
-    expect(widths()).toEqual(['240px', '80px']);
+    expect(widths()).toEqual(['240px', '']);
   });
 
   it('keeps the header in view by default when it loads more rows on scroll', () => {
