@@ -74,6 +74,49 @@ describe('Table', () => {
     expect(screen.getByText('Support text')).toBeInTheDocument();
   });
 
+  it('paints each row state with its table token: selected, alternate, and hover over both', () => {
+    render(<Example selected />);
+    const row = screen.getByText('Onboarding Audit').closest('tr');
+    expect(row).toHaveClass('bg-table-row', 'data-[state=selected]:bg-table-row-selected', 'group-data-[striped]/table:even:data-[state=selected]:bg-table-row-selected-alternate');
+    expect(row).toHaveClass('hover:bg-table-row-hover', 'data-[state=selected]:hover:bg-table-row-hover');
+  });
+
+  it('marks the oat header tone on the table, and leaves it off by default', () => {
+    const { rerender } = render(<Example />);
+    expect(screen.getByRole('table')).not.toHaveAttribute('data-header-tone');
+    rerender(
+      <Table aria-label="Projects" headerTone="oat">
+        <TableBody>
+          <TableRow>
+            <TableCell>x</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    expect(screen.getByRole('table')).toHaveAttribute('data-header-tone', 'oat');
+  });
+
+  it('renders a row header with scope="row" that follows the header tone and the selected row', () => {
+    render(
+      <Table aria-label="Projects" headerTone="oat">
+        <TableBody>
+          <TableRow selected>
+            <TableHead scope="row">1</TableHead>
+            <TableCell>Onboarding Audit</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    const header = screen.getByRole('rowheader', { name: '1' });
+    expect(header).toHaveAttribute('scope', 'row');
+    expect(header).toHaveClass('group-data-[header-tone=oat]/table:bg-table-header', 'group-data-[state=selected]/row:bg-table-row-header-selected');
+  });
+
+  it('keeps column headers as scope="col"', () => {
+    render(<Example />);
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('scope', 'col');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Example />);
     expect(await axe(container)).toHaveNoViolations();
