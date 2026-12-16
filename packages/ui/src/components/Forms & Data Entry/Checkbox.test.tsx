@@ -23,13 +23,21 @@ describe('Checkbox', () => {
     expect(checkbox).toBeChecked();
   });
 
-  it('fills a checked or indeterminate box with the accent foreground, not the lighter ring', () => {
+  it('fills a checked or indeterminate box with the accent, and with the accent foreground inside a table', () => {
     render(<Checkbox aria-label="On" defaultChecked />);
-    const box = screen.getByRole('checkbox', { name: 'On' });
-    expect(box.className).toContain('data-[state=checked]:bg-accent-foreground');
-    expect(box.className).toContain('data-[state=checked]:border-accent-foreground');
-    expect(box.className).toContain('data-[state=indeterminate]:bg-accent-foreground');
-    expect(box.className).not.toMatch(/\bbg-ring\b|\bborder-ring\b/);
+    const classes = screen.getByRole('checkbox', { name: 'On' }).className.split(' ');
+    expect(classes).toEqual(
+      expect.arrayContaining([
+        'data-[state=checked]:bg-accent',
+        'data-[state=checked]:border-accent',
+        'data-[state=indeterminate]:bg-accent',
+        'in-data-[slot=table]:data-[state=checked]:bg-accent-foreground',
+        'in-data-[slot=table]:data-[state=checked]:border-accent-foreground',
+        'in-data-[slot=table]:data-[state=indeterminate]:bg-accent-foreground',
+      ]),
+    );
+    expect(classes).not.toContain('data-[state=checked]:bg-accent-foreground');
+    expect(classes.join(' ')).not.toMatch(/\bbg-ring\b|\bborder-ring\b/);
   });
 
   it('does not toggle when disabled', async () => {

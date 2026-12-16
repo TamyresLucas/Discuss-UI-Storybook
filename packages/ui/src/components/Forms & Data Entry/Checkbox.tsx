@@ -7,7 +7,7 @@ import { Label } from './Label';
 
 export type CheckboxProps = React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>;
 
-// Figma: Checkbox (21) — 1.5px muted border at rest; accent fill when checked or indeterminate.
+// Figma: Checkbox (21) — muted border at rest; accent fill when checked or indeterminate (accent foreground inside a table).
 export const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
   ({ className, ...props }, ref) => (
     <CheckboxPrimitive.Root
@@ -15,9 +15,12 @@ export const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimiti
       className={cn(
         'peer inline-flex size-4 shrink-0 items-center justify-center rounded-xxs border-2 border-input bg-surface transition-colors',
         'disabled:cursor-not-allowed disabled:opacity-50',
-        // Selected controls use the accent foreground, the same colour as the other accent icons and text (they used the lighter `ring` before).
-        'data-[state=checked]:border-accent-foreground data-[state=checked]:bg-accent-foreground data-[state=checked]:text-label',
-        'data-[state=indeterminate]:border-accent-foreground data-[state=indeterminate]:bg-accent-foreground data-[state=indeterminate]:text-label',
+        // Checked or indeterminate: the accent fill across the app. Inside a Table (`data-slot="table"`) the darker accent foreground,
+        // so a ticked row stands out against the light plum selected-row fill.
+        'data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-label',
+        'data-[state=indeterminate]:border-accent data-[state=indeterminate]:bg-accent data-[state=indeterminate]:text-label',
+        'in-data-[slot=table]:data-[state=checked]:border-accent-foreground in-data-[slot=table]:data-[state=checked]:bg-accent-foreground',
+        'in-data-[slot=table]:data-[state=indeterminate]:border-accent-foreground in-data-[slot=table]:data-[state=indeterminate]:bg-accent-foreground',
         className,
       )}
       {...props}
