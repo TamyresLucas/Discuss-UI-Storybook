@@ -109,7 +109,8 @@ describe('Table', () => {
     );
     const header = screen.getByRole('rowheader', { name: '1' });
     expect(header).toHaveAttribute('scope', 'row');
-    expect(header).toHaveClass('group-data-[header-tone=oat]/table:bg-table-header', 'group-data-[state=selected]/row:bg-table-row-header-selected');
+    expect(header).toHaveClass('group-data-[header-tone=oat]/table:bg-table-header');
+    expect(header.className).not.toMatch(/state=selected\]\/row:bg-/);
   });
 
   it('keeps column headers as scope="col"', () => {

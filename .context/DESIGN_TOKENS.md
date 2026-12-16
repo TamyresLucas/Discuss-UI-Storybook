@@ -186,14 +186,13 @@ under it.
 | `table-row-hover` | `accent-soft` (orchid-100) | the row under the pointer, selected or not |
 | `table-row-selected` | `oat-100` | a selected row |
 | `table-row-selected-alternate` | `oat-200` | a selected even row in a `striped` table |
-| `table-row-header-selected` | `accent-soft` | the row header of a selected row |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
 Selected must never be confused with hover, so they use different families:
 selected is oat, one step darker than the row it sits on (oat-100 on a white
 row, oat-200 on an oat-50 stripe), and hover is orchid (`accent-soft`). A
-selected row also carries the accent edge, the ticked checkbox and, with row
-headers, a tinted row header. Hover wins over selected while the pointer is on
+selected row also carries the accent edge and the ticked checkbox; a row
+header keeps its oat when its row is selected. Hover wins over selected while the pointer is on
 the row. In Dark, selected is `plum-muted-800` and a selected stripe
 `plum-muted-700`.
 

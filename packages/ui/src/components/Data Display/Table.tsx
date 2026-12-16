@@ -113,7 +113,7 @@ export interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement>
 
 // Figma: Table Row (29) — Default / Hover / Selected. Every state is a `table-*` token and opaque, so sticky cells can inherit it.
 // Selected is oat (oat-100, oat-200 on a stripe) and hover is orchid, so they never read alike. A selected row also has the accent edge,
-// a ticked checkbox and a tinted row header.
+// on the first cell, and a ticked checkbox.
 // Hover wins over selected while the pointer is on the row, so hover always looks the same.
 export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
   ({ className, selected, ...props }, ref) => (
@@ -141,8 +141,8 @@ export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCel
   align?: Align;
   /**
    * `col` (default) heads a column, in `TableHeader`. `row` heads a row: put it first in a `TableRow` in the body (e.g. the row's number or
-   * name). A row header takes the oat background with `headerTone="oat"`, `table-row-header-selected` when its row is selected, and the
-   * selected row's accent edge.
+   * name). A row header takes the oat background with `headerTone="oat"` (kept when its row is selected), the
+   * row's hover colour, and the selected row's accent edge.
    */
   scope?: 'col' | 'row';
   /** Render the label as a sort button. Provide `sort` and `onSort`. */
@@ -174,7 +174,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           scope === 'row' && [
             // A row header sits in a body row: a cell's padding, and the row's hover and selected states over the oat.
             'py-1.5',
-            'group-hover/row:bg-table-row-hover group-data-[state=selected]/row:bg-table-row-header-selected',
+            'group-hover/row:bg-table-row-hover',
             'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
           ],
           checkbox ? 'w-13 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',

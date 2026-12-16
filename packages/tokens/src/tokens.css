@@ -233,8 +233,8 @@
   --sys-color-sidebar-ring: var(--sys-color-orchid-500);
 
   /* sys.color.table — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
-     Selected is oat and hover is orchid, so the two never read alike; a selected row also carries the accent left edge, a ticked checkbox
-     and a tinted row header. Hover wins over selected while the pointer is on the row. */
+     Selected is oat and hover is orchid, so the two never read alike; a selected row also carries the accent left edge
+     and a ticked checkbox. Hover wins over selected while the pointer is on the row. */
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
   --sys-color-table-row-alternate: var(--sys-color-background);
@@ -242,7 +242,6 @@
   --sys-color-table-row-selected: var(--sys-color-oat-100);
   /* A selected row on an alternate stripe: one oat step darker than selected, so the stripes still show through a selection. */
   --sys-color-table-row-selected-alternate: var(--sys-color-oat-200);
-  --sys-color-table-row-header-selected: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
 
   /* sys.radius — base --radius = 8px (0.5rem). radius-sm is a brand override
@@ -558,8 +557,8 @@
   --sys-color-sidebar-border: var(--sys-color-border);
 
   /* sys.color.table, redefined so the aliases resolve in this scope — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
-     Selected is oat and hover is orchid, so the two never read alike; a selected row also carries the accent left edge, a ticked checkbox
-     and a tinted row header. Hover wins over selected while the pointer is on the row. */
+     Selected is oat and hover is orchid, so the two never read alike; a selected row also carries the accent left edge
+     and a ticked checkbox. Hover wins over selected while the pointer is on the row. */
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
   --sys-color-table-row-alternate: var(--sys-color-background);
@@ -567,6 +566,5 @@
   --sys-color-table-row-selected: var(--sys-color-plum-muted-800);
   /* A selected row on an alternate stripe: one muted plum step from selected, as oat-200 is in light mode. */
   --sys-color-table-row-selected-alternate: var(--sys-color-plum-muted-700);
-  --sys-color-table-row-header-selected: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
 }
