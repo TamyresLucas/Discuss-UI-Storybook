@@ -61,6 +61,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
         >
           <table
             ref={tableRef}
+            data-slot="table"
             data-striped={striped ? '' : undefined}
             data-header-tone={headerTone === 'oat' ? 'oat' : undefined}
             className={cn('group/table w-full border-collapse text-body-small text-surface-foreground', className)}

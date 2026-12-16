@@ -63,6 +63,11 @@ describe('Table', () => {
     expect(screen.getByRole('row', { name: /Onboarding Audit/ })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('marks the table with data-slot="table" so its tags can style themselves', () => {
+    render(<Example />);
+    expect(screen.getByRole('table')).toHaveAttribute('data-slot', 'table');
+  });
+
   it('flags striped tables', () => {
     render(<Example striped />);
     expect(screen.getByRole('table')).toHaveAttribute('data-striped');
