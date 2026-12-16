@@ -184,20 +184,18 @@ under it.
 | `table-row` | `surface-background` (white) | a row |
 | `table-row-alternate` | `background` (oat-50) | an even row in a `striped` table |
 | `table-row-hover` | `accent-soft` (orchid-100) | the row under the pointer, selected or not |
-| `table-row-selected` | `accent-subtle` (orchid-50) | a selected row |
-| `table-row-selected-alternate` | `orchid-75` | a selected even row in a `striped` table |
+| `table-row-selected` | `oat-100` | a selected row |
+| `table-row-selected-alternate` | `oat-200` | a selected even row in a `striped` table |
 | `table-row-header-selected` | `accent-soft` | the row header of a selected row |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
-Selected and hover are both accent tints, so they must not be confused:
-selected is the lighter one, and it also carries the accent edge, the ticked
-checkbox and, with row headers, a tinted row header. Hover wins over selected
-while the pointer is on the row. `accent-subtle` is the lightest accent tint
-(orchid-50); in Dark it is `accent-soft` mixed 50% with `surface-background`,
-so it stays a step lighter than hover there too.
-A selected stripe stays orchid, never oat mixed in: `orchid-75` is a code-only
-step halfway between orchid-50 (selected) and orchid-100 (hover). In Dark it is
-half orchid-800 over the darker `background`.
+Selected must never be confused with hover, so they use different families:
+selected is oat, one step darker than the row it sits on (oat-100 on a white
+row, oat-200 on an oat-50 stripe), and hover is orchid (`accent-soft`). A
+selected row also carries the accent edge, the ticked checkbox and, with row
+headers, a tinted row header. Hover wins over selected while the pointer is on
+the row. In Dark, selected is `plum-muted-800` and a selected stripe
+`plum-muted-700`.
 
 ### Dark mode and Tailwind
 
@@ -214,8 +212,8 @@ changing token must be redefined inside the `[data-theme='dark']` block.
 - The primary Tag uses the primitive `plum/500` for text: 2.63:1 in Dark. It
   needs a semantic token in Figma; build it with that token.
 - The 3/5/10% overlays have no Figma variables (see above).
-- `accent-subtle` and the `table-*` tokens have no Figma variables yet; the
-  Figma Respondents table uses raw orchid-50 and oat-100. Ask design to add
+- The `table-*` tokens have no Figma variables yet; the Figma Respondents
+  table uses orchid-50 for selected rows, where code uses oat. Ask design to add
   them so they join the drift check.
 
 **Still placeholder:** `sys-motion-*` (duration/easing) — Figma has no motion

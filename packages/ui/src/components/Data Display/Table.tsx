@@ -112,7 +112,8 @@ export interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement>
 }
 
 // Figma: Table Row (29) — Default / Hover / Selected. Every state is a `table-*` token and opaque, so sticky cells can inherit it.
-// Selected (accent-subtle) is lighter than hover (accent-soft) and also has the accent edge, a ticked checkbox and a tinted row header.
+// Selected is oat (oat-100, oat-200 on a stripe) and hover is orchid, so they never read alike. A selected row also has the accent edge,
+// a ticked checkbox and a tinted row header.
 // Hover wins over selected while the pointer is on the row, so hover always looks the same.
 export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
   ({ className, selected, ...props }, ref) => (
