@@ -187,7 +187,7 @@ under it.
 | `table-row-selected` | `orchid-50` | a selected row |
 | `table-row-selected-alternate` | `accent-soft` (orchid-100) | a selected even row in a `striped` table |
 | `table-row-header-selected` | `table-row-selected` + 5% `black-950` | the row header of a selected row |
-| `table-row-header-selected-alternate` | `table-row-selected-alternate` + 10% `black-950` | the row header of a selected even row in a `striped` table |
+| `table-row-header-selected-alternate` | `table-row-selected-alternate` + 10% `accent-soft-foreground` | the row header of a selected even row in a `striped` table |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
 Selected must never be confused with hover, so they use different families:

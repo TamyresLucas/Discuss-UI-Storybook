@@ -247,8 +247,8 @@
   /* A selected row's row header: the selected fill with the 5% dark overlay, as the oat header sits a step darker than its row. Opaque,
      like destructive-soft-hover, so a pinned header can take it. */
   --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-black-950) 5%);
-  /* A selected striped row's row header: its row's colour with a 10% dark overlay. */
-  --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-black-950) 10%);
+  /* A selected striped row's row header: its row's colour with 10% accent-soft-foreground (orchid-900; orchid-100 in Dark) over it. */
+  --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-accent-soft-foreground) 10%);
 
   /* sys.radius — base --radius = 8px (0.5rem). radius-sm is a brand override
      at 6px (shadcn derives 4px) for a softer brand feel. */
@@ -578,6 +578,6 @@
   /* A selected row's row header: the selected fill with the 5% dark overlay, as the oat header sits a step darker than its row. Opaque,
      like destructive-soft-hover, so a pinned header can take it. */
   --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-black-950) 5%);
-  /* A selected striped row's row header: its row's colour with a 10% dark overlay. */
-  --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-black-950) 10%);
+  /* A selected striped row's row header: its row's colour with 10% accent-soft-foreground (orchid-900; orchid-100 in Dark) over it. */
+  --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-accent-soft-foreground) 10%);
 }
