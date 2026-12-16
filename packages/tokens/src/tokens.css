@@ -233,15 +233,15 @@
   --sys-color-sidebar-ring: var(--sys-color-orchid-500);
 
   /* sys.color.table — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
-     Selected is orchid-50 (plum-100 on a stripe) and hover is orchid-100 (accent-soft); a selected row also carries the accent left edge
+     Selected is orchid-50 (accent-soft on a stripe) and hover is accent-soft (orchid-100); a selected row also carries the accent left edge
      and a ticked checkbox. Hover wins over selected while the pointer is on the row. */
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
   --sys-color-table-row-alternate: var(--sys-color-background);
   --sys-color-table-row-hover: var(--sys-color-accent-soft);
   --sys-color-table-row-selected: var(--sys-color-orchid-50);
-  /* A selected row on an alternate stripe: one plum step darker than selected, so the stripes still show through a selection. */
-  --sys-color-table-row-selected-alternate: var(--sys-color-plum-100);
+  /* A selected row on an alternate stripe: accent-soft, the same colour as hover. */
+  --sys-color-table-row-selected-alternate: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
   /* A selected row's row header: the selected fill with the 5% dark overlay, as the oat header sits a step darker than its row. Opaque,
      like destructive-soft-hover, so a pinned header can take it. */
@@ -561,7 +561,7 @@
   --sys-color-sidebar-border: var(--sys-color-border);
 
   /* sys.color.table, redefined so the aliases resolve in this scope — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
-     Selected is orchid-50 (plum-100 on a stripe) and hover is orchid-100 (accent-soft); a selected row also carries the accent left edge
+     Selected is orchid-50 (accent-soft on a stripe) and hover is accent-soft (orchid-100); a selected row also carries the accent left edge
      and a ticked checkbox. Hover wins over selected while the pointer is on the row. */
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
@@ -569,8 +569,8 @@
   --sys-color-table-row-hover: var(--sys-color-accent-soft);
   /* Half of hover (orchid-800) over the surface: lighter than hover, as orchid-50 is next to orchid-100 in light mode. */
   --sys-color-table-row-selected: color-mix(in srgb, var(--sys-color-orchid-800) 50%, var(--sys-color-surface-background));
-  /* A selected row on an alternate stripe: one plum step from selected, as plum-100 is in light mode. */
-  --sys-color-table-row-selected-alternate: var(--sys-color-plum-800);
+  /* A selected row on an alternate stripe: accent-soft, the same colour as hover. */
+  --sys-color-table-row-selected-alternate: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
   /* A selected row's row header: the selected fill with the 5% dark overlay, as the oat header sits a step darker than its row. Opaque,
      like destructive-soft-hover, so a pinned header can take it. */
