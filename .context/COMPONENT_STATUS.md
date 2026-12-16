@@ -95,6 +95,7 @@ recorded rationale.
 | 37 | Hover Card | shadcn | Planned |
 | 38 | Skeleton (block and line) | shadcn | Planned |
 | 39 | Aspect Ratio | shadcn | Planned |
+| 39a | Columns Panel | Custom | Review |
 
 ## Components / Tags & Badges
 
