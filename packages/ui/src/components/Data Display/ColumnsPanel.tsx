@@ -100,7 +100,7 @@ export const ColumnsPanel = React.forwardRef<HTMLElement, ColumnsPanelProps>(
             {title}
           </h2>
           {onClose && (
-            <Button variant="outline" size="icon-sm" aria-label="Close" onClick={onClose}>
+            <Button variant="ghost" size="icon-sm" aria-label="Close" onClick={onClose}>
               <X size={16} aria-hidden />
             </Button>
           )}
