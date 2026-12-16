@@ -177,6 +177,8 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             'group-data-[state=selected]/row:bg-table-row-header-selected',
             'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
             'group-hover/row:bg-table-row-hover',
+            // ...and over the oat header tone, which is just as specific as plain hover.
+            'group-data-[header-tone=oat]/table:group-hover/row:bg-table-row-hover',
             // Hover wins over selected: each selected rule has a hover rule just as specific.
             'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
             'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',

@@ -114,6 +114,7 @@ describe('Table', () => {
       'group-data-[state=selected]/row:bg-table-row-header-selected',
       'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
       'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
+      'group-data-[header-tone=oat]/table:group-hover/row:bg-table-row-hover',
     );
   });
 
