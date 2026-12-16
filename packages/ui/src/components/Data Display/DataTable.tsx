@@ -318,6 +318,13 @@ export interface DataTableProps<TData extends RowData>
   onRowClick?: (row: TData) => void;
   /** Content for the left side of the toolbar, e.g. filter tabs. */
   toolbar?: React.ReactNode;
+  /**
+   * `card` puts the toolbar, the table and the bottom bar in one bordered card (Figma: Respondents): the toolbar and bottom bar get
+   * padding and a divider, and the table drops its own border so its header row has square corners. `default` stacks them with gaps.
+   */
+  variant?: 'default' | 'card';
+  /** Content for the left of the bottom bar, e.g. a row count ("Respondents: 30"). Replaces the selected-rows count. */
+  footerContent?: React.ReactNode;
   /** Class names for the wrapper around the toolbar, table and pagination. */
   wrapperClassName?: string;
 }
@@ -548,6 +555,8 @@ function DataTableInner<TData extends RowData>(
     emptyState,
     onRowClick,
     toolbar,
+    variant = 'default',
+    footerContent,
     wrapperClassName,
     striped,
     containerClassName,
@@ -1110,13 +1119,14 @@ function DataTableInner<TData extends RowData>(
     </>
   );
 
+  const card = variant === 'card';
   const rowsToRender = virtualized ? virtualItems.map((item) => ({ row: bodyRows[item.index]!, index: item.index })) : null;
   const totalRows = topRows.length + bodyRows.length + bottomRows.length;
 
   return (
-    <div className={cn('flex w-full flex-col gap-2', wrapperClassName)}>
+    <div className={cn('flex w-full flex-col', card ? 'overflow-hidden rounded-lg border border-border bg-surface' : 'gap-2', wrapperClassName)}>
       {showToolbar && (
-        <div className="flex items-center justify-between gap-2">
+        <div className={cn('flex items-center justify-between gap-2', card && 'border-b border-border p-3')}>
           <div className="flex items-center gap-2">
             {enableGlobalFilter && (
               <SearchBar
@@ -1195,6 +1205,7 @@ function DataTableInner<TData extends RowData>(
 
       <Table
         ref={ref}
+        bordered={!card}
         containerRef={setScrollRef}
         containerClassName={containerClassName}
         striped={striped && !enableRowPinning}
@@ -1293,10 +1304,10 @@ function DataTableInner<TData extends RowData>(
         )}
       </Table>
 
-      {(enableRowSelection || (paginate && pageCount > 1)) && (
-        <div className="flex items-center justify-between gap-2">
+      {(footerContent != null || enableRowSelection || (paginate && pageCount > 1)) && (
+        <div className={cn('flex items-center justify-between gap-2', card && 'border-t border-border px-3 py-2')}>
           <span className="text-body-small text-secondary-muted-foreground" aria-live="polite">
-            {enableRowSelection ? `${selectedCount} of ${table.getCoreRowModel().rows.length} row(s) selected` : null}
+            {footerContent ?? (enableRowSelection ? `${selectedCount} of ${table.getCoreRowModel().rows.length} row(s) selected` : null)}
           </span>
           {paginate && pageCount > 1 && (
             <Pagination

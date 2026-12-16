@@ -12,6 +12,11 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
    * headers apart from the data (Figma: Respondents table). `default` leaves them on the surface.
    */
   headerTone?: 'default' | 'oat';
+  /**
+   * Draws the table's own rounded border (default). Turn it off when the table sits inside a card that already has one, e.g. under a
+   * toolbar: the header row then runs to the card's edges with square corners.
+   */
+  bordered?: boolean;
   /** Class names for the scroll area around the `<table>`, e.g. `max-h-96` to scroll the rows. */
   containerClassName?: string;
   /** Ref to the element that scrolls the `<table>`, e.g. for virtualization or infinite scrolling. */
@@ -25,7 +30,7 @@ const thumb = 'relative flex-1 rounded-full bg-border hover:bg-input-muted';
 // Scrolling uses Radix ScrollArea, so the vertical scrollbar can start below the header (its `top` is the header's measured height, a
 // data value like a column width) and the rows scroll under a sticky header without the bar running past it.
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, containerClassName, containerRef, striped, headerTone = 'default', children, ...props }, ref) => {
+  ({ className, containerClassName, containerRef, striped, headerTone = 'default', bordered = true, children, ...props }, ref) => {
     const tableRef = React.useRef<HTMLTableElement | null>(null);
     const viewportRef = React.useRef<HTMLDivElement | null>(null);
     React.useImperativeHandle(ref, () => tableRef.current as HTMLTableElement, []);
@@ -52,7 +57,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
     }, [children]);
 
     return (
-      <ScrollArea.Root type="auto" className="relative w-full overflow-hidden rounded-lg border border-border bg-surface">
+      <ScrollArea.Root type="auto" className={cn('relative w-full overflow-hidden bg-surface', bordered && 'rounded-lg border border-border')}>
         <ScrollArea.Viewport
           ref={viewportRef}
           data-overflow-y={overflowY ? '' : undefined}

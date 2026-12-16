@@ -135,6 +135,29 @@ export const Paginated: Story = {
 
 export const Striped: Story = { args: { striped: true } };
 
+/**
+ * `variant="card"` puts the toolbar, the table and the bottom bar in one bordered card. The table drops its own border, so the header row
+ * runs to the card's edges with square corners. `footerContent` replaces the selected-rows count in the bottom bar. Figma: Respondents.
+ */
+export const Card: Story = {
+  args: {
+    variant: 'card',
+    headerTone: 'oat',
+    enableSorting: true,
+    enableRowSelection: true,
+    enableGlobalFilter: true,
+    globalFilterPlaceholder: 'Search projects',
+    enableColumnVisibility: true,
+    pageSize: projects.length,
+    footerContent: `Projects: ${projects.length}`,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(`Projects: ${projects.length}`)).toBeInTheDocument();
+    await expect(canvas.getByRole('table')).toHaveAttribute('data-header-tone', 'oat');
+  },
+};
+
 export const ColumnVisibility: Story = {
   args: { enableSorting: true, enableColumnVisibility: true },
 };

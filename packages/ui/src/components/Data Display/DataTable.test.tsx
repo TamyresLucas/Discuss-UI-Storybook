@@ -37,6 +37,15 @@ describe('DataTable', () => {
     expect(screen.getAllByRole('row')).toHaveLength(4);
   });
 
+  it('puts everything in one card with variant="card", and shows footerContent in the bottom bar', () => {
+    const { container } = render(
+      <DataTable aria-label="People" columns={columns} data={data} variant="card" enableGlobalFilter footerContent="People: 3" />,
+    );
+    expect(container.firstElementChild).toHaveClass('rounded-lg', 'border');
+    expect(screen.getByRole('table').closest('.overflow-hidden')).not.toHaveClass('rounded-lg');
+    expect(screen.getByText('People: 3')).toBeInTheDocument();
+  });
+
   it('sorts by a column and reflects it in aria-sort', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="People" columns={columns} data={data} enableSorting />);
