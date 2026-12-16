@@ -48,7 +48,7 @@ function move(columns: ColumnsPanelColumn[], from: number, to: number): ColumnsP
 }
 
 // Figma: Respondents — Columns panel open (942:6671). A 340px side panel next to a table: a 52px header, a help line, then one 36px row per column
-// with a drag handle, a checkbox, the name (up to two lines) and an optional badge. A locked column has a lock instead of a handle and a tinted row.
+// with a drag handle, a checkbox, the name (up to two lines) and an optional badge. A locked column has a lock instead of a handle and a muted plum row and checkbox.
 export const ColumnsPanel = React.forwardRef<HTMLElement, ColumnsPanelProps>(
   (
     {
@@ -146,14 +146,15 @@ export const ColumnsPanel = React.forwardRef<HTMLElement, ColumnsPanelProps>(
                       <DotsSixVertical size={16} aria-hidden />
                     </button>
                   ) : (
-                    <span className="inline-flex h-8 w-6 shrink-0 items-center justify-center text-secondary-muted-foreground">
+                    <span className="inline-flex h-8 w-6 shrink-0 items-center justify-center text-muted-foreground">
                       <LockSimple size={12} aria-label="Locked" />
                     </span>
                   )}
+                  {/* A locked row is disabled, so it uses only muted plum tokens, never the accent: an orchid tint would read as selected. */}
                   <div
                     className={cn(
                       'flex min-h-9 min-w-0 flex-1 items-center gap-4 rounded-sm py-1 pl-1 pr-2',
-                      column.locked && 'bg-orchid-50',
+                      column.locked && 'bg-muted/50',
                     )}
                   >
                     <span className="flex size-6 shrink-0 items-center justify-center">
@@ -161,6 +162,11 @@ export const ColumnsPanel = React.forwardRef<HTMLElement, ColumnsPanelProps>(
                         id={checkboxId}
                         checked={column.locked ? true : column.visible}
                         disabled={column.locked}
+                        className={
+                          column.locked
+                            ? 'disabled:opacity-100 data-[state=checked]:border-input-muted data-[state=checked]:bg-input-muted'
+                            : undefined
+                        }
                         onCheckedChange={(checked) => onVisibilityChange(column.id, checked === true)}
                       />
                     </span>
