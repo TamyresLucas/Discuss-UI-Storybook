@@ -4,9 +4,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
 // Figma: System Tag + Status Tag (41). Border + 6px radius, 12px/16px medium label.
-// Inside a Table (`data-slot="table"`), the border takes the text colour at 80%, so a tag holds up on hover and selected row fills.
+// Inside a Table (`data-slot="table"`), the border takes the text colour at 60%, so a tag holds up on hover and selected row fills.
 const tagVariants = cva(
-  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2.5 py-1 text-ui-caption in-data-[slot=table]:border-current/80',
+  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2.5 py-1 text-ui-caption in-data-[slot=table]:border-current/60',
   {
     variants: {
       variant: {
