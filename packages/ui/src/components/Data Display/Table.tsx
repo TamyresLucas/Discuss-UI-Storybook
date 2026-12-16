@@ -142,7 +142,7 @@ export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCel
   /**
    * `col` (default) heads a column, in `TableHeader`. `row` heads a row: put it first in a `TableRow` in the body (e.g. the row's number or
    * name). A row header takes the oat background with `headerTone="oat"`, `table-row-header-selected` (the selected
-   * fill with a 5% dark overlay) when its row is selected, the row's hover colour, and the selected row's accent edge.
+   * fill with 5% `accent-soft-foreground`, 10% on a stripe) when its row is selected, the row's hover colour, and the selected row's accent edge.
    */
   scope?: 'col' | 'row';
   /** Render the label as a sort button. Provide `sort` and `onSort`. */

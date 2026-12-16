@@ -244,9 +244,9 @@
   /* A selected row on an alternate stripe: accent-soft (orchid-100), a step past selected and short of hover. */
   --sys-color-table-row-selected-alternate: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
-  /* A selected row's row header: the selected fill with the 5% dark overlay, as the oat header sits a step darker than its row. Opaque,
-     like destructive-soft-hover, so a pinned header can take it. */
-  --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-black-950) 5%);
+  /* A selected row's row header: the selected fill with 5% accent-soft-foreground over it (10% on a stripe, below). Opaque, so a pinned
+     header can take it. */
+  --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-accent-soft-foreground) 5%);
   /* A selected striped row's row header: its row's colour with 10% accent-soft-foreground (orchid-900; orchid-100 in Dark) over it. */
   --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-accent-soft-foreground) 10%);
 
@@ -575,9 +575,9 @@
   /* A selected row on an alternate stripe: accent-soft (orchid-800), short of hover (orchid-700). */
   --sys-color-table-row-selected-alternate: var(--sys-color-accent-soft);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
-  /* A selected row's row header: the selected fill with the 5% dark overlay, as the oat header sits a step darker than its row. Opaque,
-     like destructive-soft-hover, so a pinned header can take it. */
-  --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-black-950) 5%);
+  /* A selected row's row header: the selected fill with 5% accent-soft-foreground over it (10% on a stripe, below). Opaque, so a pinned
+     header can take it. */
+  --sys-color-table-row-header-selected: color-mix(in srgb, var(--sys-color-table-row-selected), var(--sys-color-accent-soft-foreground) 5%);
   /* A selected striped row's row header: its row's colour with 10% accent-soft-foreground (orchid-900; orchid-100 in Dark) over it. */
   --sys-color-table-row-header-selected-alternate: color-mix(in srgb, var(--sys-color-table-row-selected-alternate), var(--sys-color-accent-soft-foreground) 10%);
 }
