@@ -879,8 +879,9 @@ function DataTableInner<TData extends RowData>(
             onRowClick && !grouped && 'cursor-pointer',
           )}
         >
+          {/* The selection checkbox is the row's header (Figma: Respondents): oat in the oat tone, a divider on its right. */}
           {enableRowSelection && (
-            <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableHead scope="row" checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && (
                 <Checkbox
                   aria-label="Select row"
@@ -889,7 +890,7 @@ function DataTableInner<TData extends RowData>(
                   onCheckedChange={(checked) => row.toggleSelected(Boolean(checked))}
                 />
               )}
-            </TableCell>
+            </TableHead>
           )}
           {hasExpander && (
             <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
@@ -1097,7 +1098,7 @@ function DataTableInner<TData extends RowData>(
   const leadingHeaderCells = (rowSpan: number) => (
     <>
       {enableRowSelection && (
-        <TableHead checkbox rowSpan={rowSpan} className={stickyLeading}>
+        <TableHead checkbox divider rowSpan={rowSpan} className={stickyLeading}>
           <Checkbox
             aria-label="Select all rows"
             checked={allSelected ? true : someSelected ? 'indeterminate' : false}

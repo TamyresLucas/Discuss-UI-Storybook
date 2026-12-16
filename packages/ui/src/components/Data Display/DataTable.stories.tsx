@@ -149,11 +149,16 @@ export const Card: Story = {
     globalFilterPlaceholder: 'Search projects',
     enableColumnVisibility: true,
     pageSize: projects.length,
-    footerContent: `Projects: ${projects.length}`,
+    // Only the number reads in the regular text colour, semibold (Figma: "Respondents: 30").
+    footerContent: (
+      <>
+        Projects: <span className="font-semibold text-surface-foreground">{projects.length}</span>
+      </>
+    ),
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText(`Projects: ${projects.length}`)).toBeInTheDocument();
+    await expect(canvas.getByText(String(projects.length))).toHaveClass('font-semibold', 'text-surface-foreground');
     await expect(canvas.getByRole('table')).toHaveAttribute('data-header-tone', 'oat');
   },
 };
