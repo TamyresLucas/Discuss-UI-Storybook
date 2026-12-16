@@ -137,7 +137,7 @@ function ProjectsTable() {
 interface RowExampleProps extends Pick<TableRowProps, 'selected' | 'className'> {
   withCheckbox?: boolean;
   striped?: boolean;
-  /** Starts the row with a row header (`TableHead scope="row"`) holding its number, on the oat header tone. */
+  /** Makes the first value a row header (`TableHead scope="row"`), on the oat header tone. */
   rowHeader?: boolean;
 }
 
@@ -148,17 +148,12 @@ function RowExample({ withCheckbox, striped, rowHeader, selected, className }: R
         {/* Striping targets even rows, so a throwaway first row keeps the example row striped. */}
         {striped && <TableRow aria-hidden="true" className="h-0 border-0" />}
         <TableRow selected={selected} className={className}>
-          {rowHeader && (
-            <TableHead scope="row" align="right" className="w-13 text-secondary-muted-foreground">
-              4
-            </TableHead>
-          )}
           {withCheckbox && (
             <TableCell checkbox>
               <Checkbox aria-label="Select row" defaultChecked={selected} />
             </TableCell>
           )}
-          <TableCell>Cell value</TableCell>
+          {rowHeader ? <TableHead scope="row">Cell value</TableHead> : <TableCell>Cell value</TableCell>}
           <TableCell>Cell value</TableCell>
           <TableCell muted>Secondary</TableCell>
           <TableCell align="right">$250.00</TableCell>
@@ -408,9 +403,6 @@ export const OatHeaders: Story = {
       <Table aria-label="Projects" headerTone="oat" striped={striped}>
         <TableHeader>
           <TableRow>
-            <TableHead align="right" className="w-13">
-              <span className="sr-only">Row</span>
-            </TableHead>
             <TableHead checkbox>
               <Checkbox
                 aria-label="Select all"
@@ -425,15 +417,13 @@ export const OatHeaders: Story = {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {projects.map((row, index) => (
+          {projects.map((row) => (
             <TableRow key={row.id} selected={selected.includes(row.id)}>
-              <TableHead scope="row" align="right" className="w-13 text-secondary-muted-foreground">
-                {index + 1}
-              </TableHead>
               <TableCell checkbox>
                 <Checkbox aria-label={`Select ${row.name}`} checked={selected.includes(row.id)} onCheckedChange={() => toggle(row.id)} />
               </TableCell>
-              <TableCell>{row.name}</TableCell>
+              {/* The project name heads its row. */}
+              <TableHead scope="row">{row.name}</TableHead>
               <TableCell muted>{row.role}</TableCell>
               <TableCell>{row.status}</TableCell>
               <TableCell align="right">{row.amount}</TableCell>
