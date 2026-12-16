@@ -369,7 +369,7 @@ export const Default: Story = {
 };
 
 /**
- * Every row state, each a `table-*` token. Selected is oat (`table-row-selected`, oat-100; `table-row-selected-alternate`, oat-200 on a
+ * Every row state, each a `table-*` token. Selected is plum (`table-row-selected`, plum-50; `table-row-selected-alternate`, plum-100 on a
  * stripe) and hover is orchid (`table-row-hover`), so they never read alike. A selected row also has the accent edge, the ticked checkbox
  * Hover wins over selected. Figma: Table Row (29).
  */

@@ -184,17 +184,17 @@ under it.
 | `table-row` | `surface-background` (white) | a row |
 | `table-row-alternate` | `background` (oat-50) | an even row in a `striped` table |
 | `table-row-hover` | `accent-soft` (orchid-100) | the row under the pointer, selected or not |
-| `table-row-selected` | `oat-100` | a selected row |
-| `table-row-selected-alternate` | `oat-200` | a selected even row in a `striped` table |
+| `table-row-selected` | `plum-50` | a selected row |
+| `table-row-selected-alternate` | `plum-100` | a selected even row in a `striped` table |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
 Selected must never be confused with hover, so they use different families:
-selected is oat, one step darker than the row it sits on (oat-100 on a white
-row, oat-200 on an oat-50 stripe), and hover is orchid (`accent-soft`). A
+selected is a light plum (plum-50 on a white row, plum-100 on an oat-50
+stripe), and hover is orchid (`accent-soft`). A
 selected row also carries the accent edge and the ticked checkbox; a row
 header keeps its oat when its row is selected. Hover wins over selected while the pointer is on
-the row. In Dark, selected is `plum-muted-800` and a selected stripe
-`plum-muted-700`.
+the row. In Dark, selected is `plum-700` and a selected stripe
+`plum-800`.
 
 ### Dark mode and Tailwind
 
@@ -212,7 +212,7 @@ changing token must be redefined inside the `[data-theme='dark']` block.
   needs a semantic token in Figma; build it with that token.
 - The 3/5/10% overlays have no Figma variables (see above).
 - The `table-*` tokens have no Figma variables yet; the Figma Respondents
-  table uses orchid-50 for selected rows, where code uses oat. Ask design to add
+  table uses orchid-50 for selected rows, where code uses plum. Ask design to add
   them so they join the drift check.
 
 **Still placeholder:** `sys-motion-*` (duration/easing) — Figma has no motion
