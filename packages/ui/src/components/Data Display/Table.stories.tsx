@@ -396,7 +396,7 @@ export const RowStates: Story = {
 
 /**
  * `headerTone="oat"` gives the column header row and every row header (`TableHead scope="row"`) the oat `table-header` background,
- * setting the headers apart from the data. A selected row's header takes `table-row-header-selected`: its row's colour with `accent-soft-foreground` mixed in (5%, or 10% on a stripe). Figma: Respondents table.
+ * setting the headers apart from the data. A selected row's header takes `table-row-header-selected`: its row's colour with `accent-soft-foreground` mixed in (5%). Figma: Respondents table.
  */
 export const OatHeaders: Story = {
   args: { striped: false },

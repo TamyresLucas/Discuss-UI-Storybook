@@ -187,15 +187,15 @@ under it.
 | `table-row-selected` | `orchid-50` | a selected row |
 | `table-row-selected-alternate` | `accent-soft` (orchid-100) | a selected even row in a `striped` table |
 | `table-row-header-selected` | `table-row-selected` + 5% `accent-soft-foreground` | the row header of a selected row |
-| `table-row-header-selected-alternate` | `table-row-selected-alternate` + 10% `accent-soft-foreground` | the row header of a selected even row in a `striped` table |
+| `table-row-header-selected-alternate` | `table-row-selected-alternate` + 5% `accent-soft-foreground` | the row header of a selected even row in a `striped` table |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
 Selected must never be confused with hover, so they use different families:
 selected is orchid-50 on a white row and `accent-soft` (orchid-100) on an
 oat-50 stripe, and hover is orchid-200, darker than both. A
 selected row also carries the accent edge and the ticked checkbox; its row
-header takes its row's fill with `accent-soft-foreground` mixed in (5%, or
-10% on a stripe), a step past the row, as the oat header is. Hover wins over selected while the pointer is on
+header takes its row's fill with `accent-soft-foreground` mixed in (5%, on
+a stripe too), a step past the row, as the oat header is. Hover wins over selected while the pointer is on
 the row. In Dark, selected is half orchid-800 over the surface and a selected stripe
 `accent-soft` (orchid-800); hover is orchid-700.
 
