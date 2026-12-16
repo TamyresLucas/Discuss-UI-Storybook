@@ -173,8 +173,9 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           'h-11 border-b border-border text-ui-label whitespace-nowrap',
           'group-data-[header-tone=oat]/table:bg-table-header',
           scope === 'row' && [
-            // A row header sits in a body row: a cell's padding, and the row's hover and selected states over the oat.
-            'py-1.5',
+            // A row header sits in a body row: a cell's padding, a divider on its right to set it apart from the data, and the row's hover
+            // and selected states over the oat.
+            'py-1.5 border-r border-border',
             'group-data-[state=selected]/row:bg-table-row-header-selected',
             'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
             'group-hover/row:bg-table-row-hover',
