@@ -196,7 +196,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
             'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
           ],
-          checkbox ? 'w-13 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',
+          checkbox ? 'w-11 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',
           align === 'right' ? 'text-right' : 'text-left',
           resizer && 'relative',
           className,
@@ -213,7 +213,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             {caret}
           </button>
         ) : checkbox ? (
-          <div className="flex items-center justify-center">{children}</div>
+          <div className="flex w-full items-center justify-center">{children}</div>
         ) : (
           children
         )}
@@ -243,14 +243,14 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
       className={cn(
         'h-11 text-body-small',
         'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
-        checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-1.5',
+        checkbox ? 'w-11 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-1.5',
         align === 'right' && 'text-right',
         muted ? 'text-secondary-muted-foreground' : 'text-surface-foreground',
         className,
       )}
       {...props}
     >
-      {checkbox ? <div className="flex items-center justify-center">{children}</div> : actions ? <div className="flex items-start justify-end gap-1">{children}</div> : children}
+      {checkbox ? <div className="flex w-full items-center justify-center">{children}</div> : actions ? <div className="flex items-start justify-end gap-1">{children}</div> : children}
     </td>
   ),
 );

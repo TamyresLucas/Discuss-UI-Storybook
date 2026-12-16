@@ -357,7 +357,10 @@ const labelOf = <TData extends RowData>(column: Column<typeof features, TData>) 
 function pinning<TData extends RowData>(column: Column<typeof features, TData>, sized: boolean, header = false) {
   const side = column.getIsPinned();
   const style: React.CSSProperties = {};
-  if (sized) {
+  // The last unpinned column has no set width, so it takes any extra room when the table is wider than its columns. Otherwise the
+  // fixed layout spreads that room over every column, and the square checkbox column stretches.
+  const fills = !side && column.getIsLastColumn('center');
+  if (sized && !fills) {
     style.width = column.getSize();
     style.minWidth = column.getSize();
     style.maxWidth = column.getSize();
@@ -713,6 +716,8 @@ function DataTableInner<TData extends RowData>(
   const groupableColumns = table.getAllLeafColumns().filter((column) => column.getCanGroup());
   const showToolbar = Boolean(toolbar) || enableColumnVisibility || enableGlobalFilter || enableGrouping || enableDensityToggle;
   const cellDensity = compact ? 'h-8 py-1.5' : undefined;
+  // Checkbox, expander and pin columns stay square: 32px wide in compact, like the row height.
+  const checkboxDensity = compact ? 'h-8 w-8 py-1.5' : undefined;
   const allSelected = table.getIsAllPageRowsSelected();
   const someSelected = table.getIsSomePageRowsSelected();
   const dragged = React.useRef<string | null>(null);
@@ -881,7 +886,7 @@ function DataTableInner<TData extends RowData>(
         >
           {/* The selection checkbox is the row's header (Figma: Respondents): oat in the oat tone, a divider on its right. */}
           {enableRowSelection && (
-            <TableHead scope="row" checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableHead scope="row" checkbox className={checkboxDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && (
                 <Checkbox
                   aria-label="Select row"
@@ -893,7 +898,7 @@ function DataTableInner<TData extends RowData>(
             </TableHead>
           )}
           {hasExpander && (
-            <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableCell checkbox className={checkboxDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && row.getCanExpand() && (
                 <Button
                   type="button"
@@ -909,7 +914,7 @@ function DataTableInner<TData extends RowData>(
             </TableCell>
           )}
           {enableRowPinning && (
-            <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableCell checkbox className={checkboxDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && (
                 <Button
                   type="button"
@@ -1094,7 +1099,7 @@ function DataTableInner<TData extends RowData>(
     );
   };
 
-  const stickyLeading = cn(cellDensity, sticky && 'sticky top-0 z-20 bg-surface group-data-[header-tone=oat]/table:bg-table-header border-b-0 line-b');
+  const stickyLeading = cn(checkboxDensity, sticky && 'sticky top-0 z-20 bg-surface group-data-[header-tone=oat]/table:bg-table-header border-b-0 line-b');
   const leadingHeaderCells = (rowSpan: number) => (
     <>
       {enableRowSelection && (
@@ -1211,7 +1216,17 @@ function DataTableInner<TData extends RowData>(
         containerClassName={containerClassName}
         striped={striped && !enableRowPinning}
         aria-busy={loading || loadingMore || undefined}
-        style={sized ? { width: table.getTotalSize(), minWidth: '100%', tableLayout: 'fixed', ...tableStyle } : tableStyle}
+        style={
+          sized
+            ? {
+                // The leading checkbox, expander and pin columns are square: as wide as a row is tall (h-11, or h-8 when compact).
+                width: `calc(${table.getTotalSize()}px + ${leadingCount} * var(--spacing) * ${compact ? 8 : 11})`,
+                minWidth: '100%',
+                tableLayout: 'fixed',
+                ...tableStyle,
+              }
+            : tableStyle
+        }
         onKeyDown={enableCellSelection ? onGridKeyDown : undefined}
         tabIndex={enableCellSelection ? 0 : undefined}
         {...tableProps}
