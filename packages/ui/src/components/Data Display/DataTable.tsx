@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { CaretDown, CaretRight, PushPin, Rows, Sliders, Stack } from '@phosphor-icons/react';
+import { CaretDown, CaretRight, Columns, PushPin, Rows, Stack } from '@phosphor-icons/react';
 import {
   aggregationFn_count,
   aggregationFn_extent,
@@ -318,6 +318,8 @@ export interface DataTableProps<TData extends RowData>
   onRowClick?: (row: TData) => void;
   /** Content for the left side of the toolbar, e.g. filter tabs. */
   toolbar?: React.ReactNode;
+  /** Buttons for the right side of the toolbar, before the built-in ones, e.g. Filters and Views. */
+  toolbarActions?: React.ReactNode;
   /**
    * `card` puts the toolbar, the table and the bottom bar in one bordered card (Figma: Respondents): the toolbar and bottom bar get
    * padding and a divider, and the table drops its own border so its header row has square corners. `default` stacks them with gaps.
@@ -558,6 +560,7 @@ function DataTableInner<TData extends RowData>(
     emptyState,
     onRowClick,
     toolbar,
+    toolbarActions,
     variant = 'default',
     footerContent,
     wrapperClassName,
@@ -714,7 +717,7 @@ function DataTableInner<TData extends RowData>(
   const selectedCount = Object.values(rowSelection).filter(Boolean).length;
   const hideableColumns = table.getAllLeafColumns().filter((column) => column.getCanHide());
   const groupableColumns = table.getAllLeafColumns().filter((column) => column.getCanGroup());
-  const showToolbar = Boolean(toolbar) || enableColumnVisibility || enableGlobalFilter || enableGrouping || enableDensityToggle;
+  const showToolbar = Boolean(toolbar) || Boolean(toolbarActions) || enableColumnVisibility || enableGlobalFilter || enableGrouping || enableDensityToggle;
   const cellDensity = compact ? 'h-8 py-1.5' : undefined;
   // Checkbox, expander and pin columns stay square: 32px wide in compact, like the row height.
   const checkboxDensity = compact ? 'h-8 w-8 py-1.5' : undefined;
@@ -1148,6 +1151,7 @@ function DataTableInner<TData extends RowData>(
           </div>
           <div className="flex items-center gap-2">
             {/* Toolbar buttons are the regular size (40px), the search bar's height. */}
+            {toolbarActions}
             {enableDensityToggle && (
               <Button
                 type="button"
@@ -1186,7 +1190,7 @@ function DataTableInner<TData extends RowData>(
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button type="button" variant="outline">
-                    <Sliders size={16} aria-hidden />
+                    <Columns size={16} aria-hidden />
                     Columns
                   </Button>
                 </DropdownMenuTrigger>
