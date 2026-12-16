@@ -22,7 +22,7 @@ describe('Tag', () => {
 
   it('takes a text-coloured border inside a table', () => {
     render(<Tag>Done</Tag>);
-    expect(screen.getByText('Done')).toHaveClass('in-data-[slot=table]:border-current');
+    expect(screen.getByText('Done')).toHaveClass('in-data-[slot=table]:border-current/80');
   });
 
   it('hides the status dot from assistive tech', () => {
