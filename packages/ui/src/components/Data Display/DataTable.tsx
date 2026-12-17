@@ -402,7 +402,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
         value={typeof value === 'string' ? value : ALL}
         onValueChange={(next) => column.setFilterValue(next === ALL ? undefined : next)}
       >
-        <SelectTrigger aria-label={`Filter ${label}`} className="h-8 text-body-small">
+        <SelectTrigger size="sm" aria-label={`Filter ${label}`}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -433,7 +433,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
           placeholder={min !== undefined ? String(min) : 'Min'}
           value={range[0] ?? ''}
           onChange={(event) => update(0, event.target.value)}
-          className="h-8 text-body-small"
+          size="sm"
         />
         <Input
           type="number"
@@ -441,7 +441,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
           placeholder={max !== undefined ? String(max) : 'Max'}
           value={range[1] ?? ''}
           onChange={(event) => update(1, event.target.value)}
-          className="h-8 text-body-small"
+          size="sm"
         />
       </div>
     );
@@ -453,7 +453,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
       placeholder="Filter…"
       value={typeof value === 'string' ? value : ''}
       onChange={(event) => column.setFilterValue(event.target.value || undefined)}
-      className="h-8 text-body-small"
+      size="sm"
     />
   );
 }
@@ -471,7 +471,9 @@ function EditableCell({ value, label, type, onCommit }: EditableCellProps) {
   const [draft, setDraft] = React.useState<string | null>(null);
   const cancelled = React.useRef(false);
   return (
+    // Controls inside a table row are always the small size (32px), the small button's height.
     <Input
+      size="sm"
       type={type}
       aria-label={label}
       value={draft ?? initial}
@@ -488,7 +490,7 @@ function EditableCell({ value, label, type, onCommit }: EditableCellProps) {
           event.currentTarget.blur();
         }
       }}
-      className={cn('h-8 border-transparent bg-transparent text-body-small', type === 'number' && 'text-right')}
+      className={cn('border-transparent bg-transparent', type === 'number' && 'text-right')}
     />
   );
 }
