@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Button } from '../Buttons & Actions/Button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../Forms & Data Entry/Select';
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from './Sheet';
 
 const meta = {
@@ -82,4 +84,53 @@ export const Right: Story = {
       </SheetContent>
     </Sheet>
   ),
+};
+
+const GROUPS: Record<string, string[]> = { Entry: ['Link not valid', 'Study closed'], Interview: ['Question', 'Thinking', 'Paused'] };
+
+/** A dropdown at the top filters the list below; its options open above the sheet. */
+export const WithFilter: Story = {
+  render: function Render() {
+    const [group, setGroup] = useState('Entry');
+    return (
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button variant="outline">Open screens</Button>
+        </SheetTrigger>
+        <SheetContent side="left">
+          <SheetHeader>
+            <SheetTitle>Screens</SheetTitle>
+          </SheetHeader>
+          <div className="border-b border-border p-4">
+            <Select value={group} onValueChange={setGroup}>
+              <SelectTrigger aria-label="Group">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.keys(GROUPS).map((g) => (
+                  <SelectItem key={g} value={g}>
+                    {g}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <SheetBody>
+            {GROUPS[group].map((s) => (
+              <Button key={s} variant="ghost" className="justify-start">
+                {s}
+              </Button>
+            ))}
+          </SheetBody>
+        </SheetContent>
+      </Sheet>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(document.body);
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open screens' }));
+    await userEvent.click(await body.findByRole('combobox', { name: 'Group' }));
+    await userEvent.click(await body.findByRole('option', { name: 'Interview' }));
+    await expect(await body.findByRole('button', { name: 'Paused' })).toBeVisible();
+  },
 };

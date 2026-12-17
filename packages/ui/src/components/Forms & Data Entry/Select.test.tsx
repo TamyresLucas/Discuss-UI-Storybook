@@ -22,6 +22,12 @@ function renderLanguageSelect(props: React.ComponentProps<typeof Select> = {}) {
 }
 
 describe('Select', () => {
+  it('opens its list above dialogs, drawers and sheets (layer 40, over their layer 30)', async () => {
+    renderLanguageSelect({ defaultOpen: true });
+    const list = await screen.findByRole('listbox');
+    expect(list.style.zIndex).toBe('var(--sys-z-40)');
+  });
+
   it('is 40px by default and 32px with size="sm", like the small button', () => {
     render(
       <>

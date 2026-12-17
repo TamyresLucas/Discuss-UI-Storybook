@@ -123,7 +123,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
               </button>
             </PopoverPrimitive.Trigger>
             <PopoverPrimitive.Portal>
-              <PopoverPrimitive.Content align="start" sideOffset={8} style={{ zIndex: 'var(--sys-z-20)' }}>
+              <PopoverPrimitive.Content align="start" sideOffset={8} style={{ zIndex: 'var(--sys-z-40)' }}>
                 <DateTimePicker
                   {...pickerProps}
                   showTime={showTime}
