@@ -63,6 +63,15 @@ describe('Table', () => {
     expect(screen.getByRole('row', { name: /Onboarding Audit/ })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('draws its own rounded border unless bordered is false', () => {
+    const { rerender } = render(<Table aria-label="T"><TableBody /></Table>);
+    const scrollArea = () => screen.getByRole('table').closest('.overflow-hidden');
+    expect(scrollArea()).toHaveClass('rounded-lg', 'border');
+    rerender(<Table aria-label="T" bordered={false}><TableBody /></Table>);
+    expect(scrollArea()).not.toHaveClass('rounded-lg');
+    expect(scrollArea()).not.toHaveClass('border');
+  });
+
   it('marks the table with data-slot="table" so its tags can style themselves', () => {
     render(<Example />);
     expect(screen.getByRole('table')).toHaveAttribute('data-slot', 'table');

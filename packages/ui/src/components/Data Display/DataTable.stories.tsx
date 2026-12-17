@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { Funnel, Stack } from '@phosphor-icons/react';
+import { Button } from '../Buttons & Actions/Button';
 import { SearchBar } from '../Forms & Data Entry/SearchBar';
 import { Tag } from '../Tags & Badges/Tag';
 import type { PaginationState, RowSelectionState, SortingState } from '@tanstack/react-table';
@@ -134,6 +136,48 @@ export const Paginated: Story = {
 };
 
 export const Striped: Story = { args: { striped: true } };
+
+/**
+ * `variant="card"` puts the toolbar, the table and the bottom bar in one bordered card. The table drops its own border, so the header row
+ * runs to the card's edges with square corners. `footerContent` replaces the selected-rows count in the bottom bar. Figma: Respondents.
+ */
+export const Card: Story = {
+  args: {
+    variant: 'card',
+    headerTone: 'oat',
+    enableSorting: true,
+    enableRowSelection: true,
+    enableGlobalFilter: true,
+    globalFilterPlaceholder: 'Search projects',
+    enableColumnVisibility: true,
+    pageSize: projects.length,
+    // Only the number reads in the regular text colour, semibold (Figma: "Respondents: 30").
+    toolbarActions: (
+      <>
+        <Button type="button" variant="outline">
+          <Funnel size={16} aria-hidden />
+          Filters
+        </Button>
+        <Button type="button" variant="outline">
+          <Stack size={16} aria-hidden />
+          Views
+        </Button>
+      </>
+    ),
+    footerContent: (
+      <>
+        Projects: <span className="font-semibold text-surface-foreground">{projects.length}</span>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(String(projects.length))).toHaveClass('font-semibold', 'text-surface-foreground');
+    await expect(canvas.getByRole('table')).toHaveAttribute('data-header-tone', 'oat');
+    await expect(canvas.getByRole('button', { name: 'Filters' })).toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Views' })).toBeInTheDocument();
+  },
+};
 
 export const ColumnVisibility: Story = {
   args: { enableSorting: true, enableColumnVisibility: true },

@@ -280,7 +280,7 @@ const columns: Column[] = [
     head: 'Assignee',
     cell: (
       <Select>
-        <SelectTrigger aria-label="Assignee" className="h-8 rounded-sm px-2 py-1.5 text-body-small">
+        <SelectTrigger size="sm" aria-label="Assignee">
           <SelectValue placeholder="Select" />
         </SelectTrigger>
         <SelectContent>
@@ -345,7 +345,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Semantic table built from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead` and `TableCell`, with sorting, selection, striping and a filter / search toolbar. The Row, Header Row and Column Types stories show the parts on their own. Source: shadcn. Figma: Tables (27).',
+          'Semantic table built from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead` and `TableCell`, with sorting, selection, striping and a filter / search toolbar. The Row, Header Row and Column Types stories show the parts on their own. Controls inside a row are always the small size: `Button size="sm"` / `"icon-sm"`, and `size="sm"` on `Input`, `SearchBar` and `SelectTrigger` (32px). Source: shadcn. Figma: Tables (27).',
       },
     },
   },

@@ -17,15 +17,19 @@ const CheckIcon = () => (
 export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> {
   /** Leading icon (Figma: "With label = No" shows a gear). */
   icon?: React.ReactNode;
+  /** `md` (default) is 40px tall. `sm` is 32px with 14px text, the height of a small button: use it inside table rows and other dense UI. */
+  size?: 'md' | 'sm';
 }
 
-// Figma: Select / Dropdown (22) — 40px, 8px radius; the open ("select") state takes the accent border.
+// Figma: Select / Dropdown (22) — 40px, 8px radius; the open ("select") state takes the accent border. Small matches Button `sm`: 32px,
+// 6px radius, 14px value.
 export const SelectTrigger = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Trigger>, SelectTriggerProps>(
-  ({ className, children, icon, ...props }, ref) => (
+  ({ className, children, icon, size = 'md', ...props }, ref) => (
     <SelectPrimitive.Trigger
       ref={ref}
       className={cn(
-        'flex h-10 w-full items-center gap-2 rounded-md border border-input-muted bg-surface px-3 py-2 text-left text-ui-input-value text-surface-foreground transition-colors',
+        'flex w-full items-center border border-input-muted bg-surface text-left text-surface-foreground transition-colors',
+        size === 'sm' ? 'h-8 gap-1.5 rounded-sm px-2.5 py-1.5 text-body-small' : 'h-10 gap-2 rounded-md px-3 py-2 text-ui-input-value',
         'hover:border-input-accent data-[state=open]:border-input-accent',
         'disabled:cursor-not-allowed disabled:opacity-50',
         'data-[placeholder]:text-muted-foreground',

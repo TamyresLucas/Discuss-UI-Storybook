@@ -37,6 +37,15 @@ describe('DataTable', () => {
     expect(screen.getAllByRole('row')).toHaveLength(4);
   });
 
+  it('puts everything in one card with variant="card", and shows footerContent in the bottom bar', () => {
+    const { container } = render(
+      <DataTable aria-label="People" columns={columns} data={data} variant="card" enableGlobalFilter footerContent="People: 3" />,
+    );
+    expect(container.firstElementChild).toHaveClass('rounded-lg', 'border');
+    expect(screen.getByRole('table').closest('.overflow-hidden')).not.toHaveClass('rounded-lg');
+    expect(screen.getByText('People: 3')).toBeInTheDocument();
+  });
+
   it('sorts by a column and reflects it in aria-sort', async () => {
     const user = userEvent.setup();
     render(<DataTable aria-label="People" columns={columns} data={data} enableSorting />);
@@ -109,12 +118,14 @@ describe('DataTable', () => {
     const { container, rerender } = render(<DataTable aria-label="People" columns={sizedColumns} data={data} loading />);
     const widths = () => [...container.querySelectorAll('thead th')].map((th) => (th as HTMLElement).style.width);
     expect(container.querySelector('table')).toHaveStyle({ tableLayout: 'fixed' });
-    expect(widths()).toEqual(['240px', '80px']);
+    // The last column has no set width, so it takes any extra room; the table's width still adds up to the sizes.
+    expect(widths()).toEqual(['240px', '']);
+    expect(container.querySelector('table')?.getAttribute('style')).toContain('320px');
     const placeholders = container.querySelectorAll('tbody tr:first-child span[aria-hidden]');
     expect(placeholders[0]).not.toHaveClass('ml-auto');
     expect(placeholders[1]).toHaveClass('ml-auto');
     rerender(<DataTable aria-label="People" columns={sizedColumns} data={data} />);
-    expect(widths()).toEqual(['240px', '80px']);
+    expect(widths()).toEqual(['240px', '']);
   });
 
   it('keeps the header in view by default when it loads more rows on scroll', () => {
