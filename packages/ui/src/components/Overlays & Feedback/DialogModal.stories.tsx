@@ -118,3 +118,35 @@ export const CreateProject: Story = {
     await expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   },
 };
+
+/** A confirmation with no body: the description reads as the body, so the header and footer drop their borders. */
+export const ConfirmWithoutBody: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Leave</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Are you sure you want to leave?</DialogTitle>
+          <DialogDescription>Your changes so far are saved. You can continue later from where you left off.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost">Cancel</Button>
+          </DialogClose>
+          <Button>Confirm</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Leave' }));
+    const dialog = await within(document.body).findByRole('dialog', { name: 'Are you sure you want to leave?' });
+    const header = dialog.querySelector<HTMLElement>('[data-slot=dialog-header]');
+    const footer = dialog.querySelector<HTMLElement>('[data-slot=dialog-footer]');
+    await expect(getComputedStyle(header!).borderBottomWidth).toBe('0px');
+    await expect(getComputedStyle(footer!).borderTopWidth).toBe('0px');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+  },
+};
