@@ -166,7 +166,8 @@ export const Floating: Story = {
 };
 
 /**
- * Floating, collapsed: 36px icon squares with no captions; hover or focus one to see its label.
+ * Floating, collapsed: 36px icon squares with no captions. With the mouse over it, it opens as the full card over the page (without pushing it)
+ * and closes when the mouse leaves; Expand at the top keeps it open. By keyboard, focus an icon to see its label. `expandOnHover={false}` turns the hover off.
  * Live Interviews is selected, so its group, Research Design, shows as selected; Expand opens the group again with the page still selected.
  */
 export const FloatingCollapsed: Story = {
