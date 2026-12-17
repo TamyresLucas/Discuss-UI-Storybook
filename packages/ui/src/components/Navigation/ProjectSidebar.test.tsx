@@ -286,17 +286,14 @@ describe('ProjectSidebar', () => {
     fireEvent.pointerEnter(wrapper, { pointerType: 'mouse' });
     // The open card is the one navigation; the rail stays in place, hidden and inert.
     const open = screen.getByRole('navigation', { name: 'Project' });
-    expect(open).toHaveClass('absolute', 'w-60');
+    expect(open).toHaveClass('absolute');
     expect(within(open).getByRole('button', { name: 'Overview' })).toHaveTextContent('Overview');
     fireEvent.click(within(open).getByRole('button', { name: 'Expand' }));
     expect(onCollapsedChange).toHaveBeenCalledWith(false);
     fireEvent.pointerLeave(wrapper);
-    // It folds away, then closes when the animation ends (at once with reduced motion).
+    // It shrinks back, then closes when the width transition ends (at once with reduced motion).
     const closing = screen.queryByRole('navigation', { name: 'Project' });
-    if (closing?.classList.contains('absolute')) {
-      expect(closing).toHaveClass('motion-safe:animate-sidebar-peek-out');
-      fireEvent.animationEnd(closing);
-    }
+    if (closing?.classList.contains('absolute')) fireEvent.transitionEnd(closing, { propertyName: 'width' });
     expect(screen.getByRole('navigation', { name: 'Project' })).not.toHaveClass('absolute');
   });
 
