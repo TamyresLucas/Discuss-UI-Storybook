@@ -42,6 +42,8 @@ export const States: Story = {
         { name: 'Checked', args: { defaultChecked: true } },
         { name: 'Disabled', args: { disabled: true } },
         { name: 'Indeterminate', args: { checked: 'indeterminate' } },
+        { name: 'Disabled checked', args: { disabled: true, defaultChecked: true } },
+        { name: 'Disabled indeterminate', args: { disabled: true, checked: 'indeterminate' } },
       ]}
       render={(a) => <Checkbox {...a} />}
     />
