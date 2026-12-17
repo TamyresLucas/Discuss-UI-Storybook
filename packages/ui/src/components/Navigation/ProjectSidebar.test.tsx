@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -269,6 +269,39 @@ describe('ProjectSidebar', () => {
     expect(expand).toHaveClass('size-9');
     fireEvent.click(expand);
     expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('floating and collapsed, opens as the full card over the page while the mouse is over it', () => {
+    const onCollapsedChange = vi.fn();
+    const { container } = render(
+      <ProjectSidebar aria-label="Project" variant="floating" collapsed onCollapsedChange={onCollapsedChange}>
+        <SidebarNavItem icon={<svg />} label="Overview" selected />
+      </ProjectSidebar>,
+    );
+    const wrapper = container.firstElementChild as HTMLElement;
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    // Touch does not open it.
+    fireEvent.pointerEnter(wrapper, { pointerType: 'touch' });
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    fireEvent.pointerEnter(wrapper, { pointerType: 'mouse' });
+    // The open card is the one navigation; the rail stays in place, hidden and inert.
+    const open = screen.getByRole('navigation', { name: 'Project' });
+    expect(open).toHaveClass('absolute', 'w-60');
+    expect(within(open).getByRole('button', { name: 'Overview' })).toHaveTextContent('Overview');
+    fireEvent.click(within(open).getByRole('button', { name: 'Expand' }));
+    expect(onCollapsedChange).toHaveBeenCalledWith(false);
+    fireEvent.pointerLeave(wrapper);
+    expect(screen.getByRole('navigation', { name: 'Project' })).not.toHaveClass('absolute');
+  });
+
+  it('with expandOnHover={false}, stays collapsed under the mouse', () => {
+    const { container } = render(
+      <ProjectSidebar aria-label="Project" variant="floating" collapsed expandOnHover={false}>
+        <SidebarNavItem icon={<svg />} label="Overview" />
+      </ProjectSidebar>,
+    );
+    fireEvent.pointerEnter(container.firstElementChild as HTMLElement, { pointerType: 'mouse' });
+    expect(screen.getByRole('navigation', { name: 'Project' })).not.toHaveClass('absolute');
   });
 
   it('without onCollapsedChange, has no collapse control', () => {

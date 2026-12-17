@@ -39,6 +39,11 @@ export interface ProjectSidebarProps extends Omit<React.HTMLAttributes<HTMLEleme
    * control lives elsewhere (e.g. the top bar).
    */
   onCollapsedChange?: (collapsed: boolean) => void;
+  /**
+   * Floating and collapsed only: while the mouse is over it, the sidebar opens as the full card, over the page (it doesn't push it), and closes
+   * again when the mouse leaves. Its top control then reads "Expand" and keeps it open. Default `true`.
+   */
+  expandOnHover?: boolean;
 }
 
 /**
@@ -46,7 +51,7 @@ export interface ProjectSidebarProps extends Omit<React.HTMLAttributes<HTMLEleme
  * section label, then its `SidebarNavItem`s stacked from the top. It has no header: the project's name lives in the top bar above the page.
  * `collapsed` turns it into the builder's secondary `NavRail`. `variant="floating"` draws it as a rounded card set into the page instead. The consumer owns which item is selected, whether it shows, and whether it is collapsed.
  */
-export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>(({ className, children, label, collapsed = false, variant = 'docked', onCollapsedChange, ...props }, ref) => {
+export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>(({ className, children, label, collapsed = false, variant = 'docked', onCollapsedChange, expandOnHover = true, ...props }, ref) => {
   const labelId = React.useId();
   // The collapse control, drawn by SidebarNavItem in whichever shape the sidebar's context gives it.
   const toggle = onCollapsedChange && (
@@ -54,16 +59,74 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
   );
   const floating = variant === 'floating';
   const context = React.useMemo(() => ({ collapsed, floating }), [collapsed, floating]);
+  const openContext = React.useMemo(() => ({ collapsed: false, floating }), [floating]);
+  // Floating and collapsed: open over the page while the mouse is over it (not on touch, where a tap would open it instead of following the item).
+  const [peeking, setPeeking] = React.useState(false);
+  React.useEffect(() => setPeeking(false), [collapsed]);
+
+  // The full card: the expanded sidebar, and the floating one opened over the page on hover.
+  const card = (extra: { className?: string; ref?: React.Ref<HTMLElement>; props?: React.HTMLAttributes<HTMLElement> } = {}) => (
+    <nav
+      ref={extra.ref}
+      className={cn(
+        'flex w-60 shrink-0 flex-col',
+        // Floating is plain surface (white in light mode); docked keeps the oat tint.
+        floating ? 'max-h-full self-start overflow-hidden rounded-lg border border-border bg-surface' : cn('h-full border-r border-border', tint),
+        extra.className,
+      )}
+      {...extra.props}
+    >
+      {/* At the top, with a separator under it. */}
+      {toggle && (
+        <div className={cn('shrink-0', floating ? 'px-1 pt-1' : 'px-3 pt-3')}>
+          <ul className={cn('border-b border-border', floating ? 'pb-1' : 'pb-2')}>{toggle}</ul>
+        </div>
+      )}
+      {/* Floating uses 4px padding and gaps, expanded or collapsed. */}
+      <div className={cn('flex min-h-0 flex-col overflow-y-auto', floating ? cn('gap-1 p-1', toggle && 'pt-1') : cn('gap-2 p-3', toggle && 'pt-2'))}>
+        {label && (
+          <p id={labelId} className="px-2 pt-1 text-ui-caption text-secondary-muted-foreground">
+            {label}
+          </p>
+        )}
+        <ul className={cn('flex flex-col', floating ? 'gap-1' : 'gap-2')} aria-labelledby={label ? labelId : undefined}>
+          {children}
+        </ul>
+      </div>
+    </nav>
+  );
+
   if (collapsed && floating) {
+    const peek = expandOnHover && peeking;
     return (
-      <ProjectSidebarItemContext.Provider value={context}>
-        <TooltipProvider>
-          <nav ref={ref} className={cn('flex max-h-full shrink-0 flex-col self-start overflow-y-auto rounded-lg border border-border bg-surface p-1', className)} {...props}>
-            {toggle && <ul className="mb-1 flex flex-col items-center border-b border-border pb-1">{toggle}</ul>}
-            <ul className="flex flex-col items-center gap-1">{children}</ul>
-          </nav>
-        </TooltipProvider>
-      </ProjectSidebarItemContext.Provider>
+      <div
+        // As tall as the page beside it, so the card opened over the page can grow to its full height (still capped by the page); only the
+        // sidebar itself takes the pointer, so the empty space below it doesn't open it.
+        className="pointer-events-none relative flex shrink-0 self-stretch"
+        onPointerEnter={(event) => expandOnHover && event.pointerType === 'mouse' && setPeeking(true)}
+        onPointerLeave={() => setPeeking(false)}
+      >
+        <ProjectSidebarItemContext.Provider value={context}>
+          <TooltipProvider>
+            {/* While open over the page, the rail keeps its place but is hidden and inert: the open card is the one navigation. */}
+            <nav
+              ref={ref}
+              inert={peek || undefined}
+              aria-hidden={peek || undefined}
+              className={cn('pointer-events-auto flex max-h-full shrink-0 flex-col self-start overflow-y-auto rounded-lg border border-border bg-surface p-1', peek && 'invisible', className)}
+              {...props}
+            >
+              {toggle && <ul className="mb-1 flex flex-col items-center border-b border-border pb-1">{toggle}</ul>}
+              <ul className="flex flex-col items-center gap-1">{children}</ul>
+            </nav>
+          </TooltipProvider>
+        </ProjectSidebarItemContext.Provider>
+        {peek && (
+          <ProjectSidebarItemContext.Provider value={openContext}>
+            {card({ className: 'pointer-events-auto absolute top-0 left-0 z-30 shadow-md', props: { 'aria-label': props['aria-label'] } })}
+          </ProjectSidebarItemContext.Provider>
+        )}
+      </div>
     );
   }
   if (collapsed) {
@@ -83,36 +146,9 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
     );
   }
   return (
-  <ProjectSidebarItemContext.Provider value={context}>
-  <nav
-    ref={ref}
-    className={cn(
-      'flex w-60 shrink-0 flex-col',
-      // Floating is plain surface (white in light mode); docked keeps the oat tint.
-      floating ? 'max-h-full self-start overflow-hidden rounded-lg border border-border bg-surface' : cn('h-full border-r border-border', tint),
-      className,
-    )}
-    {...props}
-  >
-    {/* At the top, with a separator under it. */}
-    {toggle && (
-      <div className={cn('shrink-0', floating ? 'px-1 pt-1' : 'px-3 pt-3')}>
-        <ul className={cn('border-b border-border', floating ? 'pb-1' : 'pb-2')}>{toggle}</ul>
-      </div>
-    )}
-    {/* Floating uses 4px padding and gaps, expanded or collapsed. */}
-    <div className={cn('flex min-h-0 flex-col overflow-y-auto', floating ? cn('gap-1 p-1', toggle && 'pt-1') : cn('gap-2 p-3', toggle && 'pt-2'))}>
-      {label && (
-        <p id={labelId} className="px-2 pt-1 text-ui-caption text-secondary-muted-foreground">
-          {label}
-        </p>
-      )}
-      <ul className={cn('flex flex-col', floating ? 'gap-1' : 'gap-2')} aria-labelledby={label ? labelId : undefined}>
-        {children}
-      </ul>
-    </div>
-  </nav>
-  </ProjectSidebarItemContext.Provider>
+    <ProjectSidebarItemContext.Provider value={context}>
+      {card({ className, ref, props })}
+    </ProjectSidebarItemContext.Provider>
   );
 });
 ProjectSidebar.displayName = 'ProjectSidebar';
