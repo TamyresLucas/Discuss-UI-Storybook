@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Also called: Side drawer, Side panel. A panel that slides in from the left or right edge, the full height of the screen: navigation, a list to pick from, details or settings beside the page. On Radix Dialog: focus is trapped, Escape or a click on the scrim closes it. Same scrim as Dialog. Source: shadcn.',
+          'Also called: Side drawer, Side panel. A panel that slides in from the left or right edge, the full height of the screen: navigation, a list to pick from, details or settings beside the page. On Radix Dialog: focus is trapped, Escape or a click outside closes it. No dark scrim: a drop shadow separates it from the page. Source: shadcn.',
       },
     },
   },

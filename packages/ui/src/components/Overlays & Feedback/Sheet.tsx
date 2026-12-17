@@ -7,7 +7,8 @@ import { Button } from '../Buttons & Actions/Button';
 
 /**
  * A panel that slides in from the left or right edge, the full height of the screen: navigation, a list to pick from, details or settings beside the page.
- * Built on Radix Dialog, as shadcn's Sheet: focus is trapped, Escape or a click on the scrim closes it. Same scrim as Dialog.
+ * Built on Radix Dialog, as shadcn's Sheet: focus is trapped, Escape or a click outside closes it. No dark scrim: the page stays as it is and a drop shadow
+ * separates the panel from it (Tamy, 2026-12-17).
  */
 export const Sheet = SheetPrimitive.Root;
 export const SheetTrigger = SheetPrimitive.Trigger;
@@ -32,14 +33,15 @@ const SIDE: Record<SheetSide, string> = {
 export const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Content>, SheetContentProps>(
   ({ className, children, side = 'right', closeLabel = 'Close', hideClose, ...props }, ref) => (
     <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay style={{ zIndex: 'var(--sys-z-30)' }} className="fixed inset-0 bg-primary/30" />
+      {/* Invisible: it only catches the click outside that closes the sheet. */}
+      <SheetPrimitive.Overlay style={{ zIndex: 'var(--sys-z-30)' }} className="fixed inset-0 bg-transparent" />
       <SheetPrimitive.Content
         ref={ref}
         data-side={side}
         style={{ zIndex: 'var(--sys-z-30)' }}
         className={cn(
           // 384px wide, never wider than the screen less 48px, so the page behind still shows.
-          'fixed inset-y-0 flex w-96 max-w-[calc(100%-var(--sys-space-12))] flex-col border-border bg-surface shadow-lg outline-none',
+          'fixed inset-y-0 flex w-96 max-w-[calc(100%-var(--sys-space-12))] flex-col border-border bg-surface shadow-2xl outline-none',
           SIDE[side],
           className,
         )}

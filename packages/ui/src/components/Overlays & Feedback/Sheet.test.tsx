@@ -60,6 +60,19 @@ describe('Sheet', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('has no dark scrim, only a drop shadow; a click outside still closes it', async () => {
+    const user = userEvent.setup();
+    render(<Example side="left" />);
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    const sheet = await screen.findByRole('dialog');
+    expect(sheet.className).toContain('shadow-2xl');
+    const overlay = document.querySelector('[data-state=open].fixed.inset-0') as HTMLElement;
+    expect(overlay.className).toContain('bg-transparent');
+    expect(overlay.className).not.toMatch(/bg-primary/);
+    await user.click(overlay);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('has no accessibility violations when open', async () => {
     const user = userEvent.setup();
     render(<Example side="left" />);
