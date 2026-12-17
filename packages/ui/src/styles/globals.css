@@ -511,3 +511,10 @@ body {
   transition-timing-function: var(--sys-motion-easing-standard);
 }
 
+/* A rail's selected fill sliding from the old item to the new one (ProjectSidebar floating collapsed, NavRail). Behind `motion-safe:`. */
+@utility transition-rail-indicator {
+  transition-property: top, left, width, height;
+  transition-duration: var(--sys-motion-duration-base);
+  transition-timing-function: var(--sys-motion-easing-standard);
+}
+

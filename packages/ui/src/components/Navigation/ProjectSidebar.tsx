@@ -60,6 +60,32 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
   const floating = variant === 'floating';
   const context = React.useMemo(() => ({ collapsed, floating }), [collapsed, floating]);
   const openContext = React.useMemo(() => ({ collapsed: false, floating }), [floating]);
+  // Collapsed and floating, the selected fill is one indicator that slides from item to item when the selection changes.
+  const slides = collapsed && floating;
+  const railContext = React.useMemo(() => ({ collapsed, floating, slides }), [collapsed, floating, slides]);
+  const railListRef = React.useRef<HTMLUListElement | null>(null);
+  const [indicator, setIndicator] = React.useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  const [indicatorMoves, setIndicatorMoves] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const list = railListRef.current;
+    if (!slides || !list) return;
+    const measure = () => {
+      const current = list.querySelector<HTMLElement>('[aria-current]');
+      const next = current ? { top: current.offsetTop, left: current.offsetLeft, width: current.offsetWidth, height: current.offsetHeight } : null;
+      setIndicator((prev) =>
+        prev && next && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height ? prev : next,
+      );
+    };
+    measure();
+    const mutations = new MutationObserver(measure);
+    mutations.observe(list, { attributes: true, attributeFilter: ['aria-current'], subtree: true, childList: true });
+    // Only after the first position, so it doesn't slide in from the top on mount.
+    const frame = requestAnimationFrame(() => setIndicatorMoves(true));
+    return () => {
+      mutations.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [slides]);
   // Floating and collapsed: open over the page while the mouse is over it (not on touch, where a tap would open it instead of following the item).
   // It grows from the rail's size to its full size and shrinks back: `opening` mounts it at the rail's size, `open` is full size, `closing`
   // shrinks it back and keeps it on screen until it has.
@@ -162,7 +188,7 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
         onPointerEnter={open}
         onPointerLeave={close}
       >
-        <ProjectSidebarItemContext.Provider value={context}>
+        <ProjectSidebarItemContext.Provider value={railContext}>
           <TooltipProvider>
             {/* While open over the page, the rail stays under the card but is inert: the open card is the one navigation. */}
             <nav
@@ -173,7 +199,23 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
               {...props}
             >
               {toggle && <ul className="mb-1 flex flex-col items-center border-b border-border pb-1">{toggle}</ul>}
-              <ul className="flex flex-col items-center gap-1">{children}</ul>
+              <div className="relative">
+                {indicator && (
+                  <span
+                    aria-hidden
+                    data-slot="selected-indicator"
+                    className={cn(
+                      // The selected square's fill: secondary with overlay-dark-5 over it.
+                      'pointer-events-none absolute rounded-md bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5',
+                      indicatorMoves && 'motion-safe:transition-rail-indicator',
+                    )}
+                    style={indicator}
+                  />
+                )}
+                <ul ref={railListRef} className="relative flex flex-col items-center gap-1">
+                  {children}
+                </ul>
+              </div>
             </nav>
           </TooltipProvider>
         </ProjectSidebarItemContext.Provider>
