@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { Button } from '../Buttons & Actions/Button';
 import { VariantGrid } from '../shared/VariantGrid';
 import { Input } from './Input';
 
@@ -19,6 +20,7 @@ const meta = {
   tags: ['autodocs', 'status:stable', 'source-shadcn'],
   argTypes: {
     status: { control: 'inline-radio', options: ['default', 'success', 'error'] },
+    size: { control: 'inline-radio', options: ['md', 'sm'] },
     disabled: { control: 'boolean' },
   },
   args: { placeholder: 'you@example.com', 'aria-label': 'Email' },
@@ -55,4 +57,27 @@ export const States: Story = {
       )}
     />
   ),
+};
+
+/** `size="sm"` is the small button's height (32px) with 14px text. Use it inside table rows and other dense UI. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Input {...args} aria-label="Email (medium)" />
+        <Button variant="outline">Save</Button>
+      </div>
+      <div className="flex items-center gap-2">
+        <Input {...args} size="sm" aria-label="Email (small)" />
+        <Button variant="outline" size="sm">
+          Save
+        </Button>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const small = canvas.getByRole('textbox', { name: 'Email (small)' });
+    await expect(small.getBoundingClientRect().height).toBe(canvas.getAllByRole('button', { name: 'Save' })[1]!.getBoundingClientRect().height);
+  },
 };
