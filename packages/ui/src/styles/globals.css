@@ -501,7 +501,17 @@ body {
   animation: sheet-in-right var(--sys-motion-duration-slow) var(--sys-motion-easing-decelerate);
 }
 
-/* A rail's selected fill sliding from the old item to the new one (NavRail). Behind `motion-safe:`. */
+/*
+ * ProjectSidebar, floating and collapsed: the card opened over the page on hover grows from the rail's size to its full size, and shrinks
+ * back on close. Applied behind `motion-safe:`, so reduced motion opens and closes at once.
+ */
+@utility transition-sidebar-peek {
+  transition-property: width, height;
+  transition-duration: var(--sys-motion-duration-base);
+  transition-timing-function: var(--sys-motion-easing-standard);
+}
+
+/* A rail's selected fill sliding from the old item to the new one (ProjectSidebar floating collapsed, NavRail). Behind `motion-safe:`. */
 @utility transition-rail-indicator {
   transition-property: top, left, width, height;
   transition-duration: var(--sys-motion-duration-base);

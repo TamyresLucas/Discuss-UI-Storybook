@@ -42,7 +42,7 @@ export interface SidebarNavItemProps extends Omit<React.ButtonHTMLAttributes<HTM
  */
 export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItemProps>(
   ({ className, icon, label, selected = false, expandable = false, expanded, defaultExpanded = false, onExpandedChange, children, type = 'button', ...props }, ref) => {
-    const { collapsed, floating } = React.useContext(ProjectSidebarItemContext);
+    const { collapsed, floating, slides } = React.useContext(ProjectSidebarItemContext);
     const hasSelectedPage = expandable && React.Children.toArray(children).some((child) => React.isValidElement<{ selected?: boolean }>(child) && child.props.selected);
     // Collapsed, a group's pages are hidden, so the group itself shows as selected when one of them is.
     const holdsSelected = collapsed && hasSelectedPage;
@@ -60,7 +60,8 @@ export const SidebarNavItem = React.forwardRef<HTMLButtonElement, SidebarNavItem
                 className={cn(
                   'flex size-9 cursor-pointer items-center justify-center rounded-md outline-offset-2 transition-colors disabled:pointer-events-none disabled:opacity-50',
                   // The same fills as a NavRailItem square: selected is secondary with overlay-dark-5 over it; hover is accent-soft over either.
-                  showSelected ? 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 text-surface-foreground' : 'text-secondary-muted-foreground',
+                  // When the sidebar slides one indicator between items, that indicator is the fill.
+                  showSelected ? cn('text-surface-foreground', !slides && 'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5') : 'text-secondary-muted-foreground',
                   'hover:bg-accent-soft hover:bg-none hover:text-accent-soft-foreground',
                   className,
                 )}
