@@ -51,7 +51,7 @@ recorded rationale.
 | 8 | Tab Item | shadcn | Stable |
 | 9 | Collapsible | shadcn | Planned |
 | 10 | Command Palette | shadcn | Planned |
-| 11 | Sheet | shadcn | Planned |
+| 11 | Sheet (Side drawer, left and right) | shadcn | Review |
 | 12 | Scroll Area | shadcn | Planned |
 
 ## Components / Actions

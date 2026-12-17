@@ -61,7 +61,7 @@ export const SelectContent = React.forwardRef<React.ElementRef<typeof SelectPrim
         // allows raw var() consumption via inline style rather than a
         // Tailwind class, arbitrary-value bracket syntax included.
         style={{
-          zIndex: 'var(--sys-z-20)',
+          zIndex: 'var(--sys-z-40)',
           width: position === 'popper' ? 'var(--radix-select-trigger-width)' : undefined,
         }}
         className={cn(

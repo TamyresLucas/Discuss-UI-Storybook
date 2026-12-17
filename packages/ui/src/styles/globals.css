@@ -479,3 +479,25 @@ body {
   stroke-dasharray: 1 1;
   animation: ai-draw-on 2.4s ease-in-out infinite;
 }
+
+/* Sheet: slides in from its edge on open, with the motion tokens. Applied behind `motion-safe:`, so reduced motion shows it in place. */
+@keyframes sheet-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@utility animate-sheet-in-left {
+  animation: sheet-in-left var(--sys-motion-duration-slow) var(--sys-motion-easing-decelerate);
+}
+
+@utility animate-sheet-in-right {
+  animation: sheet-in-right var(--sys-motion-duration-slow) var(--sys-motion-easing-decelerate);
+}
+
