@@ -130,7 +130,8 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
       className={cn(
         'group/row border-b border-border bg-table-row transition-colors last:border-b-0',
         'group-data-[striped]/table:even:bg-table-row-alternate',
-        'data-[state=selected]:bg-table-row-selected group-data-[striped]/table:even:data-[state=selected]:bg-table-row-selected-alternate',
+        // One selected colour on every row, striped or not (the stripe rule is more specific, so even rows need their own).
+        'data-[state=selected]:bg-table-row-selected group-data-[striped]/table:even:data-[state=selected]:bg-table-row-selected',
         'hover:bg-table-row-hover group-data-[striped]/table:even:hover:bg-table-row-hover',
         'data-[state=selected]:hover:bg-table-row-hover group-data-[striped]/table:even:data-[state=selected]:hover:bg-table-row-hover',
         className,
@@ -147,8 +148,8 @@ export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCel
   align?: Align;
   /**
    * `col` (default) heads a column, in `TableHeader`. `row` heads a row: put it first in a `TableRow` in the body (e.g. the row's number or
-   * name). A row header takes the oat background with `headerTone="oat"`, `table-row-header-selected` (the selected
-   * fill with 5% `accent-soft-foreground`) when its row is selected, the row's hover colour, and the selected row's accent edge.
+   * name). A row header takes the oat background with `headerTone="oat"`, its row's selected colour (`table-row-selected`, the same
+   * on every row) when its row is selected, the row's hover colour, and the selected row's accent edge.
    */
   scope?: 'col' | 'row';
   /**
@@ -186,14 +187,12 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           scope === 'row' && [
             // A row header sits in a body row: a cell's padding, and the row's hover and selected states over the oat.
             'py-1.5',
-            'group-data-[state=selected]/row:bg-table-row-header-selected',
-            'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
+            'group-data-[state=selected]/row:bg-table-row-selected',
             'group-hover/row:bg-table-row-hover',
             // ...and over the oat header tone, which is just as specific as plain hover.
             'group-data-[header-tone=oat]/table:group-hover/row:bg-table-row-hover',
             // Hover wins over selected: each selected rule has a hover rule just as specific.
             'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
-            'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
             'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
           ],
           checkbox ? 'w-11 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',
