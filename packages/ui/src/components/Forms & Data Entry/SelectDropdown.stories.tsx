@@ -3,6 +3,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { Gear } from '@phosphor-icons/react';
 
+import { Button } from '../Buttons & Actions/Button';
 import { Field } from './Field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from './Select';
 
@@ -88,4 +89,33 @@ export const WithIcon: Story = {
       </Select>
     </div>
   ),
+};
+
+/** `size="sm"` on `SelectTrigger` is the small button's height (32px) with 14px text. Use it inside table rows and other dense UI. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-3">
+      {(['md', 'sm'] as const).map((size) => (
+        <div key={size} className="flex items-center gap-2">
+          <Select {...args}>
+            <SelectTrigger size={size} aria-label={size === 'sm' ? 'Language (small)' : 'Language (medium)'} className="w-48">
+              <SelectValue placeholder="Select a language" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="en">English</SelectItem>
+              <SelectItem value="pt">Portuguese</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button variant="outline" size={size}>
+            Apply
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const small = canvas.getByRole('combobox', { name: 'Language (small)' });
+    await expect(small.getBoundingClientRect().height).toBe(canvas.getAllByRole('button', { name: 'Apply' })[1]!.getBoundingClientRect().height);
+  },
 };

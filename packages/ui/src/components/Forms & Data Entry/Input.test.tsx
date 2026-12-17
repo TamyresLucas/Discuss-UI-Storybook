@@ -43,6 +43,18 @@ describe('Input', () => {
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAccessibleDescription('Enter your email address');
   });
 
+  it('is 40px by default and 32px with size="sm", like the small button', () => {
+    render(
+      <>
+        <Input aria-label="Medium" />
+        <Input aria-label="Small" size="sm" />
+      </>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Medium' })).toHaveClass('h-10', 'text-ui-input-value');
+    expect(screen.getByRole('textbox', { name: 'Small' })).toHaveClass('h-8', 'rounded-sm', 'text-body-small');
+    expect(screen.getByRole('textbox', { name: 'Small' })).not.toHaveAttribute('size');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Input aria-label="Email" />);
     expect(await axe(container)).toHaveNoViolations();

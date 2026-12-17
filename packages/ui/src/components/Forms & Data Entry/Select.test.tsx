@@ -22,6 +22,25 @@ function renderLanguageSelect(props: React.ComponentProps<typeof Select> = {}) {
 }
 
 describe('Select', () => {
+  it('is 40px by default and 32px with size="sm", like the small button', () => {
+    render(
+      <>
+        <Select>
+          <SelectTrigger aria-label="Medium">
+            <SelectValue placeholder="Pick" />
+          </SelectTrigger>
+        </Select>
+        <Select>
+          <SelectTrigger aria-label="Small" size="sm">
+            <SelectValue placeholder="Pick" />
+          </SelectTrigger>
+        </Select>
+      </>,
+    );
+    expect(screen.getByRole('combobox', { name: 'Medium' })).toHaveClass('h-10', 'text-ui-input-value');
+    expect(screen.getByRole('combobox', { name: 'Small' })).toHaveClass('h-8', 'rounded-sm', 'text-body-small');
+  });
+
   it('shows the placeholder before a value is chosen', () => {
     renderLanguageSelect();
     expect(screen.getByRole('combobox', { name: 'Language' })).toHaveTextContent('Select a language');
