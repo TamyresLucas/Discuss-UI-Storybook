@@ -8,11 +8,13 @@ export interface SearchBarProps extends Omit<React.InputHTMLAttributes<HTMLInput
   onClear?: () => void;
   /** Label for the clear button. */
   clearLabel?: string;
+  /** `md` (default) is 40px tall. `sm` is 32px with 14px text, the height of a small button: use it inside table rows and other dense UI. */
+  size?: 'md' | 'sm';
 }
 
-// Figma: Search Bar (18) — 40px, 1px muted border; focused/filled gets a 2px accent border.
+// Figma: Search Bar (18) — 40px, 1px muted border; focused/filled gets a 2px accent border. Small matches Button `sm`: 32px, 6px radius.
 export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
-  ({ className, value, defaultValue, onChange, onClear, clearLabel = 'Clear search', disabled, ...props }, ref) => {
+  ({ className, value, defaultValue, onChange, onClear, clearLabel = 'Clear search', disabled, size = 'md', ...props }, ref) => {
     const innerRef = React.useRef<HTMLInputElement>(null);
     React.useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
     const [uncontrolled, setUncontrolled] = React.useState(String(defaultValue ?? ''));
@@ -33,7 +35,8 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
     return (
       <div
         className={cn(
-          'flex h-10 w-full items-center gap-2 rounded-md border bg-surface px-3 py-2 transition-colors',
+          'flex w-full items-center border bg-surface transition-colors',
+          size === 'sm' ? 'h-8 gap-1.5 rounded-sm px-2.5 py-1.5' : 'h-10 gap-2 rounded-md px-3 py-2',
           'border-input-muted focus-within:border-input-accent focus-within:ring-1 focus-within:ring-input-accent',
           current !== '' && 'border-input-accent ring-1 ring-input-accent',
           disabled && 'opacity-50',
@@ -52,7 +55,10 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
             setUncontrolled(event.target.value);
             onChange?.(event);
           }}
-          className="min-w-0 flex-1 bg-transparent text-ui-input-value text-surface-foreground outline-none placeholder:text-muted-foreground"
+          className={cn(
+            'min-w-0 flex-1 bg-transparent text-surface-foreground outline-none placeholder:text-muted-foreground',
+            size === 'sm' ? 'text-body-small' : 'text-ui-input-value',
+          )}
           {...props}
         />
         {current !== '' && !disabled && (

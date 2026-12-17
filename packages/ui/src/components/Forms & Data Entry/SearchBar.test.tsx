@@ -34,6 +34,19 @@ describe('SearchBar', () => {
     expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
   });
 
+  it('is 40px by default and 32px with size="sm", like the small button', () => {
+    render(
+      <>
+        <SearchBar aria-label="Medium" />
+        <SearchBar aria-label="Small" size="sm" />
+      </>,
+    );
+    expect(screen.getByRole('searchbox', { name: 'Medium' }).parentElement).toHaveClass('h-10');
+    expect(screen.getByRole('searchbox', { name: 'Small' }).parentElement).toHaveClass('h-8', 'rounded-sm');
+    expect(screen.getByRole('searchbox', { name: 'Small' })).toHaveClass('text-body-small');
+    expect(screen.getByRole('searchbox', { name: 'Small' })).not.toHaveAttribute('size');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<SearchBar aria-label="Search" />);
     expect(await axe(container)).toHaveNoViolations();
