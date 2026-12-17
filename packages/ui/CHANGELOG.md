@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.57.1
+
+### Patch Changes
+
+- [#256](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/256) [`171b6d9`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/171b6d9baf8494b22c05a22864066bf78748fedb) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Dialog: a dialog with no `DialogBody` (a header and a footer only, like a confirmation) no longer shows the border under the header or above the footer, so the description reads as the body. Dialogs with a body keep both borders. `DialogHeader`, `DialogBody` and `DialogFooter` now carry `data-slot` attributes.
+
 ## 0.57.0
 
 ### Minor Changes
