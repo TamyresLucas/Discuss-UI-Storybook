@@ -1,5 +1,46 @@
 # @discuss-ds/ui
 
+## 0.57.0
+
+### Minor Changes
+
+- [#252](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/252) [`19b5cfc`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/19b5cfccd2fe4c6c7cef740f55bf4427470a7329) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Checkbox: checked and indeterminate boxes use the `accent` fill (orchid-500) across the app. Inside a Table they keep the darker `accent-foreground` (orchid-600), so a ticked row stands out against the light plum selected-row fill. Disabled checkboxes no longer fade to 50%: they use muted plum (`input-muted` border, and fill when ticked), and CheckboxField's label turns `muted-foreground` instead of fading.
+
+- [#249](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/249) [`66f9b9b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/66f9b9bb9a1c192eb6f90dd313eaac229da5654d) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Add `ColumnsPanel`, a side panel that shows, hides and reorders a table's columns: a checkbox per column, drag or arrow-key reordering, locked columns and an optional badge per row. It holds no state, so it can drive a controlled `DataTable`'s `columnVisibility` and `columnOrder`.
+  
+  Add the `sys.color.muted-soft` token (`bg-muted-soft`): a very light muted plum fill for a disabled or locked row (plum-muted-50; in dark mode, half of `muted` over the surface).
+
+- [#251](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/251) [`8e664fb`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/8e664fb4213b0bb2d95dd8f44c3fedef8ade68a5) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable: `variant="card"` puts the toolbar, the table and the bottom bar in one bordered card (Figma: Respondents). The toolbar and bottom bar get padding and a divider, and the table drops its own border, so the header row runs to the card's edges with square corners. New `footerContent` prop for the left of the bottom bar, e.g. a row count. With row selection, each row's checkbox is now its row header (`TableHead scope="row"`), with a divider on its right that runs up through the select-all cell. Table: new `bordered` prop (default `true`) to turn off the table's own rounded border. The checkbox, expander and pin columns are square (44px, 32px when compact) with the control centred; in a sized table the last column takes any extra width. New `toolbarActions` prop for buttons on the right of the toolbar (e.g. Filters, Views); the Columns menu button now uses the columns icon. Controls inside rows and the filter row now use the small size (`size="sm"` on Input and SelectTrigger) instead of class overrides.
+
+- [#246](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/246) [`c6215f5`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/c6215f592e4e6792ae495e19ea4c3b49ccd771ca) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - New `Drawer` (bottom sheet), shadcn's Drawer on vaul: `Drawer`, `DrawerTrigger`, `DrawerClose`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter`. It slides up from the bottom of the screen on the same scrim as `Dialog`, traps focus, closes with Escape, a tap on the scrim or a swipe down, is never taller than the screen less 96px (the body scrolls), and its footer clears a phone's home indicator. Adds the `vaul` dependency.
+
+- [#253](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/253) [`4502ac7`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/4502ac7da6595383931fa4e02b8a8b58e89dd2f6) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Input: new `size="sm"`, 32px tall with 14px text and a 6px radius, the height of a small button. Use it inside table rows and other dense UI. `md` (40px) stays the default.
+
+- [#248](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/248) [`776b789`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/776b789c28b84b2c7c5f4c5e0086e6b514aca28a) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `ProjectSidebar` gets `variant="floating"`: a white card set into the page (a border all round, `radius-lg` corners, 4px padding and gaps, as tall as its items) with 36px rows. Collapsed, it is a card of 36px icon squares with no captions, each showing its label in a tooltip.
+  
+  An `expandable` `SidebarNavItem` now opens and closes its group when clicked (Radix Collapsible; `expanded` / `defaultExpanded` / `onExpandedChange`), showing its pages, the new `SidebarNavSubItem`, in a bordered list under the row. In a collapsed sidebar a group shows as selected (`aria-current="true"`) while one of its pages is; uncontrolled, it starts open while it holds the selected page, so expanding the sidebar shows that page still selected.
+  
+  `ProjectSidebar` gets `onCollapsedChange`: with it, the sidebar shows its own collapse control at the top, with a separator under it — a "Collapse" row when expanded, an "Expand" item in the rail's shape when collapsed.
+
+- [#246](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/246) [`b47ec8d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b47ec8dd370e3f895b353e94e7460fc9d6e2b2da) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - New radius token `3xl` (32px, `rounded-3xl`), one step above `2xl`, for large media tiles such as a camera preview. Additive: no existing radius changes.
+
+- [#254](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/254) [`50c0d73`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/50c0d736134a8abf6763d7700af5a5254f63ca41) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - SearchBar: new `size="sm"`, 32px tall with 14px text and a 6px radius, the height of a small button. Use it inside table rows and other dense UI. `md` (40px) stays the default.
+
+- [#251](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/251) [`6c2bb1e`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/6c2bb1ecedf4cfa56260f04361c5cf7e190b1d34) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Select: `SelectTrigger` takes a new `size="sm"`, 32px tall with 14px text and a 6px radius, the height of a small button. Use it inside table rows and other dense UI. `md` (40px) stays the default.
+
+- [#250](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/250) [`577e0ce`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/577e0cef207182dd0ad8ad8f4249c94f0cd6e147) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Give selected table rows a background and document table header tones.
+  
+  - Tokens: add the `sys.color.table-*` group: header, row, alternate row, hover, selected, selected on a stripe, the selected row header (the selected fill with 5% `accent-soft-foreground` over it) and the selected edge, in light and dark.
+  - `Table`: a new `headerTone="oat"` prop tints the column header row and row headers with the oat `table-header` background. `TableHead` takes `scope="row"` for a row header in the body, with a divider on its right; `divider` draws the same line on the column header above them.
+  - `TableRow`: a selected row now fills with `table-row-selected` (orchid-50), or `table-row-selected-alternate` (accent-soft; its row header the same with 5% `accent-soft-foreground` over it) on a stripe. Hover (`table-row-hover`) is orchid-200, darker than both. Hover still wins over a selected row.
+  - `Tag`: inside a `Table` (now marked `data-slot="table"`), a tag's border takes its text colour at 60%; elsewhere it keeps its light border.
+  - `DataTable`: pinned body cells take their row's background, so selection, hover and stripes show through them; pinned and sticky headers follow `headerTone`.
+
+### Patch Changes
+
+- Updated dependencies [[`66f9b9b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/66f9b9bb9a1c192eb6f90dd313eaac229da5654d), [`b47ec8d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b47ec8dd370e3f895b353e94e7460fc9d6e2b2da), [`577e0ce`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/577e0cef207182dd0ad8ad8f4249c94f0cd6e147)]:
+  - @discuss-ds/tokens@0.6.0
+
 ## 0.56.1
 
 ### Patch Changes

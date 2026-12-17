@@ -1,5 +1,23 @@
 # @discuss-ds/tokens
 
+## 0.6.0
+
+### Minor Changes
+
+- [#249](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/249) [`66f9b9b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/66f9b9bb9a1c192eb6f90dd313eaac229da5654d) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Add `ColumnsPanel`, a side panel that shows, hides and reorders a table's columns: a checkbox per column, drag or arrow-key reordering, locked columns and an optional badge per row. It holds no state, so it can drive a controlled `DataTable`'s `columnVisibility` and `columnOrder`.
+  
+  Add the `sys.color.muted-soft` token (`bg-muted-soft`): a very light muted plum fill for a disabled or locked row (plum-muted-50; in dark mode, half of `muted` over the surface).
+
+- [#246](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/246) [`b47ec8d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b47ec8dd370e3f895b353e94e7460fc9d6e2b2da) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - New radius token `3xl` (32px, `rounded-3xl`), one step above `2xl`, for large media tiles such as a camera preview. Additive: no existing radius changes.
+
+- [#250](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/250) [`577e0ce`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/577e0cef207182dd0ad8ad8f4249c94f0cd6e147) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Give selected table rows a background and document table header tones.
+  
+  - Tokens: add the `sys.color.table-*` group: header, row, alternate row, hover, selected, selected on a stripe, the selected row header (the selected fill with 5% `accent-soft-foreground` over it) and the selected edge, in light and dark.
+  - `Table`: a new `headerTone="oat"` prop tints the column header row and row headers with the oat `table-header` background. `TableHead` takes `scope="row"` for a row header in the body, with a divider on its right; `divider` draws the same line on the column header above them.
+  - `TableRow`: a selected row now fills with `table-row-selected` (orchid-50), or `table-row-selected-alternate` (accent-soft; its row header the same with 5% `accent-soft-foreground` over it) on a stripe. Hover (`table-row-hover`) is orchid-200, darker than both. Hover still wins over a selected row.
+  - `Tag`: inside a `Table` (now marked `data-slot="table"`), a tag's border takes its text colour at 60%; elsewhere it keeps its light border.
+  - `DataTable`: pinned body cells take their row's background, so selection, hover and stripes show through them; pinned and sticky headers follow `headerTone`.
+
 ## 0.5.0
 
 ### Minor Changes
