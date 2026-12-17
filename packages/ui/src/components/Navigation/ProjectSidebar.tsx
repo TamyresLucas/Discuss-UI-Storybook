@@ -62,7 +62,12 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
   const openContext = React.useMemo(() => ({ collapsed: false, floating }), [floating]);
   // Floating and collapsed: open over the page while the mouse is over it (not on touch, where a tap would open it instead of following the item).
   const [peeking, setPeeking] = React.useState(false);
-  React.useEffect(() => setPeeking(false), [collapsed]);
+  // Closed again whenever `collapsed` changes (e.g. Expand, then Collapse with the mouse elsewhere): reset while rendering, not in an effect.
+  const [peekCollapsed, setPeekCollapsed] = React.useState(collapsed);
+  if (peekCollapsed !== collapsed) {
+    setPeekCollapsed(collapsed);
+    setPeeking(false);
+  }
 
   // The full card: the expanded sidebar, and the floating one opened over the page on hover.
   const card = (extra: { className?: string; ref?: React.Ref<HTMLElement>; props?: React.HTMLAttributes<HTMLElement> } = {}) => (
