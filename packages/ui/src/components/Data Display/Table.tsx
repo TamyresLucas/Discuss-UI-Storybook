@@ -12,6 +12,11 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
    * headers apart from the data (Figma: Respondents table). `default` leaves them on the surface.
    */
   headerTone?: 'default' | 'oat';
+  /**
+   * Draws the table's own rounded border (default). Turn it off when the table sits inside a card that already has one, e.g. under a
+   * toolbar: the header row then runs to the card's edges with square corners.
+   */
+  bordered?: boolean;
   /** Class names for the scroll area around the `<table>`, e.g. `max-h-96` to scroll the rows. */
   containerClassName?: string;
   /** Ref to the element that scrolls the `<table>`, e.g. for virtualization or infinite scrolling. */
@@ -25,7 +30,7 @@ const thumb = 'relative flex-1 rounded-full bg-border hover:bg-input-muted';
 // Scrolling uses Radix ScrollArea, so the vertical scrollbar can start below the header (its `top` is the header's measured height, a
 // data value like a column width) and the rows scroll under a sticky header without the bar running past it.
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, containerClassName, containerRef, striped, headerTone = 'default', children, ...props }, ref) => {
+  ({ className, containerClassName, containerRef, striped, headerTone = 'default', bordered = true, children, ...props }, ref) => {
     const tableRef = React.useRef<HTMLTableElement | null>(null);
     const viewportRef = React.useRef<HTMLDivElement | null>(null);
     React.useImperativeHandle(ref, () => tableRef.current as HTMLTableElement, []);
@@ -52,7 +57,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
     }, [children]);
 
     return (
-      <ScrollArea.Root type="auto" className="relative w-full overflow-hidden rounded-lg border border-border bg-surface">
+      <ScrollArea.Root type="auto" className={cn('relative w-full overflow-hidden bg-surface', bordered && 'rounded-lg border border-border')}>
         <ScrollArea.Viewport
           ref={viewportRef}
           data-overflow-y={overflowY ? '' : undefined}
@@ -191,7 +196,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
             'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
           ],
-          checkbox ? 'w-13 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',
+          checkbox ? 'w-11 px-0 text-center' : scope === 'row' ? 'px-4' : 'px-4 py-3',
           align === 'right' ? 'text-right' : 'text-left',
           resizer && 'relative',
           className,
@@ -208,7 +213,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             {caret}
           </button>
         ) : checkbox ? (
-          <div className="flex items-center justify-center">{children}</div>
+          <div className="flex w-full items-center justify-center">{children}</div>
         ) : (
           children
         )}
@@ -238,14 +243,14 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
       className={cn(
         'h-11 text-body-small',
         'group-data-[state=selected]/row:first:border-l-2 group-data-[state=selected]/row:first:border-l-table-row-selected-edge',
-        checkbox ? 'w-13 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-1.5',
+        checkbox ? 'w-11 px-0 text-center' : actions ? 'px-4 py-1.5 text-right' : 'px-4 py-1.5',
         align === 'right' && 'text-right',
         muted ? 'text-secondary-muted-foreground' : 'text-surface-foreground',
         className,
       )}
       {...props}
     >
-      {checkbox ? <div className="flex items-center justify-center">{children}</div> : actions ? <div className="flex items-start justify-end gap-1">{children}</div> : children}
+      {checkbox ? <div className="flex w-full items-center justify-center">{children}</div> : actions ? <div className="flex items-start justify-end gap-1">{children}</div> : children}
     </td>
   ),
 );

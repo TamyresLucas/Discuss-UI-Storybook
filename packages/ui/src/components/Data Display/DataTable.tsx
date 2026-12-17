@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { CaretDown, CaretRight, PushPin, Rows, Sliders, Stack } from '@phosphor-icons/react';
+import { CaretDown, CaretRight, Columns, PushPin, Rows, Stack } from '@phosphor-icons/react';
 import {
   aggregationFn_count,
   aggregationFn_extent,
@@ -318,6 +318,15 @@ export interface DataTableProps<TData extends RowData>
   onRowClick?: (row: TData) => void;
   /** Content for the left side of the toolbar, e.g. filter tabs. */
   toolbar?: React.ReactNode;
+  /** Buttons for the right side of the toolbar, before the built-in ones, e.g. Filters and Views. */
+  toolbarActions?: React.ReactNode;
+  /**
+   * `card` puts the toolbar, the table and the bottom bar in one bordered card (Figma: Respondents): the toolbar and bottom bar get
+   * padding and a divider, and the table drops its own border so its header row has square corners. `default` stacks them with gaps.
+   */
+  variant?: 'default' | 'card';
+  /** Content for the left of the bottom bar, e.g. a row count ("Respondents: 30"). Replaces the selected-rows count. */
+  footerContent?: React.ReactNode;
   /** Class names for the wrapper around the toolbar, table and pagination. */
   wrapperClassName?: string;
 }
@@ -350,7 +359,10 @@ const labelOf = <TData extends RowData>(column: Column<typeof features, TData>) 
 function pinning<TData extends RowData>(column: Column<typeof features, TData>, sized: boolean, header = false) {
   const side = column.getIsPinned();
   const style: React.CSSProperties = {};
-  if (sized) {
+  // The last unpinned column has no set width, so it takes any extra room when the table is wider than its columns. Otherwise the
+  // fixed layout spreads that room over every column, and the square checkbox column stretches.
+  const fills = !side && column.getIsLastColumn('center');
+  if (sized && !fills) {
     style.width = column.getSize();
     style.minWidth = column.getSize();
     style.maxWidth = column.getSize();
@@ -390,7 +402,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
         value={typeof value === 'string' ? value : ALL}
         onValueChange={(next) => column.setFilterValue(next === ALL ? undefined : next)}
       >
-        <SelectTrigger aria-label={`Filter ${label}`} className="h-8 text-body-small">
+        <SelectTrigger size="sm" aria-label={`Filter ${label}`}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -421,7 +433,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
           placeholder={min !== undefined ? String(min) : 'Min'}
           value={range[0] ?? ''}
           onChange={(event) => update(0, event.target.value)}
-          className="h-8 text-body-small"
+          size="sm"
         />
         <Input
           type="number"
@@ -429,7 +441,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
           placeholder={max !== undefined ? String(max) : 'Max'}
           value={range[1] ?? ''}
           onChange={(event) => update(1, event.target.value)}
-          className="h-8 text-body-small"
+          size="sm"
         />
       </div>
     );
@@ -441,7 +453,7 @@ function ColumnFilter<TData extends RowData>({ column }: ColumnFilterProps<TData
       placeholder="Filter…"
       value={typeof value === 'string' ? value : ''}
       onChange={(event) => column.setFilterValue(event.target.value || undefined)}
-      className="h-8 text-body-small"
+      size="sm"
     />
   );
 }
@@ -459,7 +471,9 @@ function EditableCell({ value, label, type, onCommit }: EditableCellProps) {
   const [draft, setDraft] = React.useState<string | null>(null);
   const cancelled = React.useRef(false);
   return (
+    // Controls inside a table row are always the small size (32px), the small button's height.
     <Input
+      size="sm"
       type={type}
       aria-label={label}
       value={draft ?? initial}
@@ -476,7 +490,7 @@ function EditableCell({ value, label, type, onCommit }: EditableCellProps) {
           event.currentTarget.blur();
         }
       }}
-      className={cn('h-8 border-transparent bg-transparent text-body-small', type === 'number' && 'text-right')}
+      className={cn('border-transparent bg-transparent', type === 'number' && 'text-right')}
     />
   );
 }
@@ -548,6 +562,9 @@ function DataTableInner<TData extends RowData>(
     emptyState,
     onRowClick,
     toolbar,
+    toolbarActions,
+    variant = 'default',
+    footerContent,
     wrapperClassName,
     striped,
     containerClassName,
@@ -702,8 +719,10 @@ function DataTableInner<TData extends RowData>(
   const selectedCount = Object.values(rowSelection).filter(Boolean).length;
   const hideableColumns = table.getAllLeafColumns().filter((column) => column.getCanHide());
   const groupableColumns = table.getAllLeafColumns().filter((column) => column.getCanGroup());
-  const showToolbar = Boolean(toolbar) || enableColumnVisibility || enableGlobalFilter || enableGrouping || enableDensityToggle;
+  const showToolbar = Boolean(toolbar) || Boolean(toolbarActions) || enableColumnVisibility || enableGlobalFilter || enableGrouping || enableDensityToggle;
   const cellDensity = compact ? 'h-8 py-1.5' : undefined;
+  // Checkbox, expander and pin columns stay square: 32px wide in compact, like the row height.
+  const checkboxDensity = compact ? 'h-8 w-8 py-1.5' : undefined;
   const allSelected = table.getIsAllPageRowsSelected();
   const someSelected = table.getIsSomePageRowsSelected();
   const dragged = React.useRef<string | null>(null);
@@ -870,8 +889,9 @@ function DataTableInner<TData extends RowData>(
             onRowClick && !grouped && 'cursor-pointer',
           )}
         >
+          {/* The selection checkbox is the row's header (Figma: Respondents): oat in the oat tone, a divider on its right. */}
           {enableRowSelection && (
-            <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableHead scope="row" checkbox className={checkboxDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && (
                 <Checkbox
                   aria-label="Select row"
@@ -880,10 +900,10 @@ function DataTableInner<TData extends RowData>(
                   onCheckedChange={(checked) => row.toggleSelected(Boolean(checked))}
                 />
               )}
-            </TableCell>
+            </TableHead>
           )}
           {hasExpander && (
-            <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableCell checkbox className={checkboxDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && row.getCanExpand() && (
                 <Button
                   type="button"
@@ -899,7 +919,7 @@ function DataTableInner<TData extends RowData>(
             </TableCell>
           )}
           {enableRowPinning && (
-            <TableCell checkbox className={cellDensity} onClick={(event) => event.stopPropagation()}>
+            <TableCell checkbox className={checkboxDensity} onClick={(event) => event.stopPropagation()}>
               {!grouped && (
                 <Button
                   type="button"
@@ -1084,11 +1104,11 @@ function DataTableInner<TData extends RowData>(
     );
   };
 
-  const stickyLeading = cn(cellDensity, sticky && 'sticky top-0 z-20 bg-surface group-data-[header-tone=oat]/table:bg-table-header border-b-0 line-b');
+  const stickyLeading = cn(checkboxDensity, sticky && 'sticky top-0 z-20 bg-surface group-data-[header-tone=oat]/table:bg-table-header border-b-0 line-b');
   const leadingHeaderCells = (rowSpan: number) => (
     <>
       {enableRowSelection && (
-        <TableHead checkbox rowSpan={rowSpan} className={stickyLeading}>
+        <TableHead checkbox divider rowSpan={rowSpan} className={stickyLeading}>
           <Checkbox
             aria-label="Select all rows"
             checked={allSelected ? true : someSelected ? 'indeterminate' : false}
@@ -1110,13 +1130,14 @@ function DataTableInner<TData extends RowData>(
     </>
   );
 
+  const card = variant === 'card';
   const rowsToRender = virtualized ? virtualItems.map((item) => ({ row: bodyRows[item.index]!, index: item.index })) : null;
   const totalRows = topRows.length + bodyRows.length + bottomRows.length;
 
   return (
-    <div className={cn('flex w-full flex-col gap-2', wrapperClassName)}>
+    <div className={cn('flex w-full flex-col', card ? 'overflow-hidden rounded-lg border border-border bg-surface' : 'gap-2', wrapperClassName)}>
       {showToolbar && (
-        <div className="flex items-center justify-between gap-2">
+        <div className={cn('flex items-center justify-between gap-2', card && 'border-b border-border p-3')}>
           <div className="flex items-center gap-2">
             {enableGlobalFilter && (
               <SearchBar
@@ -1132,6 +1153,7 @@ function DataTableInner<TData extends RowData>(
           </div>
           <div className="flex items-center gap-2">
             {/* Toolbar buttons are the regular size (40px), the search bar's height. */}
+            {toolbarActions}
             {enableDensityToggle && (
               <Button
                 type="button"
@@ -1170,7 +1192,7 @@ function DataTableInner<TData extends RowData>(
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button type="button" variant="outline">
-                    <Sliders size={16} aria-hidden />
+                    <Columns size={16} aria-hidden />
                     Columns
                   </Button>
                 </DropdownMenuTrigger>
@@ -1195,11 +1217,22 @@ function DataTableInner<TData extends RowData>(
 
       <Table
         ref={ref}
+        bordered={!card}
         containerRef={setScrollRef}
         containerClassName={containerClassName}
         striped={striped && !enableRowPinning}
         aria-busy={loading || loadingMore || undefined}
-        style={sized ? { width: table.getTotalSize(), minWidth: '100%', tableLayout: 'fixed', ...tableStyle } : tableStyle}
+        style={
+          sized
+            ? {
+                // The leading checkbox, expander and pin columns are square: as wide as a row is tall (h-11, or h-8 when compact).
+                width: `calc(${table.getTotalSize()}px + ${leadingCount} * var(--spacing) * ${compact ? 8 : 11})`,
+                minWidth: '100%',
+                tableLayout: 'fixed',
+                ...tableStyle,
+              }
+            : tableStyle
+        }
         onKeyDown={enableCellSelection ? onGridKeyDown : undefined}
         tabIndex={enableCellSelection ? 0 : undefined}
         {...tableProps}
@@ -1293,10 +1326,10 @@ function DataTableInner<TData extends RowData>(
         )}
       </Table>
 
-      {(enableRowSelection || (paginate && pageCount > 1)) && (
-        <div className="flex items-center justify-between gap-2">
+      {(footerContent != null || enableRowSelection || (paginate && pageCount > 1)) && (
+        <div className={cn('flex items-center justify-between gap-2', card && 'border-t border-border px-3 py-2')}>
           <span className="text-body-small text-secondary-muted-foreground" aria-live="polite">
-            {enableRowSelection ? `${selectedCount} of ${table.getCoreRowModel().rows.length} row(s) selected` : null}
+            {footerContent ?? (enableRowSelection ? `${selectedCount} of ${table.getCoreRowModel().rows.length} row(s) selected` : null)}
           </span>
           {paginate && pageCount > 1 && (
             <Pagination
