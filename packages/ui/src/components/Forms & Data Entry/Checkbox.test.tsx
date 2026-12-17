@@ -40,6 +40,19 @@ describe('Checkbox', () => {
     expect(classes.join(' ')).not.toMatch(/\bbg-ring\b|\bborder-ring\b/);
   });
 
+  it('shows a disabled box in muted plum, never a faded accent', () => {
+    render(<Checkbox aria-label="Locked" disabled defaultChecked />);
+    const classes = screen.getByRole('checkbox', { name: 'Locked' }).className.split(' ');
+    expect(classes).toEqual(
+      expect.arrayContaining([
+        'disabled:border-input-muted',
+        'disabled:data-[state=checked]:bg-input-muted',
+        'in-data-[slot=table]:disabled:data-[state=checked]:bg-input-muted',
+      ]),
+    );
+    expect(classes).not.toContain('disabled:opacity-50');
+  });
+
   it('does not toggle when disabled', async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();

@@ -14,13 +14,19 @@ export const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimiti
       ref={ref}
       className={cn(
         'peer inline-flex size-4 shrink-0 items-center justify-center rounded-xxs border-2 border-input bg-surface transition-colors',
-        'disabled:cursor-not-allowed disabled:opacity-50',
         // Checked or indeterminate: the accent fill across the app. Inside a Table (`data-slot="table"`) the darker accent foreground,
         // so a ticked row stands out against the light plum selected-row fill.
         'data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-label',
         'data-[state=indeterminate]:border-accent data-[state=indeterminate]:bg-accent data-[state=indeterminate]:text-label',
         'in-data-[slot=table]:data-[state=checked]:border-accent-foreground in-data-[slot=table]:data-[state=checked]:bg-accent-foreground',
         'in-data-[slot=table]:data-[state=indeterminate]:border-accent-foreground in-data-[slot=table]:data-[state=indeterminate]:bg-accent-foreground',
+        // Disabled: muted plum, never a faded accent (an orchid tint reads as selected). A muted plum border; ticked, a muted plum fill too.
+        // Listed last, and repeated with the table variant, so it wins over the accent fills above.
+        'disabled:cursor-not-allowed disabled:border-input-muted',
+        'disabled:data-[state=checked]:border-input-muted disabled:data-[state=checked]:bg-input-muted',
+        'disabled:data-[state=indeterminate]:border-input-muted disabled:data-[state=indeterminate]:bg-input-muted',
+        'in-data-[slot=table]:disabled:data-[state=checked]:border-input-muted in-data-[slot=table]:disabled:data-[state=checked]:bg-input-muted',
+        'in-data-[slot=table]:disabled:data-[state=indeterminate]:border-input-muted in-data-[slot=table]:disabled:data-[state=indeterminate]:bg-input-muted',
         className,
       )}
       {...props}
@@ -47,7 +53,7 @@ export const CheckboxField = React.forwardRef<React.ElementRef<typeof CheckboxPr
     const descriptionId = `${controlId}-description`;
     return (
       <div
-        className={cn('flex gap-2', description ? 'items-start pt-0.5' : 'items-center', disabled && 'opacity-50', className)}
+        className={cn('flex gap-2', description ? 'items-start pt-0.5' : 'items-center', className)}
       >
         <Checkbox
           ref={ref}
@@ -58,7 +64,8 @@ export const CheckboxField = React.forwardRef<React.ElementRef<typeof CheckboxPr
           {...props}
         />
         <div className="flex flex-col gap-0.5">
-          <Label htmlFor={controlId} className={cn(!description && 'font-normal leading-5')}>
+          {/* Disabled: muted text rather than fading the whole field. */}
+          <Label htmlFor={controlId} className={cn(!description && 'font-normal leading-5', disabled && 'text-muted-foreground')}>
             {label}
           </Label>
           {description && (
