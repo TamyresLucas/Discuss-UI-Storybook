@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -165,7 +165,7 @@ describe('ProjectSidebar', () => {
     expect(screen.queryByRole('button', { name: 'Live Interviews' })).not.toBeInTheDocument();
   });
 
-  it.each([['floating', 'floating'], ['docked', 'docked']] as const)('collapsed (%s), shows a group as selected while one of its pages is, and only then', (_, variant) => {
+  it.each([['floating', 'floating'], ['docked', 'docked']] as const)('collapsed (%s), shows a group as selected while one of its pages is, and only then', async (_, variant) => {
     const group = (pageSelected: boolean) => (
       <ProjectSidebar aria-label="Project" variant={variant} collapsed>
         <SidebarNavItem icon={<svg />} label="Research Design" expandable>
@@ -174,12 +174,18 @@ describe('ProjectSidebar', () => {
         </SidebarNavItem>
       </ProjectSidebar>
     );
+    // Docked, the rail is a NavRail, whose sliding indicator is the selected fill; floating, the item's own.
+    const filled = () =>
+      variant === 'docked'
+        ? document.querySelector('[data-slot="selected-indicator"]') !== null
+        : screen.getByRole('button', { name: 'Research Design' }).outerHTML.includes('from-overlay-dark-5');
     const { rerender } = render(group(true));
     expect(screen.getByRole('button', { name: 'Research Design' })).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('button', { name: 'Research Design' }).outerHTML).toContain('from-overlay-dark-5');
+    expect(filled()).toBe(true);
     rerender(group(false));
     expect(screen.getByRole('button', { name: 'Research Design' })).not.toHaveAttribute('aria-current');
-    expect(screen.getByRole('button', { name: 'Research Design' }).outerHTML).not.toContain('from-overlay-dark-5');
+    // The rail re-measures when aria-current changes (a MutationObserver, after the render).
+    await waitFor(() => expect(filled()).toBe(false));
   });
 
   it('expanded, leaves a group row unselected while one of its pages is selected', () => {

@@ -501,3 +501,10 @@ body {
   animation: sheet-in-right var(--sys-motion-duration-slow) var(--sys-motion-easing-decelerate);
 }
 
+/* A rail's selected fill sliding from the old item to the new one (NavRail). Behind `motion-safe:`. */
+@utility transition-rail-indicator {
+  transition-property: top, left, width, height;
+  transition-duration: var(--sys-motion-duration-base);
+  transition-timing-function: var(--sys-motion-easing-standard);
+}
+
