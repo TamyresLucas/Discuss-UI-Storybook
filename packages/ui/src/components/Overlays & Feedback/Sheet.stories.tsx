@@ -54,7 +54,9 @@ export const Left: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open questions' }));
     const sheet = await within(document.body).findByRole('dialog', { name: 'Questions' });
-    await expect(sheet.getBoundingClientRect().left).toBe(0);
+    // Its resting place, not its position mid-slide.
+    await expect(sheet).toHaveAttribute('data-side', 'left');
+    await expect(getComputedStyle(sheet).left).toBe('0px');
     await userEvent.keyboard('{Escape}');
     await expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   },
