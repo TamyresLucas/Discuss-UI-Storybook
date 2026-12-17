@@ -61,12 +61,13 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
   const context = React.useMemo(() => ({ collapsed, floating }), [collapsed, floating]);
   const openContext = React.useMemo(() => ({ collapsed: false, floating }), [floating]);
   // Floating and collapsed: open over the page while the mouse is over it (not on touch, where a tap would open it instead of following the item).
-  const [peeking, setPeeking] = React.useState(false);
+  // `closing` keeps the card on screen while it folds away.
+  const [peeking, setPeeking] = React.useState<'closed' | 'open' | 'closing'>('closed');
   // Closed again whenever `collapsed` changes (e.g. Expand, then Collapse with the mouse elsewhere): reset while rendering, not in an effect.
   const [peekCollapsed, setPeekCollapsed] = React.useState(collapsed);
   if (peekCollapsed !== collapsed) {
     setPeekCollapsed(collapsed);
-    setPeeking(false);
+    setPeeking('closed');
   }
 
   // The full card: the expanded sidebar, and the floating one opened over the page on hover.
@@ -102,14 +103,19 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
   );
 
   if (collapsed && floating) {
-    const peek = expandOnHover && peeking;
+    const peek = expandOnHover && peeking !== 'closed';
+    const close = () => {
+      // With reduced motion there's no fold to wait for.
+      const still = typeof window.matchMedia !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setPeeking((state) => (state === 'closed' || still ? 'closed' : 'closing'));
+    };
     return (
       <div
         // As tall as the page beside it, so the card opened over the page can grow to its full height (still capped by the page); only the
         // sidebar itself takes the pointer, so the empty space below it doesn't open it.
         className="pointer-events-none relative flex shrink-0 self-stretch"
-        onPointerEnter={(event) => expandOnHover && event.pointerType === 'mouse' && setPeeking(true)}
-        onPointerLeave={() => setPeeking(false)}
+        onPointerEnter={(event) => expandOnHover && event.pointerType === 'mouse' && setPeeking('open')}
+        onPointerLeave={close}
       >
         <ProjectSidebarItemContext.Provider value={context}>
           <TooltipProvider>
@@ -128,7 +134,16 @@ export const ProjectSidebar = React.forwardRef<HTMLElement, ProjectSidebarProps>
         </ProjectSidebarItemContext.Provider>
         {peek && (
           <ProjectSidebarItemContext.Provider value={openContext}>
-            {card({ className: 'pointer-events-auto absolute top-0 left-0 z-30 shadow-md', props: { 'aria-label': props['aria-label'] } })}
+            {card({
+              className: cn(
+                'pointer-events-auto absolute top-0 left-0 z-30 shadow-md',
+                peeking === 'closing' ? 'motion-safe:animate-sidebar-peek-out' : 'motion-safe:animate-sidebar-peek-in',
+              ),
+              props: {
+                'aria-label': props['aria-label'],
+                onAnimationEnd: (event) => event.target === event.currentTarget && setPeeking((state) => (state === 'closing' ? 'closed' : state)),
+              },
+            })}
           </ProjectSidebarItemContext.Provider>
         )}
       </div>

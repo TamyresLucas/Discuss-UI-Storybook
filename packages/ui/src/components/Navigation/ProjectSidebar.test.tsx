@@ -291,6 +291,12 @@ describe('ProjectSidebar', () => {
     fireEvent.click(within(open).getByRole('button', { name: 'Expand' }));
     expect(onCollapsedChange).toHaveBeenCalledWith(false);
     fireEvent.pointerLeave(wrapper);
+    // It folds away, then closes when the animation ends (at once with reduced motion).
+    const closing = screen.queryByRole('navigation', { name: 'Project' });
+    if (closing?.classList.contains('absolute')) {
+      expect(closing).toHaveClass('motion-safe:animate-sidebar-peek-out');
+      fireEvent.animationEnd(closing);
+    }
     expect(screen.getByRole('navigation', { name: 'Project' })).not.toHaveClass('absolute');
   });
 

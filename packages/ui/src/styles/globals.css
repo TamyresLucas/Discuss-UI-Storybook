@@ -501,3 +501,37 @@ body {
   animation: sheet-in-right var(--sys-motion-duration-slow) var(--sys-motion-easing-decelerate);
 }
 
+/*
+ * ProjectSidebar, floating and collapsed: the card opened over the page on hover unfolds from the rail's corner (top left) to its full size,
+ * and folds back on close. The clip ends a little outside the card so its shadow shows by the end. Applied behind `motion-safe:`.
+ */
+@keyframes sidebar-peek-in {
+  from {
+    clip-path: inset(0 80% 15% 0 round var(--radius-lg));
+    opacity: 0.6;
+  }
+  to {
+    clip-path: inset(calc(var(--spacing) * -6) round var(--radius-lg));
+    opacity: 1;
+  }
+}
+
+@keyframes sidebar-peek-out {
+  from {
+    clip-path: inset(calc(var(--spacing) * -6) round var(--radius-lg));
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 80% 15% 0 round var(--radius-lg));
+    opacity: 0;
+  }
+}
+
+@utility animate-sidebar-peek-in {
+  animation: sidebar-peek-in var(--sys-motion-duration-base) var(--sys-motion-easing-decelerate);
+}
+
+@utility animate-sidebar-peek-out {
+  animation: sidebar-peek-out var(--sys-motion-duration-base) var(--sys-motion-easing-accelerate) forwards;
+}
+
