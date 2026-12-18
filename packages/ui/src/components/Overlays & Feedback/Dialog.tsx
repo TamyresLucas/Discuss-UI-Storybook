@@ -78,7 +78,7 @@ export const DialogDescription = React.forwardRef<
 DialogDescription.displayName = 'DialogDescription';
 
 export const DialogBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="dialog-body" className={cn('flex flex-col gap-4', className)} {...props} />
+  <div ref={ref} data-slot="dialog-body" className={cn('flex flex-col gap-6', className)} {...props} />
 ));
 DialogBody.displayName = 'DialogBody';
 
