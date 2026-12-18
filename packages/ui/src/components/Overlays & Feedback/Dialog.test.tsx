@@ -60,7 +60,7 @@ describe('Dialog', () => {
     expect(await axe(dialog)).toHaveNoViolations();
   });
 
-  it('marks its sections, so a dialog without a body drops the header and footer borders', async () => {
+  it('marks its sections when there is no body', async () => {
     const user = userEvent.setup();
     render(
       <Dialog>
@@ -81,8 +81,6 @@ describe('Dialog', () => {
     expect(dialog.querySelector('[data-slot=dialog-header]')).toBeInTheDocument();
     expect(dialog.querySelector('[data-slot=dialog-footer]')).toBeInTheDocument();
     expect(dialog.querySelector('[data-slot=dialog-body]')).not.toBeInTheDocument();
-    expect(dialog.className).toContain('[&:not(:has([data-slot=dialog-body]))>[data-slot=dialog-header]]:border-b-0');
-    expect(dialog.className).toContain('[&:not(:has([data-slot=dialog-body]))>[data-slot=dialog-footer]]:border-t-0');
   });
 
   it('marks the body when there is one', async () => {

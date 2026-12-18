@@ -27,7 +27,7 @@
    *
    * Reset every namespace the "no arbitrary values" rule in CLAUDE.md governs
    * (color, spacing, radius, font-size, font-weight, line-height, shadow,
-   * font-family) before re-declaring only the token-backed entries below.
+   * blur, font-family) before re-declaring only the token-backed entries below.
    * Without this, built-in Tailwind scales stay available underneath ours —
    * e.g. bg-red-500, rounded-xl, p-7, font-extrabold all silently still
    * generate CSS from Tailwind defaults, a complete bypass around
@@ -43,6 +43,7 @@
   --leading-*: initial;
   --tracking-*: initial;
   --shadow-*: initial;
+  --blur-*: initial;
   --font-family-*: initial;
 
   /* Core surfaces */
@@ -92,6 +93,7 @@
   --color-overlay-dark-5: var(--sys-color-overlay-dark-5);
   --color-overlay-dark-10: var(--sys-color-overlay-dark-10);
   --color-overlay-oat-5: var(--sys-color-overlay-oat-5);
+  --color-scrim: var(--sys-color-scrim);
   --color-overlay-destructive-20: var(--sys-color-overlay-destructive-20);
   --color-surface-foreground: var(--sys-color-surface-foreground);
   --color-accent-muted: var(--sys-color-accent-muted);
@@ -303,6 +305,9 @@
   --shadow-xl: var(--sys-shadow-xl);
   --shadow-2xl: var(--sys-shadow-2xl);
   --shadow-none: var(--sys-shadow-none);
+
+  /* Blur */
+  --blur-xs: var(--sys-blur-xs);
 }
 
 /* 1px divider lines drawn inside a cell (an inset shadow, not a border). In a border-collapse table a border is painted
