@@ -91,7 +91,7 @@ describe('Table', () => {
   it('paints each row state with its table token: selected, alternate, and hover over both', () => {
     render(<Example selected />);
     const row = screen.getByText('Onboarding Audit').closest('tr');
-    expect(row).toHaveClass('bg-table-row', 'data-[state=selected]:bg-table-row-selected', 'group-data-[striped]/table:even:data-[state=selected]:bg-table-row-selected-alternate');
+    expect(row).toHaveClass('bg-table-row', 'data-[state=selected]:bg-table-row-selected', 'group-data-[striped]/table:even:data-[state=selected]:bg-table-row-selected');
     expect(row).toHaveClass('hover:bg-table-row-hover', 'data-[state=selected]:hover:bg-table-row-hover');
   });
 
@@ -126,8 +126,7 @@ describe('Table', () => {
     expect(header).toHaveClass('border-r', 'border-border');
     expect(header).toHaveClass(
       'group-data-[header-tone=oat]/table:bg-table-header',
-      'group-data-[state=selected]/row:bg-table-row-header-selected',
-      'group-data-[striped]/table:group-even/row:group-data-[state=selected]/row:bg-table-row-header-selected-alternate',
+      'group-data-[state=selected]/row:bg-table-row-selected',
       'group-data-[state=selected]/row:group-hover/row:bg-table-row-hover',
       'group-data-[header-tone=oat]/table:group-hover/row:bg-table-row-hover',
     );

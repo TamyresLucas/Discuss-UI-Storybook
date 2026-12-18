@@ -369,8 +369,8 @@ export const Default: Story = {
 };
 
 /**
- * Every row state, each a `table-*` token. Selected is `table-row-selected` (orchid-50; `table-row-selected-alternate`, accent-soft on a
- * stripe) and hover is orchid (`table-row-hover`), so they never read alike. A selected row also has the accent edge, the ticked checkbox
+ * Every row state, each a `table-*` token. Selected is `table-row-selected` (orchid-50, the same on a stripe and on a row
+ * header) and hover is orchid (`table-row-hover`), so they never read alike. A selected row also has the accent edge, the ticked checkbox
  * Hover wins over selected. Figma: Table Row (29).
  */
 export const RowStates: Story = {
@@ -396,7 +396,7 @@ export const RowStates: Story = {
 
 /**
  * `headerTone="oat"` gives the column header row and every row header (`TableHead scope="row"`) the oat `table-header` background,
- * setting the headers apart from the data. A selected row's header takes `table-row-header-selected`: its row's colour with `accent-soft-foreground` mixed in (5%). Figma: Respondents table.
+ * setting the headers apart from the data. A selected row's header takes its row's selected colour, `table-row-selected`, over the oat. Figma: Respondents table.
  */
 export const OatHeaders: Story = {
   args: { striped: false },
