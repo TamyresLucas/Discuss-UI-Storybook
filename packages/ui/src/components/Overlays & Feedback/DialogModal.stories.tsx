@@ -119,7 +119,7 @@ export const CreateProject: Story = {
   },
 };
 
-/** A confirmation with no body: the description reads as the body. The header has no divider; the footer band keeps its top border. */
+/** A confirmation with no body: the description reads as the body. The header has no divider; the footer keeps its top border. */
 export const ConfirmWithoutBody: Story = {
   render: () => (
     <Dialog>

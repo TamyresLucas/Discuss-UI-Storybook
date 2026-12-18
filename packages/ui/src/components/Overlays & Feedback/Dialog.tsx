@@ -17,7 +17,7 @@ export interface DialogContentProps extends React.ComponentPropsWithoutRef<typeo
 }
 
 // Layout after shadcn's Dialog: one hairline ring (no border, no shadow), padding on the card with a gap between sections,
-// no divider under the header, and a full-bleed muted footer band. 600px card on a 30% `primary` scrim, 12px radius.
+// no divider under the header, and a full-width top border on the footer. 600px card on a 30% `primary` scrim, 12px radius.
 export const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
   ({ className, children, closeLabel = 'Close', hideClose, ...props }, ref) => (
     <DialogPrimitive.Portal>
@@ -83,6 +83,6 @@ export const DialogBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
 DialogBody.displayName = 'DialogBody';
 
 export const DialogFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="dialog-footer" className={cn('-mx-6 -mb-6 flex items-center justify-end gap-3 rounded-b-lg border-t border-border bg-muted/50 px-6 py-4', className)} {...props} />
+  <div ref={ref} data-slot="dialog-footer" className={cn('-mx-6 -mb-6 flex items-center justify-end gap-3 border-t border-border px-6 py-4', className)} {...props} />
 ));
 DialogFooter.displayName = 'DialogFooter';
