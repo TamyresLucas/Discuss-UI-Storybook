@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -165,7 +165,7 @@ describe('ProjectSidebar', () => {
     expect(screen.queryByRole('button', { name: 'Live Interviews' })).not.toBeInTheDocument();
   });
 
-  it.each([['floating', 'floating'], ['docked', 'docked']] as const)('collapsed (%s), shows a group as selected while one of its pages is, and only then', (_, variant) => {
+  it.each([['floating', 'floating'], ['docked', 'docked']] as const)('collapsed (%s), shows a group as selected while one of its pages is, and only then', async (_, variant) => {
     const group = (pageSelected: boolean) => (
       <ProjectSidebar aria-label="Project" variant={variant} collapsed>
         <SidebarNavItem icon={<svg />} label="Research Design" expandable>
@@ -174,12 +174,15 @@ describe('ProjectSidebar', () => {
         </SidebarNavItem>
       </ProjectSidebar>
     );
+    // Both draw the selected fill as the rail's sliding indicator (docked, the rail is a NavRail).
+    const filled = () => document.querySelector('[data-slot="selected-indicator"]') !== null;
     const { rerender } = render(group(true));
     expect(screen.getByRole('button', { name: 'Research Design' })).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('button', { name: 'Research Design' }).outerHTML).toContain('from-overlay-dark-5');
+    expect(filled()).toBe(true);
     rerender(group(false));
     expect(screen.getByRole('button', { name: 'Research Design' })).not.toHaveAttribute('aria-current');
-    expect(screen.getByRole('button', { name: 'Research Design' }).outerHTML).not.toContain('from-overlay-dark-5');
+    // The rail re-measures when aria-current changes (a MutationObserver, after the render).
+    await waitFor(() => expect(filled()).toBe(false));
   });
 
   it('expanded, leaves a group row unselected while one of its pages is selected', () => {
@@ -269,6 +272,58 @@ describe('ProjectSidebar', () => {
     expect(expand).toHaveClass('size-9');
     fireEvent.click(expand);
     expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('floating and collapsed, opens as the full card over the page while the mouse is over it', () => {
+    const onCollapsedChange = vi.fn();
+    const { container } = render(
+      <ProjectSidebar aria-label="Project" variant="floating" collapsed onCollapsedChange={onCollapsedChange}>
+        <SidebarNavItem icon={<svg />} label="Overview" selected />
+      </ProjectSidebar>,
+    );
+    const wrapper = container.firstElementChild as HTMLElement;
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    // Touch does not open it.
+    fireEvent.pointerEnter(wrapper, { pointerType: 'touch' });
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    fireEvent.pointerEnter(wrapper, { pointerType: 'mouse' });
+    // The open card is the one navigation; the rail stays in place, hidden and inert.
+    const open = screen.getByRole('navigation', { name: 'Project' });
+    expect(open).toHaveClass('absolute');
+    expect(within(open).getByRole('button', { name: 'Overview' })).toHaveTextContent('Overview');
+    fireEvent.click(within(open).getByRole('button', { name: 'Expand' }));
+    expect(onCollapsedChange).toHaveBeenCalledWith(false);
+    fireEvent.pointerLeave(wrapper);
+    // It shrinks back, then closes when the width transition ends (at once with reduced motion).
+    const closing = screen.queryByRole('navigation', { name: 'Project' });
+    if (closing?.classList.contains('absolute')) fireEvent.transitionEnd(closing, { propertyName: 'width' });
+    expect(screen.getByRole('navigation', { name: 'Project' })).not.toHaveClass('absolute');
+  });
+
+  it('floating and collapsed, draws one selected indicator that moves to the newly selected item', () => {
+    const rail = (selected: 'a' | 'b') => (
+      <ProjectSidebar aria-label="Project" variant="floating" collapsed>
+        <SidebarNavItem icon={<svg />} label="Overview" selected={selected === 'a'} />
+        <SidebarNavItem icon={<svg />} label="Settings" selected={selected === 'b'} />
+      </ProjectSidebar>
+    );
+    const { rerender } = render(rail('a'));
+    expect(document.querySelectorAll('[data-slot="selected-indicator"]')).toHaveLength(1);
+    // The items don't draw the fill themselves.
+    expect(screen.getByRole('button', { name: 'Overview' }).outerHTML).not.toContain('from-overlay-dark-5');
+    rerender(rail('b'));
+    expect(screen.getByRole('button', { name: 'Settings' })).toHaveAttribute('aria-current', 'page');
+    expect(document.querySelectorAll('[data-slot="selected-indicator"]')).toHaveLength(1);
+  });
+
+  it('with expandOnHover={false}, stays collapsed under the mouse', () => {
+    const { container } = render(
+      <ProjectSidebar aria-label="Project" variant="floating" collapsed expandOnHover={false}>
+        <SidebarNavItem icon={<svg />} label="Overview" />
+      </ProjectSidebar>,
+    );
+    fireEvent.pointerEnter(container.firstElementChild as HTMLElement, { pointerType: 'mouse' });
+    expect(screen.getByRole('navigation', { name: 'Project' })).not.toHaveClass('absolute');
   });
 
   it('without onCollapsedChange, has no collapse control', () => {

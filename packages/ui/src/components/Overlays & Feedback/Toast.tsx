@@ -43,11 +43,12 @@ const iconColour: Record<ToastVariant, string> = {
   destructive: 'text-destructive-soft-foreground',
 };
 
+// An error's title is in the default text colour (2026-12-18): the icon, border and fill already say it is an error, and red body-size text reads poorly.
 const titleColour: Record<ToastVariant, string> = {
   info: 'text-surface-foreground',
   success: 'text-success-soft-foreground',
   warning: 'text-warning-soft-foreground',
-  destructive: 'text-destructive-soft-foreground',
+  destructive: 'text-surface-foreground',
 };
 
 function VariantIcon({ variant, size }: { variant: ToastVariant; size: number }) {

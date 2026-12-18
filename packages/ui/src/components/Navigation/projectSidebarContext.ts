@@ -6,6 +6,8 @@ export interface ProjectSidebarItemContextValue {
   collapsed: boolean;
   /** The `floating` variant: 36px rows; collapsed, icon-only squares with a tooltip. */
   floating: boolean;
+  /** The sidebar draws the selected fill itself, as one indicator that slides between items; the item then draws only its text colour. */
+  slides?: boolean;
 }
 
 export const ProjectSidebarItemContext = React.createContext<ProjectSidebarItemContextValue>({ collapsed: false, floating: false });

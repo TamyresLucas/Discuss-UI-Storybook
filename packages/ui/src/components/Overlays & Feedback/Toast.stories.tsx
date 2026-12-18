@@ -58,7 +58,10 @@ export const Info: Story = {
 };
 export const Success: Story = { args: { variant: 'success' } };
 export const Warning: Story = { args: { variant: 'warning' } };
-export const Destructive: Story = { args: { variant: 'destructive', withAction: true } };
+export const Destructive: Story = {
+  args: { variant: 'destructive', withAction: true },
+  parameters: { docs: { description: { story: 'An error: the icon, border and fill are in the error colour; the title stays in the default text colour.' } } },
+};
 
 export const InlineWithActions: Story = {
   render: () => {

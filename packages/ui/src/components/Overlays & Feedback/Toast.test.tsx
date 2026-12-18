@@ -30,6 +30,9 @@ describe('Toast', () => {
       </ToastProvider>,
     );
     expect(screen.getByText('Error').closest('li')).toHaveClass('bg-destructive-soft', 'border-destructive-soft-border');
+    // The title is in the default text colour; the icon, border and fill carry the error colour.
+    expect(screen.getByText('Error')).toHaveClass('text-surface-foreground');
+    expect(screen.getByText('Error')).not.toHaveClass('text-destructive-soft-foreground');
   });
 });
 
