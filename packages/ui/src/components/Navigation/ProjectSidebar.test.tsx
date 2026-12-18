@@ -174,11 +174,8 @@ describe('ProjectSidebar', () => {
         </SidebarNavItem>
       </ProjectSidebar>
     );
-    // Floating, the selected fill is the rail's sliding indicator; docked, the item's own.
-    const filled = () =>
-      variant === 'floating'
-        ? document.querySelector('[data-slot="selected-indicator"]') !== null
-        : screen.getByRole('button', { name: 'Research Design' }).outerHTML.includes('from-overlay-dark-5');
+    // Both draw the selected fill as the rail's sliding indicator (docked, the rail is a NavRail).
+    const filled = () => document.querySelector('[data-slot="selected-indicator"]') !== null;
     const { rerender } = render(group(true));
     expect(screen.getByRole('button', { name: 'Research Design' })).toHaveAttribute('aria-current', 'true');
     expect(filled()).toBe(true);

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -28,7 +28,11 @@ describe('NavRail', () => {
     const outline = screen.getByRole('button', { name: 'Outline' });
     const ask = screen.getByRole('button', { name: 'Ask AI' });
     expect(outline).toHaveClass('text-surface-foreground');
-    expect(outline.firstElementChild).toHaveClass('bg-secondary', 'from-overlay-dark-5', 'group-hover:bg-none');
+    // The rail draws the fill: one indicator under the selected square; the square keeps the hover fill over it.
+    const indicator = document.querySelector('[data-slot="selected-indicator"]');
+    expect(indicator).toHaveClass('bg-secondary', 'from-overlay-dark-5');
+    expect(outline.firstElementChild).toHaveClass('group-hover:bg-accent-soft', 'group-hover:bg-none');
+    expect(outline.firstElementChild).not.toHaveClass('bg-secondary');
     expect(ask).toHaveClass('text-secondary-muted-foreground');
     expect(ask.firstElementChild).not.toHaveClass('bg-secondary');
   });
@@ -92,8 +96,36 @@ describe('NavRail hierarchy="primary" (org rail)', () => {
     expect(screen.getByText('O').parentElement).toHaveClass('h-16', 'border-b');
     const projects = screen.getByRole('button', { name: 'Projects' });
     expect(projects).toHaveClass('text-primary');
-    expect(projects.firstElementChild).toHaveClass('size-10', 'bg-primary', 'text-primary-foreground');
+    expect(projects.firstElementChild).toHaveClass('size-10', 'text-primary-foreground');
+    expect(document.querySelector('[data-slot="selected-indicator"]')).toHaveClass('bg-primary');
     expect(screen.getByRole('button', { name: 'Admin' }).firstElementChild).not.toHaveClass('bg-primary');
+  });
+
+  it('draws one selected fill that moves to the newly selected item, and none with no item selected', async () => {
+    const rail = (selected?: 'projects' | 'admin') => (
+      <NavRail aria-label="Organization" hierarchy="primary">
+        <NavRailItem icon={<svg />} label="Projects" selected={selected === 'projects'} />
+        <NavRailItem icon={<svg />} label="Admin" selected={selected === 'admin'} />
+      </NavRail>
+    );
+    const { rerender } = render(rail('projects'));
+    expect(document.querySelectorAll('[data-slot="selected-indicator"]')).toHaveLength(1);
+    expect(document.querySelector('[data-slot="selected-indicator"]')).toHaveAttribute('aria-hidden');
+    rerender(rail('admin'));
+    expect(screen.getByRole('button', { name: 'Admin' })).toHaveAttribute('aria-current', 'page');
+    expect(document.querySelectorAll('[data-slot="selected-indicator"]')).toHaveLength(1);
+    rerender(rail());
+    // The rail re-measures when aria-current changes (a MutationObserver, after the render).
+    await waitFor(() => expect(document.querySelector('[data-slot="selected-indicator"]')).toBeNull());
+  });
+
+  it('outside a NavRail, an item fills its own selected square', () => {
+    render(
+      <ul>
+        <NavRailItem icon={<svg />} label="Outline" selected />
+      </ul>,
+    );
+    expect(screen.getByRole('button', { name: 'Outline' }).firstElementChild).toHaveClass('bg-secondary', 'from-overlay-dark-5');
   });
 
   it('keeps the secondary rail as before by default', () => {
@@ -103,7 +135,8 @@ describe('NavRail hierarchy="primary" (org rail)', () => {
       </NavRail>,
     );
     expect(screen.getByRole('navigation')).toHaveClass('w-16');
-    expect(screen.getByRole('button', { name: 'Outline' }).firstElementChild).toHaveClass('size-9', 'bg-secondary');
+    expect(screen.getByRole('button', { name: 'Outline' }).firstElementChild).toHaveClass('size-9');
+    expect(document.querySelector('[data-slot="selected-indicator"]')).toHaveClass('bg-secondary');
   });
 
   it('has no accessibility violations', async () => {
