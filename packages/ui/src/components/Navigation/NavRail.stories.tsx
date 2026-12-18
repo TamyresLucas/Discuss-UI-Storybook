@@ -1,5 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Brain, ChartDonut, FolderSimple, GearSix, List, Sparkle, UserCircle } from '@phosphor-icons/react';
 
 import { OrgMonogram } from '../Identity & People/OrgMonogram';
@@ -41,17 +42,43 @@ export const Default: Story = {
   render: () => <Switcher />,
 };
 
-/** The organization's rail (Figma "Application navigation", hierarchy Primary): monogram in the header, 24px icons, the selected item filled with primary. */
-export const Primary: Story = {
-  render: () => (
+const orgItems = [
+  { id: 'projects', icon: FolderSimple, label: 'Projects' },
+  { id: 'personas', icon: UserCircle, label: 'Personas' },
+  { id: 'intelligence', icon: Brain, label: 'Intelligence' },
+  { id: 'segments', icon: ChartDonut, label: 'Segments' },
+  { id: 'admin', icon: GearSix, label: 'Admin' },
+];
+
+function OrgSwitcher() {
+  const [view, setView] = React.useState('projects');
+  return (
     <div className="h-screen">
       <NavRail aria-label="Organization" hierarchy="primary" header={<OrgMonogram>O</OrgMonogram>}>
-        <NavRailItem icon={<FolderSimple weight="fill" />} label="Projects" selected />
-        <NavRailItem icon={<UserCircle />} label="Personas" />
-        <NavRailItem icon={<Brain />} label="Intelligence" />
-        <NavRailItem icon={<ChartDonut />} label="Segments" />
-        <NavRailItem icon={<GearSix />} label="Admin" />
+        {orgItems.map(({ id, icon: Icon, label }) => (
+          <NavRailItem key={id} icon={<Icon weight={view === id ? 'fill' : 'regular'} />} label={label} selected={view === id} onClick={() => setView(id)} />
+        ))}
       </NavRail>
     </div>
-  ),
+  );
+}
+
+/**
+ * The organization's rail (Figma "Application navigation", hierarchy Primary): monogram in the header, 24px icons, the selected item filled with primary.
+ * Choosing another item slides the fill to it (200ms; none with reduced motion).
+ */
+export const Primary: Story = {
+  render: () => <OrgSwitcher />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const indicator = () => canvasElement.querySelector<HTMLElement>('[data-slot="selected-indicator"]');
+    const start = indicator()?.style.top;
+    await userEvent.click(canvas.getByRole('button', { name: 'Segments' }));
+    await expect(canvas.getByRole('button', { name: 'Segments' })).toHaveAttribute('aria-current', 'page');
+    // One fill, now under Segments.
+    await waitFor(() => expect(indicator()?.style.top).not.toBe(start));
+    await expect(canvasElement.querySelectorAll('[data-slot="selected-indicator"]')).toHaveLength(1);
+    await userEvent.click(canvas.getByRole('button', { name: 'Projects' }));
+    await waitFor(() => expect(indicator()?.style.top).toBe(start));
+  },
 };
