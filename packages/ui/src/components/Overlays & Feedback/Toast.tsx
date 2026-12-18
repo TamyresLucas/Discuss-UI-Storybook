@@ -122,7 +122,7 @@ Toast.displayName = 'Toast';
 export const ToastAction = ToastPrimitive.Action;
 
 export interface ToastInlineProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>, VariantProps<typeof inlineVariants> {
-  /** Optional bold heading above the message, in the variant's colour, as on Toast. The banner then aligns to the top. */
+  /** Optional heading above the message. With a title the banner takes Toast's layout (20px icon, 16px padding, title over description), without its shadow or close button. */
   title?: React.ReactNode;
   /** Buttons shown after the message, for example a ghost "Dismiss" and an outline "Fix" (both `size="sm"`). */
   actions?: React.ReactNode;
@@ -138,12 +138,13 @@ export const ToastInline = React.forwardRef<HTMLDivElement, ToastInlineProps>(
   ({ className, variant = 'info', title, actions, actionsPlacement = 'end', onClose, closeLabel = 'Close', children, ...props }, ref) => {
     const v = variant ?? 'info';
     const below = actionsPlacement === 'bottom' && !!actions;
-    const top = below || title != null;
+    const titled = title != null;
+    const top = below || titled;
     const tone = v === 'neutral' ? 'info' : v;
-    // The heading and the message, stacked; the message alone when there is no heading.
+    // The heading and the message, stacked as on Toast; the message alone when there is no heading.
     const message =
-      title != null ? (
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-body-small">
+      titled ? (
+        <div className="flex min-w-0 flex-1 flex-col gap-1 text-body-small">
           <p className={cn('font-semibold', titleColour[tone])}>{title}</p>
           <p className="text-secondary-muted-foreground">{children}</p>
         </div>
@@ -154,11 +155,11 @@ export const ToastInline = React.forwardRef<HTMLDivElement, ToastInlineProps>(
       <div
         ref={ref}
         role={v === 'destructive' ? 'alert' : 'status'}
-        className={cn('flex gap-2 rounded-sm px-2 py-1.5', top ? 'items-start' : 'items-center', inlineVariants({ variant: v }), className)}
+        className={cn('flex', titled ? 'items-start gap-3 rounded-lg p-4' : cn('gap-2 rounded-sm px-2 py-1.5', top ? 'items-start' : 'items-center'), inlineVariants({ variant: v }), className)}
         {...props}
       >
-        <span className={cn('inline-flex shrink-0', top && 'mt-0.5')}>
-          <VariantIcon variant={tone} size={16} />
+        <span className={cn('inline-flex shrink-0', below && !titled && 'mt-0.5')}>
+          <VariantIcon variant={tone} size={titled ? 20 : 16} />
         </span>
         {below ? (
           <div className="flex min-w-0 flex-1 flex-col gap-2">

@@ -96,7 +96,7 @@ export const InlineActionsBelow: Story = {
   },
 };
 
-/** An optional `title` puts a bold heading above the message, in the variant's colour, as on Toast. */
+/** With a `title`, ToastInline takes the Toast layout: 20px icon, 16px padding, heading over the message; no shadow or close. */
 export const InlineWithTitle: Story = {
   render: () => (
     <div className="flex w-110 flex-col gap-4">

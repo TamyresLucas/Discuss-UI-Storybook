@@ -45,12 +45,14 @@ describe('ToastInline', () => {
     expect(screen.getByRole('status')).toHaveTextContent('FYI');
   });
 
-  it('shows an optional bold heading above the message, aligned to the top', () => {
+  it('with a title, takes the Toast layout: heading over the message, 20px icon, 16px padding', () => {
     render(<ToastInline variant="warning" title="Use another browser">We can't hear your answers here.</ToastInline>);
     const heading = screen.getByText('Use another browser');
     expect(heading).toHaveClass('font-semibold', 'text-warning-soft-foreground');
     expect(heading.nextElementSibling).toHaveTextContent("We can't hear your answers here.");
-    expect(screen.getByRole('status')).toHaveClass('items-start');
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveClass('items-start', 'gap-3', 'rounded-lg', 'p-4');
+    expect(banner.querySelector('svg')).toHaveAttribute('width', '20');
   });
 
   it('has no heading by default and stays centred on one line', () => {
