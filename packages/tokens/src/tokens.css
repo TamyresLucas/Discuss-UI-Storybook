@@ -240,8 +240,8 @@
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
   --sys-color-table-row-alternate: var(--sys-color-background);
-  /* Hover: orchid-200, darker than every selected fill, so the row under the pointer always stands out. */
-  --sys-color-table-row-hover: var(--sys-color-orchid-200);
+  /* Hover: accent-soft (orchid-100), a step past selected (orchid-50), so the row under the pointer still stands out. */
+  --sys-color-table-row-hover: var(--sys-color-accent-soft);
   /* Selected: one colour for every row, a striped one or a row header (oat or not) included. */
   --sys-color-table-row-selected: var(--sys-color-orchid-50);
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
@@ -566,8 +566,8 @@
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
   --sys-color-table-row-alternate: var(--sys-color-background);
-  /* Hover: orchid-700, past every selected fill, as orchid-200 is in light mode. */
-  --sys-color-table-row-hover: var(--sys-color-orchid-700);
+  /* Hover: accent-soft (orchid-800), a step past selected (half orchid-800 over the surface). */
+  --sys-color-table-row-hover: var(--sys-color-accent-soft);
   /* Half of hover (orchid-800) over the surface: lighter than hover, as orchid-50 is next to orchid-100 in light mode. */
   --sys-color-table-row-selected: color-mix(in srgb, var(--sys-color-orchid-800) 50%, var(--sys-color-surface-background));
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);

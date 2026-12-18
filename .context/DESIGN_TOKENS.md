@@ -183,7 +183,7 @@ under it.
 | `table-header` | `secondary` (oat-100) | column header row and row headers (`TableHead scope="row"`) with `headerTone="oat"` |
 | `table-row` | `surface-background` (white) | a row |
 | `table-row-alternate` | `background` (oat-50) | an even row in a `striped` table |
-| `table-row-hover` | `orchid-200` | the row under the pointer, selected or not |
+| `table-row-hover` | `accent-soft` (orchid-100) | the row under the pointer, selected or not |
 | `table-row-selected` | `orchid-50` | a selected row: every row, striped or not, and its row header (oat or not) |
 | `table-row-selected-edge` | `input-accent` | the 2px left edge of a selected row |
 
