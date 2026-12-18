@@ -122,7 +122,7 @@ Toast.displayName = 'Toast';
 export const ToastAction = ToastPrimitive.Action;
 
 export interface ToastInlineProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>, VariantProps<typeof inlineVariants> {
-  /** Optional heading above the message. With a title the banner takes Toast's layout (20px icon, 16px padding, title over description), without its shadow or close button. */
+  /** Optional heading above the message. With a title the banner takes Toast's layout (20px icon, 16px padding, title over description), without its shadow or close button. The heading is in the default text colour in every variant. */
   title?: React.ReactNode;
   /** Buttons shown after the message, for example a ghost "Dismiss" and an outline "Fix" (both `size="sm"`). */
   actions?: React.ReactNode;
@@ -145,7 +145,7 @@ export const ToastInline = React.forwardRef<HTMLDivElement, ToastInlineProps>(
     const message =
       titled ? (
         <div className="flex min-w-0 flex-1 flex-col gap-1 text-body-small">
-          <p className={cn('font-semibold', titleColour[tone])}>{title}</p>
+          <p className="font-semibold text-surface-foreground">{title}</p>
           <p className="text-secondary-muted-foreground">{children}</p>
         </div>
       ) : (
