@@ -119,7 +119,7 @@ export const CreateProject: Story = {
   },
 };
 
-/** A confirmation with no body: the description reads as the body, so the header and footer drop their borders. */
+/** A confirmation with no body: the description reads as the body. The header has no divider; the footer band keeps its top border. */
 export const ConfirmWithoutBody: Story = {
   render: () => (
     <Dialog>
@@ -146,7 +146,7 @@ export const ConfirmWithoutBody: Story = {
     const header = dialog.querySelector<HTMLElement>('[data-slot=dialog-header]');
     const footer = dialog.querySelector<HTMLElement>('[data-slot=dialog-footer]');
     await expect(getComputedStyle(header!).borderBottomWidth).toBe('0px');
-    await expect(getComputedStyle(footer!).borderTopWidth).toBe('0px');
+    await expect(getComputedStyle(footer!).borderTopWidth).toBe('1px');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
   },
 };

@@ -16,10 +16,8 @@ export interface DialogContentProps extends React.ComponentPropsWithoutRef<typeo
   hideClose?: boolean;
 }
 
-// Figma: Dialog / Modal (48) — 600px card on a 30% `primary` scrim; 12px radius, `shadow-lg`.
-// The borders under the header and above the footer frame a body: a dialog with no DialogBody (a confirmation, say) drops them,
-// and the header's description reads as the body.
-const NO_BODY = '[&:not(:has([data-slot=dialog-body]))>[data-slot=dialog-header]]:border-b-0 [&:not(:has([data-slot=dialog-body]))>[data-slot=dialog-footer]]:border-t-0';
+// Layout after shadcn's Dialog: one hairline ring (no border, no shadow), padding on the card with a gap between sections,
+// no divider under the header, and a full-bleed muted footer band. 600px card on a 30% `primary` scrim, 12px radius.
 export const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
   ({ className, children, closeLabel = 'Close', hideClose, ...props }, ref) => (
     <DialogPrimitive.Portal>
@@ -31,8 +29,7 @@ export const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrim
         ref={ref}
         style={{ zIndex: 'var(--sys-z-30)' }}
         className={cn(
-          'fixed top-1/2 left-1/2 flex w-150 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg border border-border bg-surface shadow-lg',
-          NO_BODY,
+          'fixed top-1/2 left-1/2 flex w-150 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-lg bg-surface p-6 ring-1 ring-border outline-none',
           className,
         )}
         {...props}
@@ -40,7 +37,7 @@ export const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrim
         {children}
         {!hideClose && (
           <DialogPrimitive.Close asChild>
-            <Button variant="ghost" size="icon-sm" aria-label={closeLabel} className="absolute top-4 right-6">
+            <Button variant="ghost" size="icon-sm" aria-label={closeLabel} className="absolute top-4 right-4">
               <X size={16} aria-hidden />
             </Button>
           </DialogPrimitive.Close>
@@ -52,7 +49,7 @@ export const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrim
 DialogContent.displayName = 'DialogContent';
 
 export const DialogHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="dialog-header" className={cn('flex flex-col gap-1.5 border-b border-border px-6 py-4 pr-16', className)} {...props} />
+  <div ref={ref} data-slot="dialog-header" className={cn('flex flex-col gap-1.5 pr-10', className)} {...props} />
 ));
 DialogHeader.displayName = 'DialogHeader';
 
@@ -81,11 +78,11 @@ export const DialogDescription = React.forwardRef<
 DialogDescription.displayName = 'DialogDescription';
 
 export const DialogBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="dialog-body" className={cn('flex flex-col gap-4 p-6', className)} {...props} />
+  <div ref={ref} data-slot="dialog-body" className={cn('flex flex-col gap-4', className)} {...props} />
 ));
 DialogBody.displayName = 'DialogBody';
 
 export const DialogFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="dialog-footer" className={cn('flex items-center justify-end gap-3 border-t border-border px-6 py-4', className)} {...props} />
+  <div ref={ref} data-slot="dialog-footer" className={cn('-mx-6 -mb-6 flex items-center justify-end gap-3 rounded-b-lg border-t border-border bg-muted/50 px-6 py-4', className)} {...props} />
 ));
 DialogFooter.displayName = 'DialogFooter';
