@@ -1,5 +1,19 @@
 # @discuss-ds/ui
 
+## 0.59.0
+
+### Minor Changes
+
+- [`c76abb1`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/c76abb11a1268cdd02e67bf56194a8df75e38274) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - NavRail: the selected square's fill is now one indicator drawn by the rail, which slides from the old item to the new one when the selection changes (200ms, `duration-base` / `easing-standard`; none with reduced motion). A `NavRailItem` used outside a `NavRail` still fills its own square. The collapsed docked `ProjectSidebar` (a NavRail) slides the same way.
+
+- [#260](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/260) [`b362481`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b362481b8846cb732fd715a9b5feb7c8859e0828) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - ProjectSidebar: floating and collapsed, it opens as the full card over the page while the mouse is over it (mouse only, not touch), without pushing the page, and closes when the mouse leaves. It grows from the rail's size to the full card and shrinks back (width and height, 200ms with the motion tokens; instant with reduced motion); Expand at the top keeps it open. New `expandOnHover` prop (default `true`) turns this off. Collapsed and floating, the selected fill slides from the old item to the new one when the selection changes (200ms, motion tokens; none with reduced motion).
+
+### Patch Changes
+
+- [#266](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/266) [`b795c13`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/b795c133d9e32724cbda2549a48ab4da2b9fdcb3) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Toast: an error (`variant="destructive"`) shows its title in the default text colour instead of red. The icon, border and fill still mark it as an error.
+
+- [#265](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/265) [`6fbbc1c`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/6fbbc1c0f745e5702532b20c96daf0aa3d193269) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - ToastInline: the `title` prop added earlier in this release is taken back out before it was published (the app that asked for it puts a bold lead-in inside the message instead). ToastInline is unchanged from 0.58.0.
+
 ## 0.58.0
 
 ### Minor Changes
