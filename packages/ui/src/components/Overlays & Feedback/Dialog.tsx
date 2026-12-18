@@ -17,13 +17,13 @@ export interface DialogContentProps extends React.ComponentPropsWithoutRef<typeo
 }
 
 // Layout after shadcn's Dialog: one hairline ring (no border, no shadow), padding on the card with a gap between sections,
-// no divider under the header, and a full-width top border on the footer. 600px card on a 30% `primary` scrim, 12px radius.
+// no divider under the header, and a full-width top border on the footer. 600px card on a grey scrim that blurs the page behind it, 12px radius.
 export const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
   ({ className, children, closeLabel = 'Close', hideClose, ...props }, ref) => (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
         style={{ zIndex: 'var(--sys-z-30)' }}
-        className="fixed inset-0 bg-primary/30"
+        className="fixed inset-0 bg-scrim backdrop-blur-xs"
       />
       <DialogPrimitive.Content
         ref={ref}
