@@ -96,6 +96,17 @@ export const InlineActionsBelow: Story = {
   },
 };
 
+/** With a `title`, ToastInline takes the Toast layout: 20px icon, 16px padding, heading over the message; no shadow or close. */
+export const InlineWithTitle: Story = {
+  render: () => (
+    <div className="flex w-110 flex-col gap-4">
+      <ToastInline variant="info" title="Before you share your screen">We'll record your screen and your voice while you do this task. Close anything private first, like other tabs, emails or messages.</ToastInline>
+      <ToastInline variant="warning" title="Use another browser">We can't hear your answers in this browser. Open the same link in Chrome, Edge or Safari.</ToastInline>
+      <ToastInline variant="destructive" title="Couldn't save" onClose={() => {}}>Check your connection and try again.</ToastInline>
+    </div>
+  ),
+};
+
 export const Inline: Story = {
   render: () => (
     <div className="flex w-110 flex-col gap-4">
