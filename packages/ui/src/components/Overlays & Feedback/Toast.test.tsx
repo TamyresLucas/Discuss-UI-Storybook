@@ -45,6 +45,21 @@ describe('ToastInline', () => {
     expect(screen.getByRole('status')).toHaveTextContent('FYI');
   });
 
+  it('shows an optional bold heading above the message, aligned to the top', () => {
+    render(<ToastInline variant="warning" title="Use another browser">We can't hear your answers here.</ToastInline>);
+    const heading = screen.getByText('Use another browser');
+    expect(heading).toHaveClass('font-semibold', 'text-warning-soft-foreground');
+    expect(heading.nextElementSibling).toHaveTextContent("We can't hear your answers here.");
+    expect(screen.getByRole('status')).toHaveClass('items-start');
+  });
+
+  it('has no heading by default and stays centred on one line', () => {
+    render(<ToastInline>Message</ToastInline>);
+    expect(screen.getByRole('status')).toHaveClass('items-center');
+    expect(screen.getByText('Message').tagName).toBe('P');
+    expect(screen.getByRole('status').querySelector('.font-semibold')).toBeNull();
+  });
+
   it('shows a close button only when onClose is given', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
