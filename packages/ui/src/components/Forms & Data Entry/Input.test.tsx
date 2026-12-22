@@ -55,6 +55,18 @@ describe('Input', () => {
     expect(screen.getByRole('textbox', { name: 'Small' })).not.toHaveAttribute('size');
   });
 
+  it('uses 16px text on touch screens at size="sm", so iOS does not zoom in on focus', () => {
+    render(
+      <>
+        <Input aria-label="Default" />
+        <Input aria-label="Small" size="sm" />
+      </>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Small' })).toHaveClass('text-body-small', 'pointer-coarse:text-ui-input-value');
+    // The default size is 16px on every pointer already.
+    expect(screen.getByRole('textbox', { name: 'Default' })).toHaveClass('text-ui-input-value');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Input aria-label="Email" />);
     expect(await axe(container)).toHaveNoViolations();

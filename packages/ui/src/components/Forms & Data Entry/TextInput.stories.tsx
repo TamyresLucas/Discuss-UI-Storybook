@@ -59,7 +59,7 @@ export const States: Story = {
   ),
 };
 
-/** `size="sm"` is the small button's height (32px) with 14px text. Use it inside table rows and other dense UI. */
+/** `size="sm"` is the small button's height (32px) with 14px text (16px on touch screens, where iOS Safari zooms the page into a field under 16px on focus). Use it inside table rows and other dense UI. */
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">

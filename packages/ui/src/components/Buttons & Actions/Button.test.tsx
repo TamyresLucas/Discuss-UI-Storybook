@@ -116,6 +116,28 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Ghost' })).toHaveClass('disabled:bg-transparent', 'disabled:text-muted-foreground', 'disabled:opacity-100');
   });
 
+  it('gives icon-only buttons a 44px hit area on touch screens, without changing their drawn size', () => {
+    render(
+      <>
+        <Button size="icon" aria-label="Add" />
+        <Button size="icon-sm" aria-label="Copy" />
+        <Button size="md">Save</Button>
+      </>,
+    );
+    const hitArea = ['relative', 'pointer-coarse:after:absolute', 'pointer-coarse:after:size-11', 'pointer-coarse:after:-translate-1/2'];
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('size-10', ...hitArea);
+    expect(screen.getByRole('button', { name: 'Copy' })).toHaveClass('size-8', ...hitArea);
+    // Text buttons are 40px or more wide already: no pseudo-element.
+    expect(screen.getByRole('button', { name: 'Save' }).className).not.toContain('pointer-coarse:');
+  });
+
+  it("lets a consumer's positioning replace the hit area's relative", () => {
+    render(<Button size="icon-sm" aria-label="Close" className="absolute right-2 top-2" />);
+    const button = screen.getByRole('button', { name: 'Close' });
+    expect(button).toHaveClass('absolute', 'pointer-coarse:after:size-11');
+    expect(button).not.toHaveClass('relative');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Button>Save changes</Button>);
     expect(await axe(container)).toHaveNoViolations();
