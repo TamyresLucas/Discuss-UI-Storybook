@@ -55,6 +55,20 @@ export const VideoAutoControlsPlaying: Story = {
   },
 };
 
+/** `controls="auto"`, playing with the bar hidden: a slim progress line (accent fill on the muted track) along the bottom edge keeps showing how much has played. */
+export const VideoAutoControlsProgressLine: Story = {
+  args: { name: 'stimulus.mp4', details: ['2.1MB'], initialTime: 38, initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
+    await userEvent.unhover(area(canvasElement));
+    (document.activeElement as HTMLElement | null)?.blur();
+    const line = canvasElement.querySelector('[data-slot="video-progress"]') as HTMLElement;
+    await waitFor(() => expect(line).toHaveClass('opacity-100'), { timeout: VIDEO_CONTROLS_IDLE_MS + 1500 });
+    await expect((line.firstElementChild as HTMLElement).style.width).toBe('40%');
+  },
+};
+
 /** `controls="auto"`, playing with keyboard focus inside the player: the bar stays on screen for as long as focus is there. */
 export const VideoAutoControlsFocusInside: Story = {
   args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
