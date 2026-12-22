@@ -87,6 +87,28 @@ export const Sizes: Story = {
   ),
 };
 
+/**
+ * Icon-only buttons (`icon` 40px, `icon-sm` 32px) are under the 44px minimum touch target. On a touch screen
+ * (`pointer: coarse`) each gets an invisible 44px square, centred on it, that also takes the tap; the button looks the
+ * same and a mouse sees no change. The dashed outlines here draw that 44px area (open the story with touch emulation
+ * in the browser's device toolbar to see it take effect). Keep at least 4px between icon buttons so the areas don't overlap.
+ */
+export const TouchTarget: Story = {
+  args: { variant: 'outline', children: 'Add' },
+  render: (args, context) => (
+    <div className="flex items-center gap-6">
+      {(['icon', 'icon-sm'] as const).map((size) => (
+        <div key={size} className="flex flex-col items-center gap-2">
+          <div className="flex size-11 items-center justify-center rounded-sm border border-dashed border-border">
+            {meta.render({ ...args, size }, context)}
+          </div>
+          <span className="text-ui-caption text-secondary-muted-foreground">{size}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ args, canvasElement }) => {

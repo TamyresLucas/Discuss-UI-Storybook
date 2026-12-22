@@ -7,6 +7,14 @@ import { cn } from '../../lib/utils';
 const subtle =
   'bg-secondary bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 text-surface-foreground hover:bg-accent-soft hover:bg-none hover:text-accent-soft-foreground disabled:bg-muted disabled:bg-none disabled:text-muted-foreground';
 
+// Icon-only buttons are 40px and 32px, under the 44px minimum touch target. On a
+// coarse pointer (touch) an invisible 44px square centred on the button extends
+// where a tap lands; what is drawn does not change, and a mouse sees nothing.
+// `relative` is unconditional so a consumer's `absolute`/`fixed` className still
+// replaces it (tailwind-merge) on every pointer.
+const touchHitArea =
+  'relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 pointer-coarse:after:-translate-1/2';
+
 // Figma: Buttons (13) + Button Small/Reaction (16). Disabled is a flat 50%
 // opacity for every type; the hover fill is `accent-soft` everywhere except
 // primary (`primary-hover`) and destructive (a 10% black overlay).
@@ -32,8 +40,8 @@ const buttonVariants = cva(
         md: 'h-10 min-w-10 gap-2.5 rounded-md px-4 py-2',
         sm: 'h-8 min-w-8 gap-1 rounded-sm px-2.5 py-1.5',
         lg: 'h-12 gap-2.5 rounded-md px-6 py-3 text-ui-label-large',
-        icon: 'size-10 rounded-md p-0',
-        'icon-sm': 'size-8 rounded-sm p-0',
+        icon: `size-10 rounded-md p-0 ${touchHitArea}`,
+        'icon-sm': `size-8 rounded-sm p-0 ${touchHitArea}`,
       },
       // Only changes icon-only destructive (see `filled` on ButtonProps).
       filled: { true: '', false: '' },
