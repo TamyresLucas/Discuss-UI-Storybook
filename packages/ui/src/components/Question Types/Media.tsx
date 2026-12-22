@@ -306,6 +306,8 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
             <video
               ref={video}
               src={src}
+              // Phones play inline instead of jumping to full screen; the full-screen button still opens it.
+              playsInline
               className="absolute inset-0 size-full object-contain"
               onPlay={() => {
                 setPlaying(true);
@@ -324,6 +326,11 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                 setTime(el.currentTime);
               }}
               onSeeking={(event) => {
+                const el = event.currentTarget;
+                if (seek === 'back' && el.currentTime > furthest.current + PLAYBACK_STEP) el.currentTime = furthest.current;
+              }}
+              // The browser's own player (e.g. iPhone full screen) has its own scrubber: snap back once the seek lands too.
+              onSeeked={(event) => {
                 const el = event.currentTarget;
                 if (seek === 'back' && el.currentTime > furthest.current + PLAYBACK_STEP) el.currentTime = furthest.current;
               }}
@@ -347,10 +354,10 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
           <div
             data-slot="video-controls"
             className={cn(
-              'absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/50 to-transparent px-4 pt-10 pb-4 text-surface',
+              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/50 to-transparent px-4 pt-10 pb-4 text-surface',
               controls === 'hover' && 'opacity-0 transition-opacity group-focus-within/player:opacity-100 group-hover/player:opacity-100',
               auto && 'transition-opacity duration-300 motion-reduce:transition-none',
-              auto && !shown && 'pointer-events-none opacity-0',
+              auto && !shown && 'opacity-0 *:pointer-events-none',
             )}
           >
             <SliderPrimitive.Root
@@ -361,14 +368,14 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               onValueChange={([next]) => {
                 if (next !== undefined) seekTo(next);
               }}
-              className="relative flex h-4 w-full touch-none items-center select-none"
+              className="pointer-events-auto relative flex h-4 w-full touch-none items-center select-none"
             >
               <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
                 <SliderPrimitive.Range className="absolute h-full bg-accent-foreground" />
               </SliderPrimitive.Track>
               <SliderPrimitive.Thumb aria-label={labels.seek} className="block size-3 rounded-full border-2 border-surface bg-surface shadow-sm" />
             </SliderPrimitive.Root>
-            <div className="flex items-center justify-between">
+            <div className="pointer-events-auto flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <button
                   type="button"
@@ -415,6 +422,26 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               </div>
             </div>
           </div>
+          {!playing && (
+            // A large play button (56px, over the 44px touch minimum) centred above the control bar whenever the video isn't playing: before it starts,
+            // paused, ended, or when the browser blocked autoplay. Screen readers and keyboards use the bar's Play button, so this one is hidden from them.
+            <div className="pointer-events-none absolute inset-x-0 top-0 bottom-16 flex items-center justify-center">
+              <button
+                type="button"
+                aria-hidden="true"
+                tabIndex={-1}
+                title={labels.play}
+                data-slot="video-big-play"
+                onClick={() => {
+                  wake();
+                  toggle();
+                }}
+                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-surface-foreground/60 text-surface shadow-sm transition-colors hover:bg-surface-foreground/80"
+              >
+                <Play size={24} weight="fill" aria-hidden />
+              </button>
+            </div>
+          )}
         </div>
         {name && (
           <MediaInfo
