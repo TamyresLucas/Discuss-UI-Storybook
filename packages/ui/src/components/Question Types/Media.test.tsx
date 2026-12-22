@@ -75,7 +75,7 @@ describe('VideoPlayer controls="auto"', () => {
     expect(hidden()).toBe(false);
     act(() => vi.advanceTimersByTime(200));
     expect(hidden()).toBe(true);
-    expect(bar()).toHaveClass('opacity-0', 'pointer-events-none', 'transition-opacity', 'motion-reduce:transition-none');
+    expect(bar()).toHaveClass('opacity-0', '*:pointer-events-none', 'transition-opacity', 'motion-reduce:transition-none');
   });
 
   it('brings the bar back on pointer movement and hides it again when idle', () => {
@@ -130,6 +130,23 @@ describe('VideoPlayer controls="auto"', () => {
     expect(videoEl().paused).toBe(true);
   });
 
+  it('shows a large centred play button whenever the video is not playing', () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" labels={{ play: 'Reproduzir' }} />);
+    const big = () => document.querySelector('[data-slot="video-big-play"]') as HTMLElement | null;
+    expect(big()).toHaveClass('size-14');
+    expect(big()).toHaveAttribute('title', 'Reproduzir');
+    // The bar's Play button is the one screen readers and keyboards use.
+    expect(big()).toHaveAttribute('aria-hidden', 'true');
+    expect(big()).toHaveAttribute('tabindex', '-1');
+    fireEvent.click(big()!);
+    expect(videoEl().paused).toBe(false);
+    expect(big()).toBeNull();
+    act(() => {
+      videoEl().pause();
+    });
+    expect(big()).not.toBeNull();
+  });
+
   it('a mouse click on the video plays or pauses it', () => {
     render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
     const surface = document.querySelector('[data-slot="video-surface"]') as HTMLElement;
@@ -154,6 +171,13 @@ describe('VideoPlayer controls="auto"', () => {
     expect(document.querySelector('[data-slot="video-surface"]')).toBeNull();
     fireEvent.keyDown(screen.getByRole('slider', { name: 'Seek' }), { key: 'k' });
     expect(videoEl().paused).toBe(true);
+  });
+});
+
+describe('VideoPlayer video element', () => {
+  it('plays inline on phones', () => {
+    render(<VideoPlayer src="clip.mp4" />);
+    expect(videoEl()).toHaveAttribute('playsinline');
   });
 });
 
@@ -200,6 +224,36 @@ describe('VideoPlayer seek', () => {
     el.currentTime = 40;
     fireEvent.seeking(el);
     expect(el.currentTime).toBe(2);
+  });
+
+  it('with seek="back", the native player (iPhone full screen) is sent back to the furthest point watched on seeked and timeupdate', () => {
+    render(<VideoPlayer src="clip.mp4" seek="back" />);
+    metadata(60);
+    playTo(1);
+    playTo(2);
+    const el = videoEl();
+    el.currentTime = 50;
+    fireEvent.seeked(el);
+    expect(el.currentTime).toBe(2);
+    // A jump reported only through timeupdate snaps back too, and doesn't count as watched.
+    el.currentTime = 45;
+    fireEvent.timeUpdate(el);
+    expect(el.currentTime).toBe(2);
+    const slider = screen.getByRole('slider', { name: 'Seek' });
+    slider.focus();
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(slider).toHaveAttribute('aria-valuenow', '2');
+  });
+
+  it('with seek="free", the native player can go anywhere', () => {
+    render(<VideoPlayer src="clip.mp4" />);
+    metadata(60);
+    playTo(1);
+    const el = videoEl();
+    el.currentTime = 50;
+    fireEvent.seeked(el);
+    fireEvent.timeUpdate(el);
+    expect(el.currentTime).toBe(50);
   });
 });
 
