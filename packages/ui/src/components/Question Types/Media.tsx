@@ -138,19 +138,56 @@ const formatTime = (seconds: number) => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 };
 
+
+/** The player's accessible names. Each one left out keeps its English default. */
+export interface VideoPlayerLabels {
+  play: string;
+  pause: string;
+  seek: string;
+  mute: string;
+  unmute: string;
+  volume: string;
+  fullScreen: string;
+}
+
+const defaultLabels: VideoPlayerLabels = {
+  play: 'Play',
+  pause: 'Pause',
+  seek: 'Seek',
+  mute: 'Mute',
+  unmute: 'Unmute',
+  volume: 'Volume',
+  fullScreen: 'Full screen',
+};
+
+/** How long the control bar stays after the last activity while the video plays, with `controls="auto"`. */
+export const VIDEO_CONTROLS_IDLE_MS = 2500;
+
+// A jump bigger than this between two time updates is a seek, not playback, so it doesn't count as watched.
+const PLAYBACK_STEP = 1.5;
+
 export interface VideoPlayerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Video source. Without one, the area shows the placeholder fill. */
   src?: string;
   name?: string;
   details?: string[];
   onRemove?: () => void;
-  /** Called by the "more" (…) button. */
+  /** Called by the "more" (…) button. The button shows only when this is given. */
   onMore?: () => void;
   /** Initial time values for static previews (seconds). */
   initialTime?: number;
   initialDuration?: number;
-  /** `always` (default) keeps the control bar on screen; `hover` shows it only while the pointer is over the video or a control has keyboard focus. */
-  controls?: 'always' | 'hover';
+  /**
+   * `always` (default) keeps the control bar on screen; `hover` shows it only while the pointer is over the video or a control has keyboard focus;
+   * `auto` shows it before the video starts, while it is paused or has ended, on pointer movement or a tap, and while keyboard focus is inside the
+   * player, and hides it 2.5 s after the last activity while the video plays. With `auto`, a click on the video plays or pauses it (on touch, the
+   * first tap shows the bar and a second one plays or pauses), and Space or K plays or pauses while focus is inside the player.
+   */
+  controls?: 'always' | 'hover' | 'auto';
+  /** `free` (default) lets the viewer seek anywhere; `back` lets them go back but never past the furthest point watched (slider, arrow keys and the browser's own controls). */
+  seek?: 'free' | 'back';
+  /** Accessible names for the controls, e.g. translated. Each one left out keeps its English default. */
+  labels?: Partial<VideoPlayerLabels>;
   /** Where the "more" (…) button sits: in the control bar (default) or as a small ghost button at the right of the name. */
   moreIn?: 'controls' | 'info';
   /** Laid over the top-left corner of the video, e.g. a `Tag` with the clip's sentiment. */
@@ -161,15 +198,62 @@ export interface VideoPlayerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   compactInfo?: boolean;
 }
 
-// Figma: File upload › Video player — preview area with a dark control bar (play, seek, time, volume, full screen), then file info.
+const isFocusVisible = (element: Element) => {
+  try {
+    return element.matches(':focus-visible');
+  } catch {
+    return true;
+  }
+};
+
+// Figma: File upload › Video player — preview area with the control bar (play, seek, time, volume, full screen) laid over the video on a scrim, then file info.
 export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
-  ({ className, src, name, details, onRemove, onMore, initialTime = 0, initialDuration = 0, controls = 'always', moreIn = 'controls', badge, aspect = 'fixed', compactInfo = false, ...props }, ref) => {
+  (
+    {
+      className,
+      src,
+      name,
+      details,
+      onRemove,
+      onMore,
+      initialTime = 0,
+      initialDuration = 0,
+      controls = 'always',
+      seek = 'free',
+      labels: labelsProp,
+      moreIn = 'controls',
+      badge,
+      aspect = 'fixed',
+      compactInfo = false,
+      ...props
+    },
+    ref,
+  ) => {
     const video = React.useRef<HTMLVideoElement>(null);
     const [playing, setPlaying] = React.useState(false);
     const [time, setTime] = React.useState(initialTime);
     const [duration, setDuration] = React.useState(initialDuration);
     const [volume, setVolume] = React.useState(1);
+    const [active, setActive] = React.useState(false);
+    const [keyboardFocus, setKeyboardFocus] = React.useState(false);
+    const furthest = React.useRef(initialTime);
+    const idle = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const pointerType = React.useRef('mouse');
+    const shownAtPress = React.useRef(true);
     const muted = volume === 0;
+    const labels = { ...defaultLabels, ...labelsProp };
+    const auto = controls === 'auto';
+    const shown = !auto || !playing || active || keyboardFocus;
+
+    React.useEffect(() => () => clearTimeout(idle.current), []);
+
+    // Any activity shows the bar; it hides again once the viewer has been idle for a while (only matters while playing).
+    const wake = () => {
+      if (!auto) return;
+      setActive(true);
+      clearTimeout(idle.current);
+      idle.current = setTimeout(() => setActive(false), VIDEO_CONTROLS_IDLE_MS);
+    };
 
     const toggle = () => {
       const el = video.current;
@@ -178,26 +262,95 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
       else el.pause();
     };
 
+    // With seek="back", never past the furthest point watched.
+    const limit = (next: number) => (seek === 'back' ? Math.min(next, furthest.current) : next);
+
+    const seekTo = (next: number) => {
+      const target = limit(next);
+      setTime(target);
+      if (video.current) video.current.currentTime = target;
+    };
+
     return (
       <div ref={ref} className={cn('flex w-full flex-col overflow-hidden rounded-lg border border-border bg-surface', className)} {...props}>
-        <div className={cn('group/player relative flex w-full items-end bg-accent-soft', aspect === 'video' ? 'aspect-video' : 'h-60.5')}>
+        <div
+          data-slot="video-area"
+          data-controls={shown ? 'shown' : 'hidden'}
+          className={cn('group/player relative flex w-full items-end bg-accent-soft', aspect === 'video' ? 'aspect-video' : 'h-60.5', !shown && 'cursor-none')}
+          onPointerMove={(event) => {
+            if (event.pointerType === 'mouse') wake();
+          }}
+          onPointerDown={(event) => {
+            pointerType.current = event.pointerType;
+            shownAtPress.current = shown;
+            wake();
+          }}
+          onFocus={(event) => {
+            if (auto && isFocusVisible(event.target)) setKeyboardFocus(true);
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setKeyboardFocus(false);
+          }}
+          onKeyDown={(event) => {
+            if (!auto) return;
+            wake();
+            const target = event.target as HTMLElement;
+            // Space on a button presses that button; K, and Space anywhere else in the player, plays or pauses.
+            if (event.key === 'k' || event.key === 'K' || (event.key === ' ' && target.tagName !== 'BUTTON')) {
+              event.preventDefault();
+              toggle();
+            }
+          }}
+        >
           {src && (
             <video
               ref={video}
               src={src}
               className="absolute inset-0 size-full object-contain"
-              onPlay={() => setPlaying(true)}
+              onPlay={() => {
+                setPlaying(true);
+                // The bar stays a moment after playback starts, then hides when the viewer is idle.
+                wake();
+              }}
               onPause={() => setPlaying(false)}
-              onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+              onEnded={() => setPlaying(false)}
+              onTimeUpdate={(event) => {
+                const el = event.currentTarget;
+                if (seek === 'back' && el.currentTime > furthest.current + PLAYBACK_STEP) {
+                  el.currentTime = furthest.current;
+                  return;
+                }
+                furthest.current = Math.max(furthest.current, el.currentTime);
+                setTime(el.currentTime);
+              }}
+              onSeeking={(event) => {
+                const el = event.currentTarget;
+                if (seek === 'back' && el.currentTime > furthest.current + PLAYBACK_STEP) el.currentTime = furthest.current;
+              }}
               onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
               onVolumeChange={(event) => setVolume(event.currentTarget.muted ? 0 : event.currentTarget.volume)}
             />
           )}
+          {auto && (
+            // Clicking the video plays or pauses it; on touch the first tap only brings the controls back.
+            <div
+              aria-hidden="true"
+              data-slot="video-surface"
+              className="absolute inset-0"
+              onClick={() => {
+                if (pointerType.current !== 'mouse' && !shownAtPress.current) return;
+                toggle();
+              }}
+            />
+          )}
           {badge && <div className="absolute top-3 left-3">{badge}</div>}
           <div
+            data-slot="video-controls"
             className={cn(
-              'relative flex w-full flex-col gap-2 bg-surface-foreground bg-linear-to-r from-primary/30 to-primary/30 px-4 pt-3 pb-4 text-surface',
+              'absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/50 to-transparent px-4 pt-10 pb-4 text-surface',
               controls === 'hover' && 'opacity-0 transition-opacity group-focus-within/player:opacity-100 group-hover/player:opacity-100',
+              auto && 'transition-opacity duration-300 motion-reduce:transition-none',
+              auto && !shown && 'pointer-events-none opacity-0',
             )}
           >
             <SliderPrimitive.Root
@@ -206,22 +359,20 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               step={0.1}
               value={[Math.min(time, duration || 1)]}
               onValueChange={([next]) => {
-                if (next === undefined) return;
-                setTime(next);
-                if (video.current) video.current.currentTime = next;
+                if (next !== undefined) seekTo(next);
               }}
               className="relative flex h-4 w-full touch-none items-center select-none"
             >
               <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
                 <SliderPrimitive.Range className="absolute h-full bg-accent-foreground" />
               </SliderPrimitive.Track>
-              <SliderPrimitive.Thumb aria-label="Seek" className="block size-3 rounded-full border-2 border-surface bg-surface shadow-sm" />
+              <SliderPrimitive.Thumb aria-label={labels.seek} className="block size-3 rounded-full border-2 border-surface bg-surface shadow-sm" />
             </SliderPrimitive.Root>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <button
                   type="button"
-                  aria-label={playing ? 'Pause' : 'Play'}
+                  aria-label={playing ? labels.pause : labels.play}
                   onClick={toggle}
                   className="inline-flex size-10 items-center justify-center rounded-full bg-surface/12 text-surface transition-colors hover:bg-surface/20"
                 >
@@ -234,6 +385,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               <div className="flex items-center gap-2">
                 <VolumeControl
                   volume={volume}
+                  labels={labels}
                   onVolumeChange={(next) => {
                     setVolume(next);
                     if (video.current) {
@@ -244,13 +396,13 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                 />
                 <button
                   type="button"
-                  aria-label="Full screen"
+                  aria-label={labels.fullScreen}
                   onClick={() => void video.current?.requestFullscreen?.()}
                   className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-surface/12"
                 >
                   <CornersOut size={16} aria-hidden />
                 </button>
-                {moreIn === 'controls' && (
+                {moreIn === 'controls' && onMore && (
                   <button
                     type="button"
                     aria-label="More"
@@ -271,7 +423,8 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
             onRemove={onRemove}
             compact={compactInfo}
             actions={
-              moreIn === 'info' && (
+              moreIn === 'info' &&
+              onMore && (
                 <Button type="button" variant="ghost" size="icon-sm" aria-label="More" onClick={onMore}>
                   <DotsThreeVertical size={16} aria-hidden />
                 </Button>
@@ -292,13 +445,16 @@ export interface VolumeControlProps {
   /** 0–1. */
   volume: number;
   onVolumeChange: (volume: number) => void;
+  /** Accessible names for the mute button and the slider. Each one left out keeps its English default. */
+  labels?: Partial<Pick<VideoPlayerLabels, 'mute' | 'unmute' | 'volume'>>;
   className?: string;
 }
 
 // Figma: Volume control — a speaker button that reveals a slider on hover or focus.
-export function VolumeControl({ volume, onVolumeChange, className }: VolumeControlProps) {
+export function VolumeControl({ volume, onVolumeChange, labels: labelsProp, className }: VolumeControlProps) {
   const last = React.useRef(volume || 1);
   if (volume > 0) last.current = volume;
+  const labels = { ...defaultLabels, ...labelsProp };
   return (
     <div className={cn('group/volume flex items-center', className)}>
       <div className="w-0 overflow-hidden opacity-0 transition-all group-focus-within/volume:w-16 group-focus-within/volume:opacity-100 group-hover/volume:w-16 group-hover/volume:opacity-100">
@@ -313,12 +469,12 @@ export function VolumeControl({ volume, onVolumeChange, className }: VolumeContr
           <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
             <SliderPrimitive.Range className="absolute h-full bg-surface" />
           </SliderPrimitive.Track>
-          <SliderPrimitive.Thumb aria-label="Volume" className="block size-3 rounded-full bg-surface shadow-sm" />
+          <SliderPrimitive.Thumb aria-label={labels.volume} className="block size-3 rounded-full bg-surface shadow-sm" />
         </SliderPrimitive.Root>
       </div>
       <button
         type="button"
-        aria-label={volume === 0 ? 'Unmute' : 'Mute'}
+        aria-label={volume === 0 ? labels.unmute : labels.mute}
         onClick={() => onVolumeChange(volume === 0 ? last.current : 0)}
         className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-surface/12"
       >
