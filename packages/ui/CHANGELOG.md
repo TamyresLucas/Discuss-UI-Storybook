@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.61.2
+
+### Patch Changes
+
+- [#273](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/273) [`232112b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/232112b3ebd3857fc959e73184af5d39fd216b9c) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Tag: back to its variant's own light border inside a Table too. Since 0.57.0 a tag in a table row took a darker border in its text colour (at 60%); it now looks the same in a table as anywhere else.
+
 ## 0.61.1
 
 ### Patch Changes
