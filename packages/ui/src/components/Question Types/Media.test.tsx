@@ -1,14 +1,40 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { VideoPlayer } from './Media';
+import { VIDEO_CONTROLS_IDLE_MS, VideoPlayer, VolumeControl } from './Media';
 
-const bar = () => screen.getByRole('button', { name: 'Play' }).closest('.bg-surface-foreground');
+const bar = () => document.querySelector('[data-slot="video-controls"]');
+const area = () => document.querySelector('[data-slot="video-area"]') as HTMLElement;
+const videoEl = () => document.querySelector('video') as HTMLVideoElement;
+
+// jsdom has no media playback: play()/pause() flip `paused` and fire the events a browser would.
+function stubMedia() {
+  let paused = true;
+  vi.spyOn(HTMLMediaElement.prototype, 'paused', 'get').mockImplementation(() => paused);
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (this: HTMLMediaElement) {
+    paused = false;
+    this.dispatchEvent(new Event('play'));
+    return Promise.resolve();
+  });
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (this: HTMLMediaElement) {
+    paused = true;
+    this.dispatchEvent(new Event('pause'));
+  });
+}
+
+// Moves playback to `seconds` the way a playing video does (time update, no seek).
+function playTo(seconds: number) {
+  const el = videoEl();
+  el.currentTime = seconds;
+  fireEvent.timeUpdate(el);
+}
 
 describe('VideoPlayer controls', () => {
-  it('keeps the control bar on screen by default', () => {
+  it('keeps the control bar on screen by default, laid over the video on a scrim', () => {
     render(<VideoPlayer name="Clip" />);
     expect(bar()).not.toHaveClass('opacity-0');
+    expect(bar()).toHaveClass('absolute', 'bottom-0', 'bg-linear-to-t', 'from-surface-foreground/90', 'to-transparent');
+    expect(bar()).not.toHaveClass('bg-surface-foreground');
   });
 
   it('shows the control bar only on hover or keyboard focus with controls="hover"', () => {
@@ -18,17 +44,208 @@ describe('VideoPlayer controls', () => {
   });
 });
 
+describe('VideoPlayer controls="auto"', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    stubMedia();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  const start = () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  };
+  const hidden = () => area().dataset.controls === 'hidden';
+
+  it('shows the bar before the video starts and while it is paused', () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
+    expect(hidden()).toBe(false);
+    expect(bar()).not.toHaveClass('opacity-0');
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS * 2));
+    expect(hidden()).toBe(false);
+  });
+
+  it('hides the bar 2.5 s after the last activity while playing, and fades unless reduced motion is asked for', () => {
+    start();
+    expect(hidden()).toBe(false);
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS - 100));
+    expect(hidden()).toBe(false);
+    act(() => vi.advanceTimersByTime(200));
+    expect(hidden()).toBe(true);
+    expect(bar()).toHaveClass('opacity-0', 'pointer-events-none', 'transition-opacity', 'motion-reduce:transition-none');
+  });
+
+  it('brings the bar back on pointer movement and hides it again when idle', () => {
+    start();
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    fireEvent.pointerMove(area(), { pointerType: 'mouse' });
+    expect(hidden()).toBe(false);
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    expect(hidden()).toBe(true);
+  });
+
+  it('shows the bar again when the video is paused or ends', () => {
+    start();
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    act(() => {
+      videoEl().pause();
+    });
+    expect(hidden()).toBe(false);
+    act(() => {
+      void videoEl().play();
+    });
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    expect(hidden()).toBe(true);
+    fireEvent.ended(videoEl());
+    expect(hidden()).toBe(false);
+  });
+
+  it('keeps the bar while keyboard focus is inside the player', () => {
+    start();
+    const pause = screen.getByRole('button', { name: 'Pause' });
+    // Focus from the keyboard (jsdom doesn't track :focus-visible).
+    const matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(() => true);
+    fireEvent.focus(pause);
+    matches.mockRestore();
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS * 3));
+    expect(hidden()).toBe(false);
+    fireEvent.blur(pause, { relatedTarget: document.body });
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    expect(hidden()).toBe(true);
+  });
+
+  it('on touch, the first tap on the video shows the bar and a second tap pauses', () => {
+    start();
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    const surface = document.querySelector('[data-slot="video-surface"]') as HTMLElement;
+    fireEvent.pointerDown(surface, { pointerType: 'touch' });
+    fireEvent.click(surface);
+    expect(hidden()).toBe(false);
+    expect(videoEl().paused).toBe(false);
+    fireEvent.pointerDown(surface, { pointerType: 'touch' });
+    fireEvent.click(surface);
+    expect(videoEl().paused).toBe(true);
+  });
+
+  it('a mouse click on the video plays or pauses it', () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
+    const surface = document.querySelector('[data-slot="video-surface"]') as HTMLElement;
+    fireEvent.pointerDown(surface, { pointerType: 'mouse' });
+    fireEvent.click(surface);
+    expect(videoEl().paused).toBe(false);
+  });
+
+  it('Space and K play or pause; Space on a button presses only that button', () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
+    const seek = screen.getByRole('slider', { name: 'Seek' });
+    fireEvent.keyDown(seek, { key: ' ' });
+    expect(videoEl().paused).toBe(false);
+    fireEvent.keyDown(seek, { key: 'k' });
+    expect(videoEl().paused).toBe(true);
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Mute' }), { key: ' ' });
+    expect(videoEl().paused).toBe(true);
+  });
+
+  it('the click surface and keys exist only with controls="auto"', () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" />);
+    expect(document.querySelector('[data-slot="video-surface"]')).toBeNull();
+    fireEvent.keyDown(screen.getByRole('slider', { name: 'Seek' }), { key: 'k' });
+    expect(videoEl().paused).toBe(true);
+  });
+});
+
+describe('VideoPlayer seek', () => {
+  const metadata = (duration: number) => {
+    Object.defineProperty(videoEl(), 'duration', { configurable: true, value: duration });
+    fireEvent.loadedMetadata(videoEl());
+  };
+
+  it('seeks anywhere by default', () => {
+    render(<VideoPlayer src="clip.mp4" />);
+    metadata(60);
+    const slider = screen.getByRole('slider', { name: 'Seek' });
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(slider).toHaveAttribute('aria-valuenow', '60');
+    expect(videoEl().currentTime).toBe(60);
+  });
+
+  it('with seek="back", keys stop at the furthest point watched and going back still works', () => {
+    render(<VideoPlayer src="clip.mp4" seek="back" />);
+    metadata(60);
+    playTo(0.5);
+    playTo(1.5);
+    playTo(2.5);
+    const slider = screen.getByRole('slider', { name: 'Seek' });
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(slider).toHaveAttribute('aria-valuenow', '2.5');
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    expect(slider).toHaveAttribute('aria-valuenow', '2.5');
+    fireEvent.keyDown(slider, { key: 'Home' });
+    expect(slider).toHaveAttribute('aria-valuenow', '0');
+    expect(videoEl().currentTime).toBe(0);
+    // Watching again from the start doesn't move the furthest point back.
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(slider).toHaveAttribute('aria-valuenow', '2.5');
+  });
+
+  it('with seek="back", a jump past the furthest point from outside the controls snaps back to it', () => {
+    render(<VideoPlayer src="clip.mp4" seek="back" />);
+    metadata(60);
+    playTo(1);
+    playTo(2);
+    const el = videoEl();
+    el.currentTime = 40;
+    fireEvent.seeking(el);
+    expect(el.currentTime).toBe(2);
+  });
+});
+
+describe('VideoPlayer labels', () => {
+  it('keeps the English names by default', () => {
+    render(<VideoPlayer />);
+    for (const label of ['Play', 'Mute', 'Full screen']) expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Seek' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Volume' })).toBeInTheDocument();
+  });
+
+  it('uses the labels given, keeping English for the rest', () => {
+    render(<VideoPlayer labels={{ play: 'Reproduzir', seek: 'Avançar', volume: 'Volume do vídeo', fullScreen: 'Tela cheia' }} />);
+    expect(screen.getByRole('button', { name: 'Reproduzir' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Avançar' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Volume do vídeo' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tela cheia' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mute' })).toBeInTheDocument();
+  });
+
+  it('labels the mute button and slider of VolumeControl', () => {
+    const { rerender } = render(<VolumeControl volume={0.5} onVolumeChange={() => {}} labels={{ mute: 'Silenciar', unmute: 'Ativar som', volume: 'Volume' }} />);
+    expect(screen.getByRole('button', { name: 'Silenciar' })).toBeInTheDocument();
+    rerender(<VolumeControl volume={0} onVolumeChange={() => {}} labels={{ mute: 'Silenciar', unmute: 'Ativar som' }} />);
+    expect(screen.getByRole('button', { name: 'Ativar som' })).toBeInTheDocument();
+  });
+});
+
 describe('VideoPlayer more button and badge', () => {
-  it('keeps "more" in the control bar by default', () => {
+  it('has no "more" button without onMore', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(screen.getByRole('button', { name: 'More' }).closest('.bg-surface-foreground')).not.toBeNull();
+    expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
+    render(<VideoPlayer name="Clip 2" moreIn="info" />);
+    expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
+  });
+
+  it('keeps "more" in the control bar by default', () => {
+    render(<VideoPlayer name="Clip" onMore={() => {}} />);
+    expect(bar()).toContainElement(screen.getByRole('button', { name: 'More' }));
   });
 
   it('moves "more" to a small ghost button beside the name with moreIn="info"', () => {
     const onMore = vi.fn();
     render(<VideoPlayer name="Clip" moreIn="info" onMore={onMore} />);
     const more = screen.getByRole('button', { name: 'More' });
-    expect(more.closest('.bg-surface-foreground')).toBeNull();
+    expect(bar()).not.toContainElement(more);
     expect(more).toHaveClass('size-8');
     // On the name's line, not centred on the name and details together.
     expect(more.parentElement).toContainElement(screen.getByText('Clip'));
@@ -45,14 +262,13 @@ describe('VideoPlayer more button and badge', () => {
 describe('VideoPlayer aspect', () => {
   it('keeps the fixed 242px preview by default', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(screen.getByRole('button', { name: 'Play' }).closest('.group\\/player')).toHaveClass('h-60.5');
+    expect(area()).toHaveClass('h-60.5');
   });
 
   it('is 16:9 with aspect="video"', () => {
     render(<VideoPlayer name="Clip" aspect="video" />);
-    const area = screen.getByRole('button', { name: 'Play' }).closest('.group\\/player');
-    expect(area).toHaveClass('aspect-video');
-    expect(area).not.toHaveClass('h-60.5');
+    expect(area()).toHaveClass('aspect-video');
+    expect(area()).not.toHaveClass('h-60.5');
   });
 });
 

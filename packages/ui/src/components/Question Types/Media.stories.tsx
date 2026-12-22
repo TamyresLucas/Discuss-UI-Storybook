@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-import { ImagePreview, ImageThumbnails, MediaInfo, VideoPlayer, VolumeControl } from './Media';
+import { ImagePreview, ImageThumbnails, MediaInfo, VIDEO_CONTROLS_IDLE_MS, VideoPlayer, VolumeControl } from './Media';
 
 const meta = {
   title: 'Patterns/Question Types/Media',
@@ -24,7 +25,72 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Video: Story = {
-  args: { name: 'video_response.mp4', details: ['443KB'], onRemove: () => {}, initialTime: 84, initialDuration: 225 },
+  args: { name: 'video_response.mp4', details: ['443KB'], onRemove: () => {}, onMore: () => {}, initialTime: 84, initialDuration: 225 },
+};
+
+const area = (canvasElement: HTMLElement) => canvasElement.querySelector('[data-slot="video-area"]') as HTMLElement;
+const idle = () => new Promise((resolve) => setTimeout(resolve, VIDEO_CONTROLS_IDLE_MS + 300));
+
+/** `controls="auto"`, paused: the bar stays on screen before the video starts, while it is paused and once it has ended. */
+export const VideoAutoControlsPaused: Story = {
+  args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
+  play: async ({ canvasElement }) => {
+    await idle();
+    await expect(area(canvasElement)).toHaveAttribute('data-controls', 'shown');
+  },
+};
+
+/**
+ * `controls="auto"`, playing: the bar fades out 2.5 s after the last pointer movement, tap or key, so the whole picture shows; moving the pointer
+ * over the video brings it back. A click on the video plays or pauses (on touch, the first tap brings the bar back), and Space or K too.
+ */
+export const VideoAutoControlsPlaying: Story = {
+  args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
+    await userEvent.unhover(area(canvasElement));
+    (document.activeElement as HTMLElement | null)?.blur();
+    await waitFor(() => expect(area(canvasElement)).toHaveAttribute('data-controls', 'hidden'), { timeout: VIDEO_CONTROLS_IDLE_MS + 1500 });
+  },
+};
+
+/** `controls="auto"`, playing with keyboard focus inside the player: the bar stays on screen for as long as focus is there. */
+export const VideoAutoControlsFocusInside: Story = {
+  args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Tab past the seek slider to Play, then play from the keyboard.
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Play' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.getByRole('button', { name: 'Pause' })).toHaveFocus();
+    await idle();
+    await expect(area(canvasElement)).toHaveAttribute('data-controls', 'shown');
+  },
+};
+
+/** `seek="back"`: the viewer can go back but never past the furthest point watched (here 0:30): End, the arrow keys and a drag stop there. */
+export const VideoSeekBack: Story = {
+  args: { name: 'stimulus.mp4', details: ['2.1MB'], initialTime: 30, initialDuration: 120, seek: 'back', controls: 'auto', aspect: 'video', compactInfo: true },
+  play: async ({ canvasElement }) => {
+    const slider = within(canvasElement).getByRole('slider', { name: 'Seek' });
+    slider.focus();
+    await userEvent.keyboard('{End}');
+    await expect(slider).toHaveAttribute('aria-valuenow', '30');
+    await userEvent.keyboard('{Home}');
+    await expect(slider).toHaveAttribute('aria-valuenow', '0');
+  },
+};
+
+/** `labels` names the controls in the respondent's language; each one left out stays in English. */
+export const VideoTranslatedLabels: Story = {
+  args: {
+    initialDuration: 95,
+    aspect: 'video',
+    labels: { play: 'Reproduzir', pause: 'Pausar', seek: 'Posição do vídeo', mute: 'Silenciar', unmute: 'Ativar som', volume: 'Volume', fullScreen: 'Tela cheia' },
+  },
 };
 
 /** The control bar shows only while the pointer is over the video (or a control has keyboard focus); "more" sits beside the name. */
