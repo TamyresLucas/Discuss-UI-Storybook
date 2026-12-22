@@ -20,9 +20,21 @@ describe('Tag', () => {
     expect(screen.getByText('Draft')).toHaveClass('bg-secondary', 'text-secondary-foreground', 'border-overlay-dark-5');
   });
 
-  it('takes a text-coloured border inside a table', () => {
-    render(<Tag>Done</Tag>);
-    expect(screen.getByText('Done')).toHaveClass('in-data-[slot=table]:border-current/60');
+  it('keeps its own light border inside a table, not one in its text colour', () => {
+    render(
+      <table data-slot="table">
+        <tbody>
+          <tr>
+            <td>
+              <Tag>Done</Tag>
+            </td>
+          </tr>
+        </tbody>
+      </table>,
+    );
+    const tag = screen.getByText('Done');
+    expect(tag).toHaveClass('border-accent-soft-border');
+    expect(tag.className).not.toMatch(/border-current/);
   });
 
   it('hides the status dot from assistive tech', () => {
