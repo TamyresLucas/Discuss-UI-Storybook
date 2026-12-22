@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.61.1
+
+### Patch Changes
+
+- [#271](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/271) [`37bd0be`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/37bd0bed590f116880416031b9a90506f220b19b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - TabItem: clicking a tab no longer shows the keyboard focus ring. Radix focuses the tab on mousedown, and on a page's first click the browser counted that as keyboard focus. A clicked tab now shows only its selected state; Tab and the arrow keys still show the ring. Your own `onPointerDown`, `onKeyDown` and `onBlur` handlers still run.
+
 ## 0.61.0
 
 ### Minor Changes
