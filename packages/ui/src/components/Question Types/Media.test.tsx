@@ -78,6 +78,30 @@ describe('VideoPlayer controls="auto"', () => {
     expect(bar()).toHaveClass('opacity-0', '*:pointer-events-none', 'transition-opacity', 'motion-reduce:transition-none');
   });
 
+  it('shows a slim progress line along the bottom edge only while the bar is hidden, following the time', () => {
+    start();
+    const line = () => document.querySelector('[data-slot="video-progress"]') as HTMLElement;
+    expect(line()).toHaveAttribute('aria-hidden', 'true');
+    expect(line()).toHaveClass('absolute', 'bottom-0', 'h-1', 'bg-muted', 'pointer-events-none', 'motion-reduce:transition-none', 'opacity-0');
+    Object.defineProperty(videoEl(), 'duration', { configurable: true, value: 80 });
+    fireEvent.loadedMetadata(videoEl());
+    playTo(20);
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    expect(line()).toHaveClass('opacity-100');
+    const fill = line().firstElementChild as HTMLElement;
+    expect(fill).toHaveClass('bg-accent-foreground');
+    expect(fill.style.width).toBe('25%');
+    playTo(40);
+    expect(fill.style.width).toBe('50%');
+    fireEvent.pointerMove(area(), { pointerType: 'mouse' });
+    expect(line()).toHaveClass('opacity-0');
+  });
+
+  it('has no progress line outside controls="auto"', () => {
+    render(<VideoPlayer src="clip.mp4" />);
+    expect(document.querySelector('[data-slot="video-progress"]')).toBeNull();
+  });
+
   it('brings the bar back on pointer movement and hides it again when idle', () => {
     start();
     act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));

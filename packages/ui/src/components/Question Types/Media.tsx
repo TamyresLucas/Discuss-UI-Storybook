@@ -422,6 +422,19 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               </div>
             </div>
           </div>
+          {auto && (
+            // While the bar is hidden, a slim line along the bottom edge keeps showing how much has played (the bar's slider stays the accessible one).
+            <div
+              aria-hidden="true"
+              data-slot="video-progress"
+              className={cn(
+                'pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-muted transition-opacity duration-300 motion-reduce:transition-none',
+                shown ? 'opacity-0' : 'opacity-100',
+              )}
+            >
+              <div className="h-full bg-accent-foreground" style={{ width: `${duration ? Math.min(100, (time / duration) * 100) : 0}%` }} />
+            </div>
+          )}
           {!playing && (
             // A large play button (56px, over the 44px touch minimum) centred above the control bar whenever the video isn't playing: before it starts,
             // paused, ended, or when the browser blocked autoplay. Screen readers and keyboards use the bar's Play button, so this one is hidden from them.
