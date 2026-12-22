@@ -84,6 +84,22 @@ export const VideoSeekBack: Story = {
   },
 };
 
+/**
+ * On a phone (375px): the large centred play button (56px, over the 44px touch minimum) shows whenever the video isn't playing, including when the
+ * browser blocked autoplay. The video plays inline (`playsInline`) instead of jumping to full screen; the full-screen button still opens it.
+ */
+export const VideoOnPhone: Story = {
+  args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', seek: 'back', aspect: 'video', compactInfo: true },
+  decorators: [(Story) => <div className="w-93.75"><Story /></div>],
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  play: async ({ canvasElement }) => {
+    const big = canvasElement.querySelector('[data-slot="video-big-play"]') as HTMLElement;
+    await expect(big.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+    await userEvent.click(big);
+    await expect(canvasElement.querySelector('[data-slot="video-big-play"]')).toBeNull();
+  },
+};
+
 /** `labels` names the controls in the respondent's language; each one left out stays in English. */
 export const VideoTranslatedLabels: Story = {
   args: {
