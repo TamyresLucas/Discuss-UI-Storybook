@@ -131,6 +131,38 @@ describe('TabNavigation / TabItem', () => {
     expect(screen.getByText('Active rows')).toBeVisible();
   });
 
+  it('keeps the focus ring for the keyboard: a clicked tab is marked to hide it, and a key press brings it back', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const active = screen.getByRole('tab', { name: 'Active' });
+    expect(active).toHaveClass('data-[pointer-focus]:outline-none');
+    await user.click(active);
+    expect(active).toHaveFocus();
+    expect(active).toHaveAttribute('data-pointer-focus');
+    await user.keyboard('{ArrowLeft}');
+    expect(active).not.toHaveAttribute('data-pointer-focus');
+    expect(screen.getByRole('tab', { name: 'All' })).toHaveFocus();
+    expect(screen.getByRole('tab', { name: 'All' })).not.toHaveAttribute('data-pointer-focus');
+  });
+
+  it('still calls its own pointer, key and blur handlers', async () => {
+    const user = userEvent.setup();
+    const calls: string[] = [];
+    render(
+      <Tabs defaultValue="a">
+        <TabNavigation aria-label="Handlers">
+          <TabItem value="a" onPointerDown={() => calls.push('pointer')} onKeyDown={() => calls.push('key')} onBlur={() => calls.push('blur')}>
+            A
+          </TabItem>
+          <TabItem value="b">B</TabItem>
+        </TabNavigation>
+      </Tabs>,
+    );
+    await user.click(screen.getByRole('tab', { name: 'A' }));
+    await user.keyboard('{ArrowRight}');
+    expect(calls).toEqual(['pointer', 'key', 'blur']);
+  });
+
   it('moves selection with the arrow keys and skips disabled tabs', async () => {
     const user = userEvent.setup();
     render(<Example />);

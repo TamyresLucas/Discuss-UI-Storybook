@@ -24,7 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Click a tab: the selected background slides to it (the same in the toggle). It is a single element measured from the selected tab; with reduced motion it jumps. */
+/** Click a tab: the selected background slides to it (the same in the toggle). It is a single element measured from the selected tab; with reduced motion it jumps. A click shows only the selected state; the focus ring appears with the keyboard (Tab, then the arrow keys). */
 export const TableFilter: Story = {
   // Known accessibility issue (aria-valid-attr-value): fails the a11y check; listed in ACCESSIBILITY_GUIDELINES.md › Known issues. Remove this line when fixed.
   parameters: { a11y: { test: 'todo' } },
