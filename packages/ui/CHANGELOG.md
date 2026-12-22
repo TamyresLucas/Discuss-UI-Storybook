@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.63.1
+
+### Patch Changes
+
+- [#282](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/282) [`00435dd`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/00435ddbed7a0fdb8605b6d3459993919c6ae3e2) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `VideoPlayer` with `controls="auto"`: while the control bar is hidden, a slim progress line (4px, the slider's accent fill on the muted track, no scrim) runs along the bottom edge of the video and follows the playback time. It fades out when the bar shows (no fade under `prefers-reduced-motion`), and is hidden from screen readers and clicks; the bar's slider stays the accessible control.
+
 ## 0.63.0
 
 ### Minor Changes
