@@ -43,29 +43,42 @@ export interface CheckboxFieldProps extends CheckboxProps {
   label: React.ReactNode;
   /** Secondary line under the label. */
   description?: React.ReactNode;
+  /**
+   * Typography for the label (e.g. `text-body-base` for body-size text). Without a description the box is centred on the label's
+   * first line at this size, so a label that wraps keeps the box beside its first line.
+   */
+  labelClassName?: string;
 }
 
 /** Checkbox with its label (and optional description) laid out per Figma. */
 export const CheckboxField = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxFieldProps>(
-  ({ label, description, id, className, disabled, ...props }, ref) => {
+  ({ label, description, labelClassName, id, className, disabled, ...props }, ref) => {
     const generatedId = React.useId();
     const controlId = id ?? generatedId;
     const descriptionId = `${controlId}-description`;
+    const box = (
+      <Checkbox
+        ref={ref}
+        id={controlId}
+        disabled={disabled}
+        aria-describedby={description ? descriptionId : undefined}
+        className={description ? 'mt-0.5' : undefined}
+        {...props}
+      />
+    );
     return (
-      <div
-        className={cn('flex gap-2', description ? 'items-start pt-0.5' : 'items-center', className)}
-      >
-        <Checkbox
-          ref={ref}
-          id={controlId}
-          disabled={disabled}
-          aria-describedby={description ? descriptionId : undefined}
-          className={description ? 'mt-0.5' : undefined}
-          {...props}
-        />
+      <div className={cn('flex items-start gap-2', description && 'pt-0.5', className)}>
+        {description ? (
+          box
+        ) : (
+          // One line of the label tall, in the label's type, so the box is centred on its first line however many lines it wraps to.
+          <span className={cn('text-ui-label font-normal leading-5', labelClassName, 'flex h-lh shrink-0 items-center')}>
+            {box}
+          </span>
+        )}
         <div className="flex flex-col gap-0.5">
           {/* Disabled: muted text rather than fading the whole field. */}
-          <Label htmlFor={controlId} className={cn(!description && 'font-normal leading-5', disabled && 'text-muted-foreground')}>
+          <Label htmlFor={controlId} className={cn(!description && 'font-normal leading-5', labelClassName, disabled && 'text-muted-foreground')}>
             {label}
           </Label>
           {description && (

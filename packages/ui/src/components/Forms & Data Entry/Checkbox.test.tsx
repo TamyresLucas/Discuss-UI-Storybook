@@ -78,6 +78,16 @@ describe('Checkbox', () => {
     expect(checkbox).toBeChecked();
   });
 
+  it('keeps the box on the first line of a label that wraps', () => {
+    render(<CheckboxField label="I agree to the Discuss terms and conditions" labelClassName="text-body-base" />);
+    const box = screen.getByRole('checkbox');
+    const slot = box.parentElement!;
+    // A slot one line of the label tall, in the label's type, centres the box on the first line; the row aligns to the top.
+    expect(slot.className.split(' ')).toEqual(expect.arrayContaining(['h-lh', 'items-center', 'text-body-base']));
+    expect(slot.parentElement!.className.split(' ')).toContain('items-start');
+    expect(screen.getByText('I agree to the Discuss terms and conditions').className.split(' ')).toContain('text-body-base');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Checkbox aria-label="Accept terms" />);
     expect(await axe(container)).toHaveNoViolations();
