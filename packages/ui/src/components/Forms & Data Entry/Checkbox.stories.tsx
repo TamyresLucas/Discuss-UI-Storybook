@@ -52,6 +52,15 @@ export const States: Story = {
 export const WithLabel: Story = {
   render: () => <CheckboxField label="Accept terms and conditions" />,
 };
+/** A label too long for its width wraps, and the box stays centred on its first line, at the default size and at body size (`labelClassName`). */
+export const WithWrappingLabel: Story = {
+  render: () => (
+    <div className="flex w-48 flex-col gap-4">
+      <CheckboxField label="I agree to the Discuss terms and conditions" />
+      <CheckboxField label="I agree to the Discuss terms and conditions" labelClassName="text-body-base" />
+    </div>
+  ),
+};
 export const WithDescription: Story = {
   render: () => (
     <CheckboxField label="Accept terms and conditions" description="You agree to our Terms of Service and Privacy Policy." />
