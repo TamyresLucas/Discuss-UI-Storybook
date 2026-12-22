@@ -1,5 +1,19 @@
 # @discuss-ds/ui
 
+## 0.61.0
+
+### Minor Changes
+
+- [#268](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/268) [`bc49e99`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/bc49e9956d93d19aa01dcdc5d2ed1d99f84c641b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Dialog: shadcn's layout. The card drops its border and shadow for one hairline ring, so its edge no longer reads as doubled. Padding moves onto the card with a 16px gap between sections, the header loses its divider, and the footer keeps a full-width top border, with or without a body.
+  
+  The overlay is now a grey scrim that blurs the page behind it, from two new tokens: `--sys-color-scrim` (black-950 at 20%, utility `bg-scrim`) and `--sys-blur-xs` (4px, utility `backdrop-blur-xs`). Tailwind's built-in blur scale is reset so only token-backed blurs generate.
+
+### Patch Changes
+
+- [#270](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/270) [`5df6e0d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/5df6e0d99fe19f2470eb9c2d5ff0e1e1a2b082e2) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Dialog: 24px between the fields in DialogBody, up from 16px.
+- Updated dependencies [[`bc49e99`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/bc49e9956d93d19aa01dcdc5d2ed1d99f84c641b)]:
+  - @discuss-ds/tokens@0.8.0
+
 ## 0.60.0
 
 ### Minor Changes
