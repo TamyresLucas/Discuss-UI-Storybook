@@ -14,6 +14,13 @@ export interface TabItemProps extends React.ComponentPropsWithoutRef<typeof Tabs
   selectedIcon?: React.ReactNode;
 }
 
+// A click shows the selected state, never the focus ring, which is for keyboard navigation only: the Radix trigger focuses itself on mousedown, and
+// on a page's first click the browser counts that script focus as keyboard focus (:focus-visible) and draws the global ring. A pointer press marks
+// the tab with data-pointer-focus until a key is pressed or it loses focus; arrow keys move focus to another tab, which shows the ring as usual.
+const pointerFocus = 'data-[pointer-focus]:outline-none';
+const markPointer = (e: React.PointerEvent<HTMLElement>) => e.currentTarget.setAttribute('data-pointer-focus', '');
+const clearPointer = (e: React.SyntheticEvent<HTMLElement>) => e.currentTarget.removeAttribute('data-pointer-focus');
+
 // Figma: Tab Item (08). The shape and states follow the parent TabNavigation variant.
 const base =
   'group/tab inline-flex h-7 items-center justify-center gap-1 whitespace-nowrap px-2.5 py-1 text-ui-label transition-colors disabled:pointer-events-none disabled:opacity-50';
@@ -34,9 +41,24 @@ const underline =
   'relative h-full rounded-none px-4 py-3 font-medium text-secondary-muted-foreground data-[state=active]:font-semibold data-[state=active]:text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground data-[state=active]:hover:text-accent-soft-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:after:bg-accent';
 
 export const TabItem = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, TabItemProps>(
-  ({ className, tooltip, icon, selectedIcon, children: label, ...props }, ref) => {
+  ({ className, tooltip, icon, selectedIcon, children: label, onPointerDown, onKeyDown, onBlur, ...rest }, ref) => {
     const variant = React.useContext(TabNavigationContext);
-    const classes = cn(base, variant === 'toggle' ? toggle : variant === 'underline' ? underline : filter, className);
+    const classes = cn(base, variant === 'toggle' ? toggle : variant === 'underline' ? underline : filter, pointerFocus, className);
+    const props = {
+      ...rest,
+      onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+        markPointer(e);
+        onPointerDown?.(e);
+      },
+      onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+        clearPointer(e);
+        onKeyDown?.(e);
+      },
+      onBlur: (e: React.FocusEvent<HTMLButtonElement>) => {
+        clearPointer(e);
+        onBlur?.(e);
+      },
+    };
     // Both icons are rendered and the tab's data-state picks one, so the swap needs no state of its own (controlled or not).
     const children = (
       <>
