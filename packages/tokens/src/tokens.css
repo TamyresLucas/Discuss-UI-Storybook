@@ -67,6 +67,20 @@
   --sys-color-plum-muted-900: #3e1c62;
   --sys-color-plum-muted-950: #26004f;
 
+  /* sys.color — Plum Gray. Near-neutral greys with a slight plum tint (OKLCH hue 300, chroma 0.01–0.03): the dark-mode
+     surfaces, borders and text. Low chroma keeps large dark areas calm; the tint keeps them on brand. */
+  --sys-color-plum-gray-50: #f6f4fa;
+  --sys-color-plum-gray-100: #e7e4ee;
+  --sys-color-plum-gray-200: #cfcbd9;
+  --sys-color-plum-gray-300: #b2acbe;
+  --sys-color-plum-gray-400: #928b9f;
+  --sys-color-plum-gray-500: #716b7f;
+  --sys-color-plum-gray-600: #4f4a5b;
+  --sys-color-plum-gray-700: #35303e;
+  --sys-color-plum-gray-800: #24212c;
+  --sys-color-plum-gray-900: #18151e;
+  --sys-color-plum-gray-950: #0f0d14;
+
   /* sys.color — White. Surfaces (cards, popovers, info). */
   --sys-color-white: #ffffff;
 
@@ -217,8 +231,21 @@
   --sys-color-primary-soft-foreground: var(--sys-color-plum-800);
   --sys-color-primary-soft-border: var(--sys-color-plum-200);
 
-  /* sys.color — Media: the played part of a media timeline (VideoPlayer's seek bar), drawn on the dark control scrim. Light orchid: 3:1 against the track over any frame, and visibly orchid next to the white handle. */
-  --sys-color-media-progress: var(--sys-color-orchid-300);
+  /* sys.color — Media controls (VideoPlayer). Everything drawn over a video sits on the media scrim, so each value is picked to pass
+     contrast on it over any frame, in light and dark mode (see DESIGN_TOKENS.md, "Media"). */
+  /* The control scrim, used as a gradient (90% at the bottom, 85% at the seek bar) and for the large centre play button. */
+  --sys-color-media: var(--sys-color-plum-950);
+  /* Icons, the current time and the slider handles. */
+  --sys-color-media-foreground: var(--sys-color-white);
+  /* Secondary text on the scrim (the total time): softer than media-foreground, still 4.5:1. */
+  --sys-color-media-muted-foreground: color-mix(in srgb, var(--sys-color-white) 60%, transparent);
+  /* Light orchid fill for the control buttons (12% rest, 20% hover, 28% pressed) and the slider tracks (20%). */
+  --sys-color-media-accent: var(--sys-color-orchid-100);
+  /* The played part of the seek bar and the volume level: 3:1 against the track, and visibly orchid next to the handle. */
+  --sys-color-media-primary: var(--sys-color-orchid-300);
+  /* The slim progress line shown while the control bar is hidden (drawn straight on the video, no scrim). */
+  --sys-color-media-indicator: var(--sys-color-orchid-600);
+  --sys-color-media-muted: var(--sys-color-plum-muted-200);
 
   /* sys.color — Charts */
   --sys-color-chart-1: var(--sys-color-orchid-500);
@@ -488,72 +515,87 @@
  * mode-independent. Figma is the source of truth for every value here.
  */
 [data-theme='dark'] {
-  --sys-color-background: var(--sys-color-plum-muted-950);
-  --sys-color-foreground: var(--sys-color-plum-muted-50);
-  --sys-color-foreground-text: var(--sys-color-plum-muted-200);
-  --sys-color-surface-background: var(--sys-color-plum-muted-900);
-  --sys-color-surface-foreground: var(--sys-color-black-200);
+  /* Dark mode follows the usual dark-UI rules: near-black neutrals with a slight plum tint (plum-gray), never saturated
+     purple for large areas; raised layers are lighter (background < card < popover) because shadows barely show on dark;
+     text is off-white, not pure white; accents and status colours move to lighter, softer steps; soft fills are the
+     hue mixed into the surface, so they stay quiet. Every text pairing keeps 4.5:1 and every control 3:1. */
+  --sys-color-background: var(--sys-color-plum-gray-950);
+  --sys-color-foreground: var(--sys-color-plum-100);
+  --sys-color-foreground-text: var(--sys-color-plum-gray-100);
+  --sys-color-surface-background: var(--sys-color-plum-gray-900);
+  --sys-color-surface-foreground: var(--sys-color-plum-gray-100);
   --sys-color-card: var(--sys-color-surface-background);
   --sys-color-card-foreground: var(--sys-color-surface-foreground);
-  --sys-color-popover: var(--sys-color-surface-background);
+  /* Popovers float above cards: one step lighter. */
+  --sys-color-popover: var(--sys-color-plum-gray-800);
   --sys-color-popover-foreground: var(--sys-color-surface-foreground);
 
-  --sys-color-primary: var(--sys-color-plum-50);
+  /* Primary is orchid in dark mode, with dark plum text (7.5:1); it lightens on hover. */
+  --sys-color-primary: var(--sys-color-orchid-400);
   --sys-color-primary-foreground: var(--sys-color-label);
   --sys-color-label: var(--sys-color-plum-950);
   /* Derived tokens must be redefined here: a var() alias on :root is resolved
      there, so it would not pick up this scope's overrides otherwise. */
-  --sys-color-primary-hover: var(--sys-color-accent-soft-foreground);
-  --sys-color-destructive-hover: color-mix(in srgb, var(--sys-color-destructive), var(--sys-color-black-950) 10%);
-  --sys-color-destructive-soft-hover: color-mix(in srgb, var(--sys-color-destructive-soft), var(--sys-color-black-950) 3%);
-  --sys-color-secondary: var(--sys-color-plum-muted-800);
-  --sys-color-secondary-foreground: var(--sys-color-plum-muted-200);
-  --sys-color-secondary-muted-foreground: var(--sys-color-plum-muted-300);
+  --sys-color-primary-hover: var(--sys-color-orchid-300);
+  /* Hovered fills get lighter in dark mode: coral-400 becomes coral-300. */
+  --sys-color-destructive-hover: var(--sys-color-coral-300);
+  --sys-color-destructive-soft-hover: color-mix(in srgb, var(--sys-color-destructive-soft), var(--sys-color-white) 4%);
+  --sys-color-secondary: var(--sys-color-plum-gray-800);
+  --sys-color-secondary-foreground: var(--sys-color-plum-gray-200);
+  --sys-color-secondary-muted-foreground: var(--sys-color-plum-gray-300);
   --sys-color-accent: var(--sys-color-orchid-300);
   --sys-color-accent-foreground: var(--sys-color-orchid-300);
-  --sys-color-accent-muted: var(--sys-color-orchid-600);
-  --sys-color-destructive: var(--sys-color-coral-500);
-  --sys-color-destructive-foreground: var(--sys-color-coral-400);
+  --sys-color-accent-muted: var(--sys-color-orchid-700);
+  --sys-color-destructive: var(--sys-color-coral-400);
+  --sys-color-destructive-foreground: var(--sys-color-coral-300);
   --sys-color-success: var(--sys-color-success-400);
-  --sys-color-success-foreground: var(--sys-color-success-200);
+  --sys-color-success-foreground: var(--sys-color-success-300);
   --sys-color-warning: var(--sys-color-dandelion-400);
-  --sys-color-warning-foreground: var(--sys-color-dandelion-200);
-  --sys-color-muted: var(--sys-color-plum-muted-800);
-  --sys-color-muted-foreground: var(--sys-color-plum-muted-400);
-  /* Half of `muted` over the dark surface: a step lighter than the surface, as plum-muted-50 is over white. */
-  --sys-color-muted-soft: color-mix(in srgb, var(--sys-color-plum-muted-800) 50%, transparent);
+  --sys-color-warning-foreground: var(--sys-color-dandelion-300);
+  --sys-color-muted: var(--sys-color-plum-gray-800);
+  --sys-color-muted-foreground: var(--sys-color-plum-gray-300);
+  /* Half of `muted` over the surface: a step lighter than the surface, as plum-muted-50 is over white. */
+  --sys-color-muted-soft: color-mix(in srgb, var(--sys-color-plum-gray-800) 50%, transparent);
 
-  --sys-color-border: var(--sys-color-plum-muted-700);
-  --sys-color-input: var(--sys-color-plum-muted-600);
-  --sys-color-input-muted: var(--sys-color-plum-muted-500);
-  --sys-color-input-accent: var(--sys-color-orchid-500);
-  --sys-color-ring: var(--sys-color-orchid-500);
+  --sys-color-border: var(--sys-color-plum-gray-700);
+  --sys-color-input: var(--sys-color-plum-gray-500);
+  --sys-color-input-muted: var(--sys-color-plum-gray-600);
+  --sys-color-input-accent: var(--sys-color-orchid-400);
+  --sys-color-ring: var(--sys-color-orchid-400);
 
   --sys-color-info: var(--sys-color-surface-background);
   --sys-color-info-foreground: var(--sys-color-foreground-text);
   --sys-color-info-border: var(--sys-color-border);
 
-  --sys-color-destructive-soft: var(--sys-color-coral-950);
+  /* Hover and selected overlays lighten in dark mode (a dark overlay would vanish on a dark fill). */
+  --sys-color-overlay-dark-3: color-mix(in srgb, var(--sys-color-white) 4%, transparent);
+  --sys-color-overlay-dark-5: color-mix(in srgb, var(--sys-color-white) 6%, transparent);
+  --sys-color-overlay-dark-10: color-mix(in srgb, var(--sys-color-white) 10%, transparent);
+  --sys-color-overlay-oat-5: color-mix(in srgb, var(--sys-color-white) 3%, transparent);
+  /* The modal scrim is darker in dark mode, so the dialog still stands apart. */
+  --sys-color-scrim: color-mix(in srgb, var(--sys-color-black-950) 60%, transparent);
+
+  /* Soft variants: the hue mixed into the surface (fill ~15–22%, border 45%) with a light text step. */
+  --sys-color-destructive-soft: color-mix(in srgb, var(--sys-color-coral-500) 18%, var(--sys-color-plum-gray-900));
   --sys-color-destructive-soft-foreground: var(--sys-color-coral-200);
-  --sys-color-destructive-soft-border: var(--sys-color-coral-800);
+  --sys-color-destructive-soft-border: color-mix(in srgb, var(--sys-color-coral-500) 45%, var(--sys-color-plum-gray-900));
   /* Derived from the text token above: redefined in this scope so it follows Dark. */
   --sys-color-overlay-destructive-20: color-mix(in srgb, var(--sys-color-destructive-soft-foreground) 20%, transparent);
-  --sys-color-warning-soft: var(--sys-color-dandelion-900);
+  --sys-color-warning-soft: color-mix(in srgb, var(--sys-color-dandelion-500) 14%, var(--sys-color-plum-gray-900));
   --sys-color-warning-soft-foreground: var(--sys-color-dandelion-200);
-  --sys-color-warning-soft-border: var(--sys-color-dandelion-800);
-  --sys-color-warning-background-highlight: var(--sys-color-dandelion-800);
-  --sys-color-success-soft: var(--sys-color-success-900);
-  --sys-color-success-soft-foreground: var(--sys-color-success-100);
-  --sys-color-success-soft-border: var(--sys-color-success-800);
-  --sys-color-accent-soft: var(--sys-color-orchid-800);
-  --sys-color-accent-soft-foreground: var(--sys-color-orchid-100);
-  --sys-color-accent-soft-border: var(--sys-color-orchid-800);
-  --sys-color-primary-soft: var(--sys-color-plum-900);
+  --sys-color-warning-soft-border: color-mix(in srgb, var(--sys-color-dandelion-500) 45%, var(--sys-color-plum-gray-900));
+  --sys-color-warning-background-highlight: color-mix(in srgb, var(--sys-color-dandelion-500) 30%, var(--sys-color-plum-gray-900));
+  --sys-color-success-soft: color-mix(in srgb, var(--sys-color-success-500) 16%, var(--sys-color-plum-gray-900));
+  --sys-color-success-soft-foreground: var(--sys-color-success-200);
+  --sys-color-success-soft-border: color-mix(in srgb, var(--sys-color-success-500) 45%, var(--sys-color-plum-gray-900));
+  --sys-color-accent-soft: color-mix(in srgb, var(--sys-color-orchid-500) 20%, var(--sys-color-plum-gray-900));
+  --sys-color-accent-soft-foreground: var(--sys-color-orchid-200);
+  --sys-color-accent-soft-border: color-mix(in srgb, var(--sys-color-orchid-500) 45%, var(--sys-color-plum-gray-900));
+  --sys-color-primary-soft: color-mix(in srgb, var(--sys-color-plum-400) 22%, var(--sys-color-plum-gray-900));
   --sys-color-primary-soft-foreground: var(--sys-color-plum-200);
-  --sys-color-primary-soft-border: var(--sys-color-plum-800);
+  --sys-color-primary-soft-border: color-mix(in srgb, var(--sys-color-plum-400) 45%, var(--sys-color-plum-gray-900));
 
-  /* The scrim is light in dark mode, so the timeline's played part is a deep orchid. */
-  --sys-color-media-progress: var(--sys-color-orchid-950);
+  /* Media controls keep their light-mode values: video controls sit on a dark scrim over the video in both themes. */
 
   --sys-color-chart-1: var(--sys-color-orchid-400);
   --sys-color-chart-2: var(--sys-color-success-400);
@@ -570,6 +612,15 @@
   --sys-color-sidebar-muted: var(--sys-color-muted);
   --sys-color-sidebar-muted-foreground: var(--sys-color-muted-foreground);
   --sys-color-sidebar-border: var(--sys-color-border);
+  --sys-color-sidebar-ring: var(--sys-color-ring);
+
+  /* Shadows are deeper in dark mode; elevation mostly comes from the lighter surface. */
+  --sys-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --sys-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --sys-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --sys-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.45), 0 4px 6px -4px rgb(0 0 0 / 0.45);
+  --sys-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+  --sys-shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.6);
 
   /* sys.color.table, redefined so the aliases resolve in this scope — Table and DataTable backgrounds. Every row state is an opaque colour so sticky (pinned) cells can inherit it.
      Selected is orchid-50 (accent-soft on a stripe) and hover is orchid-200; a selected row also carries the accent left edge
@@ -577,9 +628,8 @@
   --sys-color-table-header: var(--sys-color-secondary);
   --sys-color-table-row: var(--sys-color-surface-background);
   --sys-color-table-row-alternate: var(--sys-color-background);
-  /* Hover: accent-soft (orchid-800), a step past selected (half orchid-800 over the surface). */
+  /* Hover: accent-soft (orchid-500 at 20% in the surface), a step past selected (orchid-500 at 10%). */
   --sys-color-table-row-hover: var(--sys-color-accent-soft);
-  /* Half of hover (orchid-800) over the surface: lighter than hover, as orchid-50 is next to orchid-100 in light mode. */
-  --sys-color-table-row-selected: color-mix(in srgb, var(--sys-color-orchid-800) 50%, var(--sys-color-surface-background));
+  --sys-color-table-row-selected: color-mix(in srgb, var(--sys-color-orchid-500) 10%, var(--sys-color-plum-gray-900));
   --sys-color-table-row-selected-edge: var(--sys-color-input-accent);
 }

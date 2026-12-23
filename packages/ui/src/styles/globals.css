@@ -118,8 +118,14 @@
   --color-primary-soft-foreground: var(--sys-color-primary-soft-foreground);
   --color-primary-soft-border: var(--sys-color-primary-soft-border);
 
-  /* Media */
-  --color-media-progress: var(--sys-color-media-progress);
+  /* Media controls (VideoPlayer) */
+  --color-media: var(--sys-color-media);
+  --color-media-foreground: var(--sys-color-media-foreground);
+  --color-media-muted-foreground: var(--sys-color-media-muted-foreground);
+  --color-media-accent: var(--sys-color-media-accent);
+  --color-media-primary: var(--sys-color-media-primary);
+  --color-media-indicator: var(--sys-color-media-indicator);
+  --color-media-muted: var(--sys-color-media-muted);
 
   /* Charts */
   --color-chart-1: var(--sys-color-chart-1);
