@@ -516,7 +516,7 @@ export function VolumeControl({ volume, onVolumeChange, labels: labelsProp, clas
           className="relative flex h-4 w-14 touch-none items-center select-none"
         >
           <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
-            <SliderPrimitive.Range className="absolute h-full bg-surface" />
+            <SliderPrimitive.Range className="absolute h-full bg-media-progress" />
           </SliderPrimitive.Track>
           <SliderPrimitive.Thumb aria-label={labels.volume} className="block size-3 rounded-full bg-surface shadow-sm" />
         </SliderPrimitive.Root>

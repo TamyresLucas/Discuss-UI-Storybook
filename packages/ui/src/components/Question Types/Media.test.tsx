@@ -44,6 +44,12 @@ describe('VideoPlayer controls', () => {
     expect(fill).toHaveClass('bg-media-progress');
   });
 
+  it('fills the volume bar in the same colour as the timeline', () => {
+    render(<VideoPlayer name="Clip" />);
+    const volume = screen.getByRole('slider', { name: 'Volume' }).closest('[class*="group/volume"]') as HTMLElement;
+    expect(volume.querySelector('.bg-media-progress')).not.toBeNull();
+  });
+
   it('tints the control buttons with a light orchid overlay, not white', () => {
     render(<VideoPlayer name="Clip" />);
     expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20');
