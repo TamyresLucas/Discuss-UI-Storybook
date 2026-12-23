@@ -33,22 +33,22 @@ describe('VideoPlayer controls', () => {
   it('keeps the control bar on screen by default, laid over the video on a scrim', () => {
     render(<VideoPlayer name="Clip" />);
     expect(bar()).not.toHaveClass('opacity-0');
-    expect(bar()).toHaveClass('absolute', 'bottom-0', 'bg-linear-to-t', 'from-media-scrim/90', 'to-transparent');
+    expect(bar()).toHaveClass('absolute', 'bottom-0', 'bg-linear-to-t', 'from-media/90', 'to-transparent');
     expect(bar()).not.toHaveClass('bg-surface-foreground');
   });
 
   it('fills the seek bar in the media progress colour (light orchid) on a scrim at least 85% up to it, for 3:1 contrast over any frame', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(bar()).toHaveClass('via-media-scrim/85', 'via-60%');
+    expect(bar()).toHaveClass('via-media/85', 'via-60%');
     const fill = bar()!.querySelector('[data-orientation] > span > span, .absolute.h-full') as HTMLElement;
-    expect(fill).toHaveClass('bg-media-progress');
+    expect(fill).toHaveClass('bg-media-primary');
   });
 
   it('draws the seek and volume tracks with a light orchid overlay, not white', () => {
     render(<VideoPlayer name="Clip" />);
     const tracks = document.querySelectorAll('[data-slot="video-controls"] .rounded-xxs');
     expect(tracks).toHaveLength(2);
-    for (const track of tracks) expect(track).toHaveClass('bg-media-overlay/20');
+    for (const track of tracks) expect(track).toHaveClass('bg-media-accent/20');
   });
 
   it('shows the current time in full white and the total a step softer', () => {
@@ -56,21 +56,21 @@ describe('VideoPlayer controls', () => {
     const label = document.querySelector('[data-slot="video-time"]') as HTMLElement;
     expect(label).toHaveClass('text-media-foreground');
     expect(label).toHaveTextContent('1:24 / 3:45');
-    expect(label.querySelector('span')).toHaveClass('text-media-foreground-muted');
+    expect(label.querySelector('span')).toHaveClass('text-media-muted-foreground');
     expect(label.querySelector('span')).toHaveTextContent('/ 3:45');
   });
 
   it('fills the volume bar in the same colour as the timeline', () => {
     render(<VideoPlayer name="Clip" />);
     const volume = screen.getByRole('slider', { name: 'Volume' }).closest('[class*="group/volume"]') as HTMLElement;
-    expect(volume.querySelector('.bg-media-progress')).not.toBeNull();
+    expect(volume.querySelector('.bg-media-primary')).not.toBeNull();
   });
 
   it('tints the control buttons with a light orchid overlay, not white', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-media-overlay/12', 'hover:bg-media-overlay/20', 'active:bg-media-overlay/28');
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-media-accent/12', 'hover:bg-media-accent/20', 'active:bg-media-accent/28');
     // Each state one step stronger: rest, hover, pressed.
-    for (const name of ['Full screen', 'Mute']) expect(screen.getByRole('button', { name })).toHaveClass('hover:bg-media-overlay/12', 'active:bg-media-overlay/20');
+    for (const name of ['Full screen', 'Mute']) expect(screen.getByRole('button', { name })).toHaveClass('hover:bg-media-accent/12', 'active:bg-media-accent/20');
     expect(bar()!.innerHTML).not.toMatch(/bg-surface\/12/);
   });
 
@@ -126,14 +126,14 @@ describe('VideoPlayer controls="auto"', () => {
     start();
     const line = () => document.querySelector('[data-slot="video-progress"]') as HTMLElement;
     expect(line()).toHaveAttribute('aria-hidden', 'true');
-    expect(line()).toHaveClass('absolute', 'bottom-0', 'h-1', 'bg-media-progress-line-track', 'pointer-events-none', 'motion-reduce:transition-none', 'opacity-0');
+    expect(line()).toHaveClass('absolute', 'bottom-0', 'h-1', 'bg-media-muted', 'pointer-events-none', 'motion-reduce:transition-none', 'opacity-0');
     Object.defineProperty(videoEl(), 'duration', { configurable: true, value: 80 });
     fireEvent.loadedMetadata(videoEl());
     playTo(20);
     act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
     expect(line()).toHaveClass('opacity-100');
     const fill = line().firstElementChild as HTMLElement;
-    expect(fill).toHaveClass('bg-media-progress-line');
+    expect(fill).toHaveClass('bg-media-indicator');
     expect(fill.style.width).toBe('25%');
     playTo(40);
     expect(fill.style.width).toBe('50%');

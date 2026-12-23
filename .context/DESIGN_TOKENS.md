@@ -175,17 +175,17 @@ check.
 
 ### Media
 
-`--sys-color-media-*` holds every colour of the `VideoPlayer` controls. They sit on the media scrim over any video frame, so each value is chosen to pass contrast on the scrim in **both** modes (worst case: a pure white frame under the scrim). In dark mode the scrim is light, so the foreground, overlay and played part flip to deep shades. Components never colour the controls with a general token (`surface`, `primary`, `accent-*`), and never with a palette value directly.
+`--sys-color-media-*` holds every colour of the `VideoPlayer` controls. They sit on the media scrim over any video frame, so each value is chosen to pass contrast on the scrim in **both** modes (worst case: a pure white frame under the scrim). In dark mode the scrim is light, so the foreground, overlay and played part flip to deep shades. Components never colour the controls with a general token (`surface`, `primary`, `accent-*`), and never with a palette value directly. Names follow shadcn's `X` / `X-foreground` pattern, like the `sidebar-*` family: `media` is the surface (the scrim) and `media-foreground` what sits on it; `media-primary`, `media-accent` and `media-muted` mirror `primary`, `accent` and `muted` (shadcn's Progress is a fill on a muted track).
 
 | Token | Light | Dark | Used for | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
-| `media-scrim` | `plum-950` | `plum-50` | the control bar's gradient (`/90` at the bottom, `/85` at the seek bar) and the large centre play button (`/60`, hover `/80`) | n/a |
+| `media` | `plum-950` | `plum-50` | the control bar's gradient (`/90` at the bottom, `/85` at the seek bar) and the large centre play button (`/60`, hover `/80`) | n/a |
 | `media-foreground` | `white` | `plum-muted-900` | icons, the current time, the slider handles | time 12.8 / 9.1 |
-| `media-foreground-muted` | `white` at 60% | `plum-muted-900` at 80% | secondary text: the total time | 5.6 / 5.7 (needs 4.5) |
-| `media-overlay` | `orchid-100` | `orchid-800` | button fills (Play `/12`, hover `/20`, pressed `/28`; others hover `/12`, pressed `/20`) and slider tracks (`/20`) | icons on `/28`: 5.9 / 5.9 |
-| `media-progress` | `orchid-300` | `orchid-950` | the played part of the seek bar and the volume level | vs track 3.7 / 6.6 (needs 3) |
-| `media-progress-line` | `orchid-600` | `orchid-300` | the slim progress line while the bar is hidden (straight on the video) | vs its track 3.6 |
-| `media-progress-line-track` | `plum-muted-200` | `plum-muted-800` | that line's track | n/a |
+| `media-muted-foreground` | `white` at 60% | `plum-muted-900` at 80% | secondary text: the total time | 5.6 / 5.7 (needs 4.5) |
+| `media-accent` | `orchid-100` | `orchid-800` | button fills (Play `/12`, hover `/20`, pressed `/28`; others hover `/12`, pressed `/20`) and slider tracks (`/20`) | icons on `/28`: 5.9 / 5.9 |
+| `media-primary` | `orchid-300` | `orchid-950` | the played part of the seek bar and the volume level | vs track 3.7 / 6.6 (needs 3) |
+| `media-indicator` | `orchid-600` | `orchid-300` | the slim progress line while the bar is hidden (straight on the video) | vs its track 3.6 |
+| `media-muted` | `plum-muted-200` | `plum-muted-800` | that line's track | n/a |
 
 The muted foreground is 60% in light mode but 80% in dark mode: at 60% the dark text on the light scrim drops to 3.4:1.
 

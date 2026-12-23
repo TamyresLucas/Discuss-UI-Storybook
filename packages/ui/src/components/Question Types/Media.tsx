@@ -356,7 +356,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
             data-slot="video-controls"
             className={cn(
               // Every colour here is a media token (DESIGN_TOKENS.md, "Media"): the scrim is at least 85% up to the seek bar, so the played part keeps 3:1 against the track over any frame (WCAG 1.4.11).
-              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-media-scrim/90 via-media-scrim/85 via-60% to-transparent px-4 pt-10 pb-4 text-media-foreground',
+              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-media/90 via-media/85 via-60% to-transparent px-4 pt-10 pb-4 text-media-foreground',
               controls === 'hover' && 'opacity-0 transition-opacity group-focus-within/player:opacity-100 group-hover/player:opacity-100',
               auto && 'transition-opacity duration-300 motion-reduce:transition-none',
               auto && !shown && 'opacity-0 *:pointer-events-none',
@@ -372,8 +372,8 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               }}
               className="pointer-events-auto relative flex h-4 w-full touch-none items-center select-none"
             >
-              <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-media-overlay/20">
-                <SliderPrimitive.Range className="absolute h-full bg-media-progress" />
+              <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-media-accent/20">
+                <SliderPrimitive.Range className="absolute h-full bg-media-primary" />
               </SliderPrimitive.Track>
               <SliderPrimitive.Thumb aria-label={labels.seek} className="block size-3 rounded-full border-2 border-media-foreground bg-media-foreground shadow-sm" />
             </SliderPrimitive.Root>
@@ -383,13 +383,13 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   type="button"
                   aria-label={playing ? labels.pause : labels.play}
                   onClick={toggle}
-                  className="inline-flex size-10 items-center justify-center rounded-full bg-media-overlay/12 text-media-foreground transition-colors hover:bg-media-overlay/20 active:bg-media-overlay/28"
+                  className="inline-flex size-10 items-center justify-center rounded-full bg-media-accent/12 text-media-foreground transition-colors hover:bg-media-accent/20 active:bg-media-accent/28"
                 >
                   {playing ? <Pause size={16} weight="fill" aria-hidden /> : <Play size={16} weight="fill" aria-hidden />}
                 </button>
-                {/* The current time in the media foreground; the total softer (media-foreground-muted), still 4.5:1 in light and dark mode. */}
+                {/* The current time in the media foreground; the total softer (media-muted-foreground), still 4.5:1 in light and dark mode. */}
                 <span data-slot="video-time" className="text-ui-label whitespace-nowrap text-media-foreground">
-                  {formatTime(time)} <span className="text-media-foreground-muted">/ {formatTime(duration)}</span>
+                  {formatTime(time)} <span className="text-media-muted-foreground">/ {formatTime(duration)}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -408,7 +408,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   type="button"
                   aria-label={labels.fullScreen}
                   onClick={() => void video.current?.requestFullscreen?.()}
-                  className="inline-flex size-10 items-center justify-center rounded-md text-media-foreground transition-colors hover:bg-media-overlay/12 active:bg-media-overlay/20"
+                  className="inline-flex size-10 items-center justify-center rounded-md text-media-foreground transition-colors hover:bg-media-accent/12 active:bg-media-accent/20"
                 >
                   <CornersOut size={16} aria-hidden />
                 </button>
@@ -417,7 +417,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                     type="button"
                     aria-label="More"
                     onClick={onMore}
-                    className="inline-flex size-10 items-center justify-center rounded-md text-media-foreground transition-colors hover:bg-media-overlay/12 active:bg-media-overlay/20"
+                    className="inline-flex size-10 items-center justify-center rounded-md text-media-foreground transition-colors hover:bg-media-accent/12 active:bg-media-accent/20"
                   >
                     <DotsThree size={16} aria-hidden />
                   </button>
@@ -431,11 +431,11 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               aria-hidden="true"
               data-slot="video-progress"
               className={cn(
-                'pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-media-progress-line-track transition-opacity duration-300 motion-reduce:transition-none',
+                'pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-media-muted transition-opacity duration-300 motion-reduce:transition-none',
                 shown ? 'opacity-0' : 'opacity-100',
               )}
             >
-              <div className="h-full bg-media-progress-line" style={{ width: `${duration ? Math.min(100, (time / duration) * 100) : 0}%` }} />
+              <div className="h-full bg-media-indicator" style={{ width: `${duration ? Math.min(100, (time / duration) * 100) : 0}%` }} />
             </div>
           )}
           {!playing && (auto ? !shown : controls === 'hover') && (
@@ -459,7 +459,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   wake();
                   toggle();
                 }}
-                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-media-scrim/60 text-media-foreground shadow-sm transition-colors hover:bg-media-scrim/80"
+                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-media/60 text-media-foreground shadow-sm transition-colors hover:bg-media/80"
               >
                 <Play size={24} weight="fill" aria-hidden />
               </button>
@@ -516,8 +516,8 @@ export function VolumeControl({ volume, onVolumeChange, labels: labelsProp, clas
           onValueChange={([next]) => next !== undefined && onVolumeChange(next)}
           className="relative flex h-4 w-14 touch-none items-center select-none"
         >
-          <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-media-overlay/20">
-            <SliderPrimitive.Range className="absolute h-full bg-media-progress" />
+          <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-media-accent/20">
+            <SliderPrimitive.Range className="absolute h-full bg-media-primary" />
           </SliderPrimitive.Track>
           <SliderPrimitive.Thumb aria-label={labels.volume} className="block size-3 rounded-full bg-media-foreground shadow-sm" />
         </SliderPrimitive.Root>
@@ -526,7 +526,7 @@ export function VolumeControl({ volume, onVolumeChange, labels: labelsProp, clas
         type="button"
         aria-label={volume === 0 ? labels.unmute : labels.mute}
         onClick={() => onVolumeChange(volume === 0 ? last.current : 0)}
-        className="inline-flex size-10 items-center justify-center rounded-md text-media-foreground transition-colors hover:bg-media-overlay/12 active:bg-media-overlay/20"
+        className="inline-flex size-10 items-center justify-center rounded-md text-media-foreground transition-colors hover:bg-media-accent/12 active:bg-media-accent/20"
       >
         {volume === 0 ? <SpeakerSimpleX size={16} aria-hidden /> : <SpeakerSimpleHigh size={16} aria-hidden />}
       </button>
