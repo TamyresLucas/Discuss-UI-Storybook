@@ -52,8 +52,9 @@ describe('VideoPlayer controls', () => {
 
   it('tints the control buttons with a light orchid overlay, not white', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20');
-    expect(screen.getByRole('button', { name: 'Full screen' })).toHaveClass('hover:bg-accent-soft/12');
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20', 'active:bg-accent-soft/28');
+    // Each state one step stronger: rest, hover, pressed.
+    for (const name of ['Full screen', 'Mute']) expect(screen.getByRole('button', { name })).toHaveClass('hover:bg-accent-soft/12', 'active:bg-accent-soft/20');
     expect(bar()!.innerHTML).not.toMatch(/bg-surface\/12/);
   });
 
