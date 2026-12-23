@@ -19,6 +19,8 @@ export const globalTypes = {
 
 const withTheme: Decorator = (Story, context) => {
   const theme = context.globals.theme ?? 'light';
+  // Also on <html>, so content portalled to <body> (Dialog, Popover, DropdownMenu, Tooltip) follows the theme.
+  if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', theme);
   return (
     <div
       data-theme={theme}

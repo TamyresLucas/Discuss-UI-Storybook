@@ -39,9 +39,9 @@ export const TooltipContent = React.forwardRef<React.ElementRef<typeof TooltipPr
           {detailed ? (
             <>
               {title != null && <p className="text-xs leading-4 font-semibold text-label">{title}</p>}
-              {description != null && <p className="text-xs leading-4.5 text-plum-200">{description}</p>}
+              {description != null && <p className="text-xs leading-4.5 text-label/80">{description}</p>}
               {action != null && (
-                <div className="mt-1 text-ui-caption text-plum-300 underline *:underline">{action}</div>
+                <div className="mt-1 text-ui-caption text-label/70 underline *:underline">{action}</div>
               )}
             </>
           ) : (
