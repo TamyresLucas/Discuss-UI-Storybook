@@ -1,5 +1,21 @@
 # @discuss-ds/ui
 
+## 0.63.5
+
+### Patch Changes
+
+- [#292](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/292) [`d318d3b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/d318d3b1cdd5f181204b4950822a63e59275fc38) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Dark mode retuned to dark-UI standards. New primitive scale `plum-gray-50…950`: near-black greys with a slight plum tint, used for every dark surface, border and text instead of saturated purple. Raised layers get lighter (background < card < popover), text is off-white, the primary button is orchid-400 with plum text (hover orchid-300), the destructive button coral-400 (hover coral-300), ring and checked controls are orchid-400, status colours use their lighter steps, soft fills (tags, badges, alerts, table rows) are the hue mixed into the surface, hover overlays lighten, the modal scrim is darker and shadows are deeper. Media (video) controls now look the same in both themes. Every text pairing keeps 4.5:1 and every control 3:1. Light mode is unchanged.
+  
+  Tooltip: the description and action of a detailed tooltip use the label colour (`text-label/80`, `/70`) instead of raw plum steps, so they're readable in dark mode (they were invisible there).
+  
+  Storybook: the theme toolbar also sets `data-theme` on `<html>`, so dialogs, popovers and menus follow it.
+
+- [#292](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/292) [`d82608d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/d82608df7d04db3c5c57cfcdbe02f7a756d791b5) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - VideoPlayer: every colour of the controls now comes from a media token with its own light and dark value, each checked for contrast on the scrim in both modes. New tokens, named in shadcn's `X` / `X-foreground` pattern like the `sidebar-*` family: `media` (the scrim), `media-foreground`, `media-muted` and `media-muted-foreground`, `media-accent` (button fills and tracks), `media-primary` (the played part) and `media-indicator` (the slim progress line); Tailwind `bg-media`, `text-media-foreground` and so on. Renames `media-progress` (added in the last release, not adopted yet) to `media-primary`. Visible change: the total time is softer in light mode (60%, 5.6:1); in dark mode it stays at 80% (5.7:1), the lowest that passes there. Everything else looks the same.
+
+- [#292](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/292) [`89b7c51`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/89b7c5196bb7519ee509a852f9258d3bb1bf35b0) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - VideoPlayer: in the time label, the current time is full white (`text-surface`) and the total time a step softer (80%), so the current position stands out. Both meet the 4.5:1 text contrast on the control scrim in light and dark mode (the total at 80% keeps 8.7:1 in light mode and 5.7:1 in dark mode).
+- Updated dependencies [[`d318d3b`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/d318d3b1cdd5f181204b4950822a63e59275fc38), [`89fe4d1`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/89fe4d1d7a96967e010ad17baaef164e60d89d2d), [`d82608d`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/d82608df7d04db3c5c57cfcdbe02f7a756d791b5)]:
+  - @discuss-ds/tokens@0.10.0
+
 ## 0.63.4
 
 ### Patch Changes
