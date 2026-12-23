@@ -383,7 +383,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   type="button"
                   aria-label={playing ? labels.pause : labels.play}
                   onClick={toggle}
-                  className="inline-flex size-10 items-center justify-center rounded-full bg-surface/12 text-surface transition-colors hover:bg-surface/20"
+                  className="inline-flex size-10 items-center justify-center rounded-full bg-accent-soft/12 text-surface transition-colors hover:bg-accent-soft/20"
                 >
                   {playing ? <Pause size={16} weight="fill" aria-hidden /> : <Play size={16} weight="fill" aria-hidden />}
                 </button>
@@ -407,7 +407,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   type="button"
                   aria-label={labels.fullScreen}
                   onClick={() => void video.current?.requestFullscreen?.()}
-                  className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-surface/12"
+                  className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-accent-soft/12"
                 >
                   <CornersOut size={16} aria-hidden />
                 </button>
@@ -416,7 +416,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                     type="button"
                     aria-label="More"
                     onClick={onMore}
-                    className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-surface/12"
+                    className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-accent-soft/12"
                   >
                     <DotsThree size={16} aria-hidden />
                   </button>
@@ -525,7 +525,7 @@ export function VolumeControl({ volume, onVolumeChange, labels: labelsProp, clas
         type="button"
         aria-label={volume === 0 ? labels.unmute : labels.mute}
         onClick={() => onVolumeChange(volume === 0 ? last.current : 0)}
-        className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-surface/12"
+        className="inline-flex size-10 items-center justify-center rounded-md text-surface transition-colors hover:bg-accent-soft/12"
       >
         {volume === 0 ? <SpeakerSimpleX size={16} aria-hidden /> : <SpeakerSimpleHigh size={16} aria-hidden />}
       </button>

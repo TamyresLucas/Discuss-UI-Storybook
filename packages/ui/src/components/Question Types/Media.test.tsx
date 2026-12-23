@@ -44,6 +44,13 @@ describe('VideoPlayer controls', () => {
     expect(fill).toHaveClass('bg-media-progress');
   });
 
+  it('tints the control buttons with a light orchid overlay, not white', () => {
+    render(<VideoPlayer name="Clip" />);
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20');
+    expect(screen.getByRole('button', { name: 'Full screen' })).toHaveClass('hover:bg-accent-soft/12');
+    expect(bar()!.innerHTML).not.toMatch(/bg-surface\/12/);
+  });
+
   it('shows the control bar only on hover or keyboard focus with controls="hover"', () => {
     render(<VideoPlayer name="Clip" controls="hover" />);
     expect(bar()).toHaveClass('opacity-0', 'group-hover/player:opacity-100', 'group-focus-within/player:opacity-100');
