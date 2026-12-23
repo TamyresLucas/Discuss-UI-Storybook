@@ -37,11 +37,18 @@ describe('VideoPlayer controls', () => {
     expect(bar()).not.toHaveClass('bg-surface-foreground');
   });
 
-  it('fills the seek bar in the media progress colour (light orchid) on a scrim at least 80% dark up to it, for 3:1 contrast over any frame', () => {
+  it('fills the seek bar in the media progress colour (light orchid) on a scrim at least 85% up to it, for 3:1 contrast over any frame', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(bar()).toHaveClass('via-primary/80', 'via-60%');
+    expect(bar()).toHaveClass('via-primary/85', 'via-60%');
     const fill = bar()!.querySelector('[data-orientation] > span > span, .absolute.h-full') as HTMLElement;
     expect(fill).toHaveClass('bg-media-progress');
+  });
+
+  it('tints the control buttons with a light orchid overlay, not white', () => {
+    render(<VideoPlayer name="Clip" />);
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20');
+    expect(screen.getByRole('button', { name: 'Full screen' })).toHaveClass('hover:bg-accent-soft/12');
+    expect(bar()!.innerHTML).not.toMatch(/bg-surface\/12/);
   });
 
   it('shows the control bar only on hover or keyboard focus with controls="hover"', () => {
