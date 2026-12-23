@@ -101,7 +101,8 @@ lists them until it does).
 **Dark-mode rules.**
 - **Neutrals are `plum-gray`:** near-black greys with a slight plum tint (OKLCH hue 300, chroma 0.01–0.03). Saturated purple (`plum-*`, `plum-muted-*` dark steps) is never used for large areas: it vibrates and tires the eye.
 - **Elevation is lightness:** `background` (plum-gray-950) < `card`/`surface` (900) < `popover` (800). Shadows barely show on dark, so they are deeper (redefined) but secondary.
-- **Text is off-white:** body `plum-gray-100`, headings `foreground` plum-100, muted `plum-gray-300`; never pure white on near-black.
+- **Neutrals follow light mode's family:** a role that is `plum-muted` in light mode (`muted`, `muted-foreground`, `border`, `input`, `input-muted`) takes the tinted `plum-muted-dark` step (chroma 0.04–0.055); roles that are white, oat or black in light mode stay `plum-gray`. `plum` is only for brand emphasis (headings, `primary-soft`, tooltips); `orchid` is only for active, selected and hover states and the primary button, in both themes. Tinted neutrals stay at or under chroma 0.055 and orchid states at 0.09 or more, so a border or fill never reads as selected.
+- **Text is off-white:** body `plum-gray-100`, headings `foreground` plum-100, muted `plum-muted-dark-300`; never pure white on near-black.
 - **Accents get lighter and softer:** `primary` is orchid-400 with plum-950 text (7.5:1), hover orchid-300; destructive is coral-400, hover coral-300 (hovered fills lighten); ring and checked controls orchid-400; status colours move to their 300–400 steps.
 - **Soft fills are the hue mixed into the surface** (`color-mix`, 14–22%, borders 45%) with a 200 text step, instead of the hue's darkest step.
 - **Overlays lighten:** `overlay-dark-*` become white at 4/6/10% (a black overlay vanishes on a dark fill); the modal `scrim` is black at 60%.
