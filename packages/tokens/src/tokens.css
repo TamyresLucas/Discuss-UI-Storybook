@@ -217,8 +217,21 @@
   --sys-color-primary-soft-foreground: var(--sys-color-plum-800);
   --sys-color-primary-soft-border: var(--sys-color-plum-200);
 
-  /* sys.color — Media: the played part of a media timeline (VideoPlayer's seek bar), drawn on the dark control scrim. Light orchid: 3:1 against the track over any frame, and visibly orchid next to the white handle. */
+  /* sys.color — Media controls (VideoPlayer). Everything drawn over a video sits on the media scrim, so each value is picked to pass
+     contrast on it over any frame, in light and dark mode (see DESIGN_TOKENS.md, "Media"). */
+  /* The control scrim, used as a gradient (90% at the bottom, 85% at the seek bar) and for the large centre play button. */
+  --sys-color-media-scrim: var(--sys-color-plum-950);
+  /* Icons, the current time and the slider handles. */
+  --sys-color-media-foreground: var(--sys-color-white);
+  /* Secondary text on the scrim (the total time): softer than media-foreground, still 4.5:1. */
+  --sys-color-media-foreground-muted: color-mix(in srgb, var(--sys-color-white) 60%, transparent);
+  /* Light orchid fill for the control buttons (12% rest, 20% hover, 28% pressed) and the slider tracks (20%). */
+  --sys-color-media-overlay: var(--sys-color-orchid-100);
+  /* The played part of the seek bar and the volume level: 3:1 against the track, and visibly orchid next to the handle. */
   --sys-color-media-progress: var(--sys-color-orchid-300);
+  /* The slim progress line shown while the control bar is hidden (drawn straight on the video, no scrim). */
+  --sys-color-media-progress-line: var(--sys-color-orchid-600);
+  --sys-color-media-progress-line-track: var(--sys-color-plum-muted-200);
 
   /* sys.color — Charts */
   --sys-color-chart-1: var(--sys-color-orchid-500);
@@ -552,8 +565,15 @@
   --sys-color-primary-soft-foreground: var(--sys-color-plum-200);
   --sys-color-primary-soft-border: var(--sys-color-plum-800);
 
-  /* The scrim is light in dark mode, so the timeline's played part is a deep orchid. */
+  /* Media controls: the scrim is light in dark mode, so the foreground, overlay and played part are deep. */
+  --sys-color-media-scrim: var(--sys-color-plum-50);
+  --sys-color-media-foreground: var(--sys-color-plum-muted-900);
+  /* 80% here (60% in light mode): the lowest that keeps 4.5:1 on the light scrim. */
+  --sys-color-media-foreground-muted: color-mix(in srgb, var(--sys-color-plum-muted-900) 80%, transparent);
+  --sys-color-media-overlay: var(--sys-color-orchid-800);
   --sys-color-media-progress: var(--sys-color-orchid-950);
+  --sys-color-media-progress-line: var(--sys-color-orchid-300);
+  --sys-color-media-progress-line-track: var(--sys-color-plum-muted-800);
 
   --sys-color-chart-1: var(--sys-color-orchid-400);
   --sys-color-chart-2: var(--sys-color-success-400);
