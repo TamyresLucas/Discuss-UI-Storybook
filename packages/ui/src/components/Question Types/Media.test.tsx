@@ -44,6 +44,13 @@ describe('VideoPlayer controls', () => {
     expect(fill).toHaveClass('bg-media-progress');
   });
 
+  it('draws the seek and volume tracks with a light orchid overlay, not white', () => {
+    render(<VideoPlayer name="Clip" />);
+    const tracks = document.querySelectorAll('[data-slot="video-controls"] .rounded-xxs');
+    expect(tracks).toHaveLength(2);
+    for (const track of tracks) expect(track).toHaveClass('bg-accent-soft/20');
+  });
+
   it('fills the volume bar in the same colour as the timeline', () => {
     render(<VideoPlayer name="Clip" />);
     const volume = screen.getByRole('slider', { name: 'Volume' }).closest('[class*="group/volume"]') as HTMLElement;
@@ -52,8 +59,9 @@ describe('VideoPlayer controls', () => {
 
   it('tints the control buttons with a light orchid overlay, not white', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20');
-    expect(screen.getByRole('button', { name: 'Full screen' })).toHaveClass('hover:bg-accent-soft/12');
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-accent-soft/12', 'hover:bg-accent-soft/20', 'active:bg-accent-soft/28');
+    // Each state one step stronger: rest, hover, pressed.
+    for (const name of ['Full screen', 'Mute']) expect(screen.getByRole('button', { name })).toHaveClass('hover:bg-accent-soft/12', 'active:bg-accent-soft/20');
     expect(bar()!.innerHTML).not.toMatch(/bg-surface\/12/);
   });
 
