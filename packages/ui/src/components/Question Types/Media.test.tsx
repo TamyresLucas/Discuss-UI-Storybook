@@ -33,16 +33,15 @@ describe('VideoPlayer controls', () => {
   it('keeps the control bar on screen by default, laid over the video on a scrim', () => {
     render(<VideoPlayer name="Clip" />);
     expect(bar()).not.toHaveClass('opacity-0');
-    expect(bar()).toHaveClass('absolute', 'bottom-0', 'bg-linear-to-t', 'from-surface-foreground/90', 'to-transparent');
+    expect(bar()).toHaveClass('absolute', 'bottom-0', 'bg-linear-to-t', 'from-primary/90', 'to-transparent');
     expect(bar()).not.toHaveClass('bg-surface-foreground');
   });
 
-  it('fills the seek bar in the surface colour on a scrim at least 75% dark up to it, for 3:1 contrast over any frame', () => {
+  it('fills the seek bar in the media progress colour (light orchid) on a scrim at least 80% dark up to it, for 3:1 contrast over any frame', () => {
     render(<VideoPlayer name="Clip" />);
-    expect(bar()).toHaveClass('via-surface-foreground/75', 'via-60%');
+    expect(bar()).toHaveClass('via-primary/80', 'via-60%');
     const fill = bar()!.querySelector('[data-orientation] > span > span, .absolute.h-full') as HTMLElement;
-    expect(fill).toHaveClass('bg-surface');
-    expect(fill).not.toHaveClass('bg-accent-foreground');
+    expect(fill).toHaveClass('bg-media-progress');
   });
 
   it('shows the control bar only on hover or keyboard focus with controls="hover"', () => {
