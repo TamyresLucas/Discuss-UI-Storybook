@@ -51,6 +51,15 @@ describe('VideoPlayer controls', () => {
     for (const track of tracks) expect(track).toHaveClass('bg-accent-soft/20');
   });
 
+  it('shows the current time in full white and the total a step softer', () => {
+    render(<VideoPlayer name="Clip" initialTime={84} initialDuration={225} />);
+    const label = document.querySelector('[data-slot="video-time"]') as HTMLElement;
+    expect(label).toHaveClass('text-surface');
+    expect(label).toHaveTextContent('1:24 / 3:45');
+    expect(label.querySelector('span')).toHaveClass('text-surface/80');
+    expect(label.querySelector('span')).toHaveTextContent('/ 3:45');
+  });
+
   it('fills the volume bar in the same colour as the timeline', () => {
     render(<VideoPlayer name="Clip" />);
     const volume = screen.getByRole('slider', { name: 'Volume' }).closest('[class*="group/volume"]') as HTMLElement;

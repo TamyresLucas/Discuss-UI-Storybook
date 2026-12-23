@@ -494,7 +494,7 @@ describe('Media', () => {
   it('video player shows the time, toggles play and mutes', async () => {
     const user = userEvent.setup();
     render(<VideoPlayer name="clip.mp4" details={['443KB']} initialTime={84} initialDuration={225} />);
-    expect(screen.getByText('1:24 / 3:45')).toBeInTheDocument();
+    expect(document.querySelector('[data-slot="video-time"]')).toHaveTextContent('1:24 / 3:45');
     expect(screen.getByRole('slider', { name: 'Seek' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Play' }));

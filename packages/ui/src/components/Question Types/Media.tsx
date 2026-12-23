@@ -387,8 +387,9 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                 >
                   {playing ? <Pause size={16} weight="fill" aria-hidden /> : <Play size={16} weight="fill" aria-hidden />}
                 </button>
-                <span className="text-ui-label whitespace-nowrap text-surface/80">
-                  {formatTime(time)} / {formatTime(duration)}
+                {/* The current time in full white; the total a step softer (80%), the lowest that keeps 4.5:1 on the scrim in light and dark mode. */}
+                <span data-slot="video-time" className="text-ui-label whitespace-nowrap text-surface">
+                  {formatTime(time)} <span className="text-surface/80">/ {formatTime(duration)}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
