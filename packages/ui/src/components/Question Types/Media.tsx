@@ -355,8 +355,8 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
           <div
             data-slot="video-controls"
             className={cn(
-              // The scrim is at least 75% dark up to the seek bar, so its white fill keeps 3:1 against the track over any frame (WCAG 1.4.11).
-              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/75 via-60% to-transparent px-4 pt-10 pb-4 text-surface',
+              // The scrim is a gradient of primary, at least 80% up to the seek bar, so its light orchid fill keeps 3:1 against the track over any frame (WCAG 1.4.11).
+              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-primary/90 via-primary/80 via-60% to-transparent px-4 pt-10 pb-4 text-surface',
               controls === 'hover' && 'opacity-0 transition-opacity group-focus-within/player:opacity-100 group-hover/player:opacity-100',
               auto && 'transition-opacity duration-300 motion-reduce:transition-none',
               auto && !shown && 'opacity-0 *:pointer-events-none',
@@ -373,7 +373,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               className="pointer-events-auto relative flex h-4 w-full touch-none items-center select-none"
             >
               <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
-                <SliderPrimitive.Range className="absolute h-full bg-surface" />
+                <SliderPrimitive.Range className="absolute h-full bg-media-progress" />
               </SliderPrimitive.Track>
               <SliderPrimitive.Thumb aria-label={labels.seek} className="block size-3 rounded-full border-2 border-surface bg-surface shadow-sm" />
             </SliderPrimitive.Root>
@@ -458,7 +458,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   wake();
                   toggle();
                 }}
-                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-surface-foreground/60 text-surface shadow-sm transition-colors hover:bg-surface-foreground/80"
+                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-primary/60 text-surface shadow-sm transition-colors hover:bg-primary/80"
               >
                 <Play size={24} weight="fill" aria-hidden />
               </button>

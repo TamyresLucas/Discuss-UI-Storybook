@@ -217,6 +217,9 @@
   --sys-color-primary-soft-foreground: var(--sys-color-plum-800);
   --sys-color-primary-soft-border: var(--sys-color-plum-200);
 
+  /* sys.color — Media: the played part of a media timeline (VideoPlayer's seek bar), drawn on the dark control scrim. Light orchid, 3:1 against the track over any frame. */
+  --sys-color-media-progress: var(--sys-color-orchid-100);
+
   /* sys.color — Charts */
   --sys-color-chart-1: var(--sys-color-orchid-500);
   --sys-color-chart-2: var(--sys-color-success-500);
@@ -548,6 +551,9 @@
   --sys-color-primary-soft: var(--sys-color-plum-900);
   --sys-color-primary-soft-foreground: var(--sys-color-plum-200);
   --sys-color-primary-soft-border: var(--sys-color-plum-800);
+
+  /* The scrim is light in dark mode, so the timeline's played part is a deep orchid. */
+  --sys-color-media-progress: var(--sys-color-orchid-950);
 
   --sys-color-chart-1: var(--sys-color-orchid-400);
   --sys-color-chart-2: var(--sys-color-success-400);
