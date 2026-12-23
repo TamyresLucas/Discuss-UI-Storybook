@@ -102,7 +102,7 @@ lists them until it does).
 - **Neutrals are `plum-gray`:** near-black greys with a slight plum tint (OKLCH hue 300, chroma 0.01–0.03). Saturated purple (`plum-*`, `plum-muted-*` dark steps) is never used for large areas: it vibrates and tires the eye.
 - **Elevation is lightness:** `background` (plum-gray-950) < `card`/`surface` (900) < `popover` (800). Shadows barely show on dark, so they are deeper (redefined) but secondary.
 - **Text is off-white:** body `plum-gray-100`, headings `foreground` plum-100, muted `plum-gray-300`; never pure white on near-black.
-- **Accents get lighter and softer:** `primary` is orchid-400 with plum-950 text (7.5:1), hover orchid-300; ring and checked controls orchid-400; status colours move to their 300–400 steps.
+- **Accents get lighter and softer:** `primary` is orchid-400 with plum-950 text (7.5:1), hover orchid-300; destructive is coral-400, hover coral-300 (hovered fills lighten); ring and checked controls orchid-400; status colours move to their 300–400 steps.
 - **Soft fills are the hue mixed into the surface** (`color-mix`, 14–22%, borders 45%) with a 200 text step, instead of the hue's darkest step.
 - **Overlays lighten:** `overlay-dark-*` become white at 4/6/10% (a black overlay vanishes on a dark fill); the modal `scrim` is black at 60%.
 - **Media controls don't change:** they sit on a dark scrim over the video in both themes.

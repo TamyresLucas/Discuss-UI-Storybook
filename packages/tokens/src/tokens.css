@@ -537,7 +537,8 @@
   /* Derived tokens must be redefined here: a var() alias on :root is resolved
      there, so it would not pick up this scope's overrides otherwise. */
   --sys-color-primary-hover: var(--sys-color-orchid-300);
-  --sys-color-destructive-hover: color-mix(in srgb, var(--sys-color-destructive), var(--sys-color-black-950) 10%);
+  /* Hovered fills get lighter in dark mode: coral-400 becomes coral-300. */
+  --sys-color-destructive-hover: var(--sys-color-coral-300);
   --sys-color-destructive-soft-hover: color-mix(in srgb, var(--sys-color-destructive-soft), var(--sys-color-white) 4%);
   --sys-color-secondary: var(--sys-color-plum-gray-800);
   --sys-color-secondary-foreground: var(--sys-color-plum-gray-200);
