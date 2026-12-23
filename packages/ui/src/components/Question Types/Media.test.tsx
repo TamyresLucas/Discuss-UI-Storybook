@@ -60,12 +60,14 @@ describe('VideoPlayer controls="auto"', () => {
   };
   const hidden = () => area().dataset.controls === 'hidden';
 
-  it('shows the bar before the video starts and while it is paused', () => {
+  it('hides the bar before the video starts until the viewer moves the pointer, then hides it again when idle', () => {
     render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
+    expect(hidden()).toBe(true);
+    fireEvent.pointerMove(area(), { pointerType: 'mouse' });
     expect(hidden()).toBe(false);
     expect(bar()).not.toHaveClass('opacity-0');
-    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS * 2));
-    expect(hidden()).toBe(false);
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
+    expect(hidden()).toBe(true);
   });
 
   it('hides the bar 2.5 s after the last activity while playing, and fades unless reduced motion is asked for', () => {
@@ -111,20 +113,12 @@ describe('VideoPlayer controls="auto"', () => {
     expect(hidden()).toBe(true);
   });
 
-  it('shows the bar again when the video is paused or ends', () => {
+  it('when the video ends with the viewer idle, the bar stays hidden and the centre play button shows', () => {
     start();
     act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
-    act(() => {
-      videoEl().pause();
-    });
-    expect(hidden()).toBe(false);
-    act(() => {
-      void videoEl().play();
-    });
-    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
-    expect(hidden()).toBe(true);
     fireEvent.ended(videoEl());
-    expect(hidden()).toBe(false);
+    expect(hidden()).toBe(true);
+    expect(document.querySelector('[data-slot="video-big-play"]')).not.toBeNull();
   });
 
   it('keeps the bar while keyboard focus is inside the player', () => {
@@ -154,7 +148,34 @@ describe('VideoPlayer controls="auto"', () => {
     expect(videoEl().paused).toBe(true);
   });
 
-  it('shows a large centred play button whenever the video is not playing', () => {
+  it('shows the large centre play button only while the video is not playing and the bar is hidden', () => {
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" />);
+    const area = document.querySelector('[data-slot="video-area"]') as HTMLElement;
+    const big = () => document.querySelector('[data-slot="video-big-play"]');
+    // Before it starts, idle: no bar, only the centre button.
+    expect(area).toHaveAttribute('data-controls', 'hidden');
+    expect(big()).not.toBeNull();
+    // The pointer brings the bar back, and the centre button goes.
+    fireEvent.pointerMove(area, { pointerType: 'mouse' });
+    expect(area).toHaveAttribute('data-controls', 'shown');
+    expect(big()).toBeNull();
+    // Idle again while paused: the bar hides and the centre button returns.
+    act(() => {
+      vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 10);
+    });
+    expect(area).toHaveAttribute('data-controls', 'hidden');
+    expect(big()).not.toBeNull();
+  });
+
+  it('has no centre play button with controls="always", and hides it on hover or focus with controls="hover"', () => {
+    const { unmount } = render(<VideoPlayer name="Clip" src="clip.mp4" />);
+    expect(document.querySelector('[data-slot="video-big-play"]')).toBeNull();
+    unmount();
+    render(<VideoPlayer name="Clip" src="clip.mp4" controls="hover" />);
+    expect(document.querySelector('[data-slot="video-big-play-area"]')).toHaveClass('group-hover/player:hidden', 'group-focus-within/player:hidden');
+  });
+
+  it('the large centre play button plays the video and is hidden from screen readers', () => {
     render(<VideoPlayer name="Clip" src="clip.mp4" controls="auto" labels={{ play: 'Reproduzir' }} />);
     const big = () => document.querySelector('[data-slot="video-big-play"]') as HTMLElement | null;
     expect(big()).toHaveClass('size-14');
@@ -168,6 +189,9 @@ describe('VideoPlayer controls="auto"', () => {
     act(() => {
       videoEl().pause();
     });
+    // Paused right after a click: the bar is up, so only its Play button shows; once idle the centre one is back.
+    expect(big()).toBeNull();
+    act(() => vi.advanceTimersByTime(VIDEO_CONTROLS_IDLE_MS + 100));
     expect(big()).not.toBeNull();
   });
 

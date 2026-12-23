@@ -31,12 +31,16 @@ export const Video: Story = {
 const area = (canvasElement: HTMLElement) => canvasElement.querySelector('[data-slot="video-area"]') as HTMLElement;
 const idle = () => new Promise((resolve) => setTimeout(resolve, VIDEO_CONTROLS_IDLE_MS + 300));
 
-/** `controls="auto"`, paused: the bar stays on screen before the video starts, while it is paused and once it has ended. */
+/**
+ * `controls="auto"`, not playing (before it starts, paused or ended) with the viewer idle: the bar is hidden and only the large centre play button
+ * shows. Moving the pointer over the video brings the bar back and hides the centre button, so play never shows twice.
+ */
 export const VideoAutoControlsPaused: Story = {
   args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
   play: async ({ canvasElement }) => {
     await idle();
-    await expect(area(canvasElement)).toHaveAttribute('data-controls', 'shown');
+    await expect(area(canvasElement)).toHaveAttribute('data-controls', 'hidden');
+    await expect(canvasElement.querySelector('[data-slot="video-big-play"]')).not.toBeNull();
   },
 };
 
