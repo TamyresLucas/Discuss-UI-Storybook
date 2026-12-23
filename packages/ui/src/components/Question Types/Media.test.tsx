@@ -37,6 +37,14 @@ describe('VideoPlayer controls', () => {
     expect(bar()).not.toHaveClass('bg-surface-foreground');
   });
 
+  it('fills the seek bar in the surface colour on a scrim at least 75% dark up to it, for 3:1 contrast over any frame', () => {
+    render(<VideoPlayer name="Clip" />);
+    expect(bar()).toHaveClass('via-surface-foreground/75', 'via-60%');
+    const fill = bar()!.querySelector('[data-orientation] > span > span, .absolute.h-full') as HTMLElement;
+    expect(fill).toHaveClass('bg-surface');
+    expect(fill).not.toHaveClass('bg-accent-foreground');
+  });
+
   it('shows the control bar only on hover or keyboard focus with controls="hover"', () => {
     render(<VideoPlayer name="Clip" controls="hover" />);
     expect(bar()).toHaveClass('opacity-0', 'group-hover/player:opacity-100', 'group-focus-within/player:opacity-100');

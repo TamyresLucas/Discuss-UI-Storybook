@@ -355,7 +355,8 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
           <div
             data-slot="video-controls"
             className={cn(
-              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/50 to-transparent px-4 pt-10 pb-4 text-surface',
+              // The scrim is at least 75% dark up to the seek bar, so its white fill keeps 3:1 against the track over any frame (WCAG 1.4.11).
+              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/75 via-60% to-transparent px-4 pt-10 pb-4 text-surface',
               controls === 'hover' && 'opacity-0 transition-opacity group-focus-within/player:opacity-100 group-hover/player:opacity-100',
               auto && 'transition-opacity duration-300 motion-reduce:transition-none',
               auto && !shown && 'opacity-0 *:pointer-events-none',
@@ -372,7 +373,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               className="pointer-events-auto relative flex h-4 w-full touch-none items-center select-none"
             >
               <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
-                <SliderPrimitive.Range className="absolute h-full bg-accent-foreground" />
+                <SliderPrimitive.Range className="absolute h-full bg-surface" />
               </SliderPrimitive.Track>
               <SliderPrimitive.Thumb aria-label={labels.seek} className="block size-3 rounded-full border-2 border-surface bg-surface shadow-sm" />
             </SliderPrimitive.Root>
