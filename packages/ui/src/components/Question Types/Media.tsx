@@ -179,8 +179,9 @@ export interface VideoPlayerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   initialDuration?: number;
   /**
    * `always` (default) keeps the control bar on screen; `hover` shows it only while the pointer is over the video or a control has keyboard focus;
-   * `auto` shows it before the video starts, while it is paused or has ended, on pointer movement or a tap, and while keyboard focus is inside the
-   * player, and hides it 2.5 s after the last activity while the video plays. With `auto`, a click on the video plays or pauses it (on touch, the
+   * `auto` shows it on pointer movement or a tap and while keyboard focus is inside the player, and hides it 2.5 s after the last activity, whether
+   * the video is playing or not. A large play button sits over the video while it isn't playing and the bar is hidden (`auto`, or `hover` with the
+   * pointer away); whenever the bar is on screen the bar's own Play button is the only one, so play never shows twice. With `auto`, a click on the video plays or pauses it (on touch, the
    * first tap shows the bar and a second one plays or pauses), and Space or K plays or pauses while focus is inside the player.
    */
   controls?: 'always' | 'hover' | 'auto';
@@ -243,11 +244,11 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
     const muted = volume === 0;
     const labels = { ...defaultLabels, ...labelsProp };
     const auto = controls === 'auto';
-    const shown = !auto || !playing || active || keyboardFocus;
+    const shown = !auto || active || keyboardFocus;
 
     React.useEffect(() => () => clearTimeout(idle.current), []);
 
-    // Any activity shows the bar; it hides again once the viewer has been idle for a while (only matters while playing).
+    // Any activity shows the bar; it hides again once the viewer has been idle for a while.
     const wake = () => {
       if (!auto) return;
       setActive(true);
@@ -276,7 +277,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
         <div
           data-slot="video-area"
           data-controls={shown ? 'shown' : 'hidden'}
-          className={cn('group/player relative flex w-full items-end bg-accent-soft', aspect === 'video' ? 'aspect-video' : 'h-60.5', !shown && 'cursor-none')}
+          className={cn('group/player relative flex w-full items-end bg-accent-soft', aspect === 'video' ? 'aspect-video' : 'h-60.5', playing && !shown && 'cursor-none')}
           onPointerMove={(event) => {
             if (event.pointerType === 'mouse') wake();
           }}
@@ -354,7 +355,8 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
           <div
             data-slot="video-controls"
             className={cn(
-              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/50 to-transparent px-4 pt-10 pb-4 text-surface',
+              // The scrim is at least 75% dark up to the seek bar, so its white fill keeps 3:1 against the track over any frame (WCAG 1.4.11).
+              'pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-foreground/90 via-surface-foreground/75 via-60% to-transparent px-4 pt-10 pb-4 text-surface',
               controls === 'hover' && 'opacity-0 transition-opacity group-focus-within/player:opacity-100 group-hover/player:opacity-100',
               auto && 'transition-opacity duration-300 motion-reduce:transition-none',
               auto && !shown && 'opacity-0 *:pointer-events-none',
@@ -371,7 +373,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               className="pointer-events-auto relative flex h-4 w-full touch-none items-center select-none"
             >
               <SliderPrimitive.Track className="relative h-1 w-full grow overflow-hidden rounded-xxs bg-surface/20">
-                <SliderPrimitive.Range className="absolute h-full bg-accent-foreground" />
+                <SliderPrimitive.Range className="absolute h-full bg-surface" />
               </SliderPrimitive.Track>
               <SliderPrimitive.Thumb aria-label={labels.seek} className="block size-3 rounded-full border-2 border-surface bg-surface shadow-sm" />
             </SliderPrimitive.Root>
@@ -435,10 +437,17 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
               <div className="h-full bg-accent-foreground" style={{ width: `${duration ? Math.min(100, (time / duration) * 100) : 0}%` }} />
             </div>
           )}
-          {!playing && (
-            // A large play button (56px, over the 44px touch minimum) centred above the control bar whenever the video isn't playing: before it starts,
-            // paused, ended, or when the browser blocked autoplay. Screen readers and keyboards use the bar's Play button, so this one is hidden from them.
-            <div className="pointer-events-none absolute inset-x-0 top-0 bottom-16 flex items-center justify-center">
+          {!playing && (auto ? !shown : controls === 'hover') && (
+            // A large play button (56px, over the 44px touch minimum) centred over the video while it isn't playing (before it starts, paused, ended, or
+            // when the browser blocked autoplay) and the control bar is hidden; once the bar shows, its Play button is the only one. With `hover` the bar
+            // shows on hover or focus, so this one hides then. Screen readers and keyboards use the bar's Play button, so this one is hidden from them.
+            <div
+              data-slot="video-big-play-area"
+              className={cn(
+                'pointer-events-none absolute inset-0 flex items-center justify-center',
+                controls === 'hover' && 'group-focus-within/player:hidden group-hover/player:hidden',
+              )}
+            >
               <button
                 type="button"
                 aria-hidden="true"
