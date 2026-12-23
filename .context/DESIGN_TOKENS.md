@@ -173,6 +173,8 @@ check.
 
 ### Table backgrounds
 
+`--sys-color-media-progress` is the played part of a media timeline (`VideoPlayer`'s seek bar), drawn on the control scrim (a `primary` gradient, 80% up to the seek bar). Light: `orchid-100` on the deep plum scrim; dark: `orchid-950` on the light plum scrim. Both keep 3:1 against the track over any frame (WCAG 1.4.11); no existing pair did (`accent-soft-foreground` is the reverse).
+
 `--sys-color-table-*` holds every background of `Table` and `DataTable`, so a
 row state is never picked ad hoc. Each is opaque, because a pinned (sticky)
 cell takes its row's background (`bg-inherit`) and must cover what scrolls

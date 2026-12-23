@@ -118,6 +118,9 @@
   --color-primary-soft-foreground: var(--sys-color-primary-soft-foreground);
   --color-primary-soft-border: var(--sys-color-primary-soft-border);
 
+  /* Media */
+  --color-media-progress: var(--sys-color-media-progress);
+
   /* Charts */
   --color-chart-1: var(--sys-color-chart-1);
   --color-chart-2: var(--sys-color-chart-2);
