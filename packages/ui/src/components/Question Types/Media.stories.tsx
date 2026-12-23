@@ -52,6 +52,8 @@ export const VideoAutoControlsPlaying: Story = {
   args: { name: 'stimulus.mp4', details: ['2.1MB'], initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    // The bar is hidden until the pointer moves over the video.
+    await userEvent.hover(area(canvasElement));
     await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
     await userEvent.unhover(area(canvasElement));
     (document.activeElement as HTMLElement | null)?.blur();
@@ -64,6 +66,8 @@ export const VideoAutoControlsProgressLine: Story = {
   args: { name: 'stimulus.mp4', details: ['2.1MB'], initialTime: 38, initialDuration: 95, controls: 'auto', aspect: 'video', compactInfo: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    // The bar is hidden until the pointer moves over the video.
+    await userEvent.hover(area(canvasElement));
     await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
     await userEvent.unhover(area(canvasElement));
     (document.activeElement as HTMLElement | null)?.blur();
