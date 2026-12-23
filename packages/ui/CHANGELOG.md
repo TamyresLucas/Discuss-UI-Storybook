@@ -1,5 +1,17 @@
 # @discuss-ds/ui
 
+## 0.63.4
+
+### Patch Changes
+
+- [#288](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/288) [`67b35c8`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/67b35c861e4c87794c6c652ee9877d51528a10a4) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - VideoPlayer: the seek bar's played part is a stronger light orchid (`media-progress` is now orchid-300 in light mode, was orchid-100), so it reads as orchid next to the white handle (1.7:1 between them, was 1.2:1). The plum scrim is 85% at the seek bar (was 80%), keeping the fill at 3.5:1 or more against the track over any frame. The control bar's buttons use a light orchid overlay (`accent-soft` at 12%, 20% on hover for Play) instead of white; icons keep 6.5:1 or more on them.
+
+- [#291](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/291) [`c82ee87`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/c82ee87cb7765a328fd7f54be0f420e907ba2b6e) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - VideoPlayer: the control bar's buttons get a pressed state, one step stronger light orchid overlay than hover (`accent-soft` at 20%, 28% for the round Play button); white icons keep 5.5:1 or more on it. The seek and volume tracks (the unplayed part) use a light orchid overlay (`accent-soft` at 20%) instead of white, matching the buttons; the played part keeps 3.7:1 or more against the track over any frame.
+
+- [#290](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/290) [`971cad4`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/971cad442cf7c4264a56c949d0b3412edbe8d8b5) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - VideoPlayer: the volume bar's level uses the same light orchid as the timeline (`media-progress`) instead of white.
+- Updated dependencies [[`67b35c8`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/67b35c861e4c87794c6c652ee9877d51528a10a4)]:
+  - @discuss-ds/tokens@0.9.1
+
 ## 0.63.3
 
 ### Patch Changes
