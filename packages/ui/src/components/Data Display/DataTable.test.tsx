@@ -37,6 +37,17 @@ describe('DataTable', () => {
     expect(screen.getAllByRole('row')).toHaveLength(4);
   });
 
+  it('uses small toolbar controls in a card, and regular ones outside it', () => {
+    const toolbar = { enableGlobalFilter: true, enableColumnVisibility: true, enableDensityToggle: true };
+    const { rerender } = render(<DataTable aria-label="People" columns={columns} data={data} variant="card" {...toolbar} />);
+    expect(screen.getByRole('button', { name: 'Columns' })).toHaveClass('h-8');
+    expect(screen.getByRole('button', { name: 'Compact' })).toHaveClass('h-8');
+    expect(screen.getByRole('searchbox').parentElement).toHaveClass('h-8');
+    rerender(<DataTable aria-label="People" columns={columns} data={data} {...toolbar} />);
+    expect(screen.getByRole('button', { name: 'Columns' })).toHaveClass('h-10');
+    expect(screen.getByRole('searchbox').parentElement).toHaveClass('h-10');
+  });
+
   it('puts everything in one card with variant="card", and shows footerContent in the bottom bar', () => {
     const { container } = render(
       <DataTable aria-label="People" columns={columns} data={data} variant="card" enableGlobalFilter footerContent="People: 3" />,
