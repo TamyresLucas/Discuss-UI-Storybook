@@ -27,6 +27,18 @@ describe('Avatar', () => {
     expect(screen.getByRole('img')).toHaveClass('size-10', 'rounded-md', 'bg-orchid-200');
   });
 
+  it('is a 24px rounded square when small', () => {
+    render(<Avatar size="sm" name="Ada" />);
+    expect(screen.getByRole('img')).toHaveClass('size-6', 'rounded-sm', 'text-ui-caption');
+    expect(screen.getByRole('img')).not.toHaveClass('size-10');
+  });
+
+  it('can be hidden beside the visible name', async () => {
+    const { container } = render(<span><Avatar size="sm" name="Ada" aria-hidden="true" /> Ada</span>);
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Avatar name="Ada" />);
     expect(await axe(container)).toHaveNoViolations();
