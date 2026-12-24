@@ -27,9 +27,9 @@ describe('Avatar', () => {
     expect(screen.getByRole('img')).toHaveClass('size-10', 'rounded-md', 'bg-orchid-200');
   });
 
-  it('is a 24px rounded square when small', () => {
+  it('is a 24px circle when small', () => {
     render(<Avatar size="sm" name="Ada" />);
-    expect(screen.getByRole('img')).toHaveClass('size-6', 'rounded-sm', 'text-ui-caption');
+    expect(screen.getByRole('img')).toHaveClass('size-6', 'rounded-full', 'text-ui-caption');
     expect(screen.getByRole('img')).not.toHaveClass('size-10');
   });
 

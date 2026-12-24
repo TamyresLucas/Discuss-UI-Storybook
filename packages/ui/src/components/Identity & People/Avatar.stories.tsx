@@ -9,7 +9,7 @@ const meta = {
     layout: 'centered',
     docs: {
       description: {
-        component: "A person's picture: a rounded square on orchid-200, 40px or 24px (`size=\"sm\"`, to sit beside a name), the photo covering it, or their initials when there is none (or it fails to load). Figma: \"Avatar\". Source: Custom.",
+        component: "A person's picture: a 40px rounded square, or a 24px circle to sit beside a name (`size=\"sm\"`), on orchid-200, the photo covering it, or their initials when there is none (or it fails to load). Figma: \"Avatar\". Source: Custom.",
       },
     },
   },

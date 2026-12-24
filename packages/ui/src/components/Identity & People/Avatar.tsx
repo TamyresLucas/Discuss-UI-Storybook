@@ -10,14 +10,14 @@ export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLSpanElement>,
   /** Shown when there is no photo; defaults to the first letters of the first two words of `name`. */
   fallback?: string;
   /**
-   * `md` (default) is 40px. `sm` is 24px, to sit beside the person's name in a table cell or a list; the name then says who it is, so give the avatar `aria-hidden`.
+   * `md` (default) is 40px. `sm` is a 24px circle, to sit beside the person's name in a table cell or a list; the name then says who it is, so give the avatar `aria-hidden`.
    */
   size?: 'md' | 'sm';
 }
 
 const sizes = {
   md: 'size-10 rounded-md text-ui-label',
-  sm: 'size-6 rounded-sm text-ui-caption',
+  sm: 'size-6 rounded-full text-ui-caption',
 };
 
 const initials = (name: string) =>
@@ -28,7 +28,7 @@ const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join('');
 
-/** A person's picture (Figma "Avatar"): a rounded square on orchid-200, 40px or 24px (`size="sm"`), with the photo covering it, or their initials. */
+/** A person's picture (Figma "Avatar"): a 40px rounded square, or a 24px circle (`size="sm"`), on orchid-200 with the photo covering it, or their initials. */
 export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(({ className, src, name, fallback, size = 'md', ...props }, ref) => {
   const [failed, setFailed] = React.useState(false);
   React.useEffect(() => setFailed(false), [src]);
