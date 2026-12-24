@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The system badge: a category / role chip. `interactable` is a toggle that reveals a drag handle on hover. Source: Custom. Figma: Role Tag (41).',
+          'The system badge: a category / role chip. `interactable` is a toggle that reveals a drag handle on hover. `copyValue` adds a button that copies a value, for an ID or a code. Source: Custom. Figma: Role Tag (41).',
       },
     },
   },
@@ -36,6 +36,9 @@ export const AllVariants: Story = {
       </Badge>
       <Badge type="id">721347</Badge>
       <Badge type="count">3</Badge>
+      <Badge type="secondary" copyValue="INV-1184">
+        INV-1184
+      </Badge>
     </div>
   ),
 };
@@ -46,3 +49,11 @@ export const Interactable: Story = {
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
 };
+/** The copy button turns into a check for two seconds once the value is on the clipboard. */
+export const Copyable: Story = {
+  args: { type: 'secondary', copyValue: 'INV-1184', children: 'INV-1184' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('button', { name: 'Copy INV-1184' })).toBeInTheDocument();
+  },
+};
+export const CopyableId: Story = { args: { type: 'id', copyValue: '721347', children: '721347' } };
