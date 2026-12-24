@@ -49,7 +49,7 @@ export const Interactable: Story = {
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
 };
-/** The copy button turns into a check for two seconds once the value is on the clipboard. */
+/** Once the value is on the clipboard, the badge turns to the success colours with a check for two seconds, then back. */
 export const Copyable: Story = {
   args: { type: 'secondary', copyValue: 'INV-1184', children: 'INV-1184' },
   play: async ({ canvasElement }) => {

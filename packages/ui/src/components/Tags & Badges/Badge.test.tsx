@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,6 +50,29 @@ describe('Badge', () => {
     await user.click(screen.getByRole('button', { name: 'Copy INV-1184' }));
     expect(await navigator.clipboard.readText()).toBe('INV-1184');
     expect(await screen.findByText('Copied')).toBeInTheDocument();
+  });
+
+  it('turns to success when copied, then back after two seconds', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: vi.fn().mockResolvedValue(undefined) } });
+    render(
+      <Badge type="secondary" copyValue="INV-1184" data-testid="badge">
+        INV-1184
+      </Badge>,
+    );
+    const badge = screen.getByTestId('badge');
+    expect(badge).not.toHaveClass('bg-success-soft');
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy INV-1184' }));
+    });
+    expect(badge).toHaveClass('bg-success-soft', 'text-success-soft-foreground');
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(badge).not.toHaveClass('bg-success-soft');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
   });
 
   it('does not claim a copy that failed', async () => {

@@ -43,7 +43,7 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onC
   selected?: boolean;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   /**
-   * Adds a ghost button at the end that copies this value to the clipboard, then shows a check for two seconds. For an ID or a code; ignored by `interactable`, which is a
+   * Adds a ghost button at the end that copies this value to the clipboard, then turns the badge to the success colours with a check for two seconds. For an ID or a code; ignored by `interactable`, which is a
    * button itself.
    */
   copyValue?: string;
@@ -54,12 +54,13 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onC
   children: React.ReactNode;
 }
 
-/** The copy button inside a badge. The check shows only when the copy worked. */
-function CopyButton({ value, label, copiedLabel }: { value: string; label: string; copiedLabel: string }) {
+/** Copies a value; `copied` is true for two seconds, and only when the copy worked. */
+function useCopy(value: string | undefined) {
   const [copied, setCopied] = React.useState(false);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   React.useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
+    if (value === undefined) return;
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -69,25 +70,12 @@ function CopyButton({ value, label, copiedLabel }: { value: string; label: strin
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
-  return (
-    <>
-      <button
-        type="button"
-        aria-label={label}
-        onClick={copy}
-        className="relative inline-flex size-5 shrink-0 items-center justify-center rounded-xs text-surface-foreground transition-colors after:absolute after:-inset-0.5 hover:bg-accent-soft hover:text-accent-soft-foreground"
-      >
-        {copied ? <Check size={12} aria-hidden /> : <Copy size={12} aria-hidden />}
-      </button>
-      <span role="status" className="sr-only">
-        {copied ? copiedLabel : ''}
-      </span>
-    </>
-  );
+  return { copied, copy };
 }
 
 export const Badge = React.forwardRef<HTMLElement, BadgeProps>(
   ({ className, type = 'primary', selected = false, onClick, copyValue, copyLabel, copiedLabel = 'Copied', children, ...props }, ref) => {
+    const { copied, copy } = useCopy(copyValue);
     const classes = cn(roleTagVariants({ type, selected: type === 'interactable' ? selected : false }), className);
 
     if (type === 'interactable') {
@@ -108,11 +96,33 @@ export const Badge = React.forwardRef<HTMLElement, BadgeProps>(
 
     const copyable = copyValue !== undefined;
     return (
-      <span ref={ref as React.Ref<HTMLSpanElement>} className={cn(classes, copyable && 'relative gap-1 pr-0.5', className)} {...props}>
+      <span ref={ref as React.Ref<HTMLSpanElement>} className={cn(
+          classes,
+          copyable && 'relative gap-1 pr-0.5',
+          copied && 'bg-success-soft bg-none text-success-soft-foreground',
+          className,
+        )} {...props}>
         {type === 'question' && <RadioButton size={16} weight="fill" aria-hidden />}
-        {type === 'id' && <span className="text-secondary-muted-foreground">ID</span>}
+        {type === 'id' && <span className={cn(!copied && 'text-secondary-muted-foreground')}>ID</span>}
         {children}
-        {copyable && <CopyButton value={copyValue} label={copyLabel ?? `Copy ${copyValue}`} copiedLabel={copiedLabel} />}
+        {copyable && (
+          <>
+            <button
+              type="button"
+              aria-label={copyLabel ?? `Copy ${copyValue}`}
+              onClick={copy}
+              className={cn(
+                'relative inline-flex size-5 shrink-0 items-center justify-center rounded-xs transition-colors after:absolute after:-inset-0.5',
+                !copied && 'text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground',
+              )}
+            >
+              {copied ? <Check size={12} aria-hidden /> : <Copy size={12} aria-hidden />}
+            </button>
+            <span role="status" className="sr-only">
+              {copied ? copiedLabel : ''}
+            </span>
+          </>
+        )}
       </span>
     );
   },
