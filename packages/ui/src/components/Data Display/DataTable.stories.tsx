@@ -139,7 +139,8 @@ export const Striped: Story = { args: { striped: true } };
 
 /**
  * `variant="card"` puts the toolbar, the table and the bottom bar in one bordered card. The table drops its own border, so the header row
- * runs to the card's edges with square corners. `footerContent` replaces the selected-rows count in the bottom bar. Figma: Respondents.
+ * runs to the card's edges with square corners. `footerContent` replaces the selected-rows count in the bottom bar.
+ * Fields and buttons in the card are the small size (32px): the built-in ones already are, so pass `size="sm"` to your own. Figma: Respondents.
  */
 export const Card: Story = {
   args: {
@@ -154,11 +155,11 @@ export const Card: Story = {
     // Only the number reads in the regular text colour, semibold (Figma: "Respondents: 30").
     toolbarActions: (
       <>
-        <Button type="button" variant="outline">
+        <Button type="button" variant="outline" size="sm">
           <Funnel size={16} aria-hidden />
           Filters
         </Button>
-        <Button type="button" variant="outline">
+        <Button type="button" variant="outline" size="sm">
           <Stack size={16} aria-hidden />
           Views
         </Button>
