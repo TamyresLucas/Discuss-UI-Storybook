@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { DotsSixVertical, RadioButton } from '@phosphor-icons/react';
+import { Check, Copy, DotsSixVertical, RadioButton } from '@phosphor-icons/react';
 import { cva } from 'class-variance-authority';
 
 import { cn } from '../../lib/utils';
@@ -42,11 +42,52 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onC
   /** Pressed state for `interactable` tags. */
   selected?: boolean;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /**
+   * Adds a ghost button at the end that copies this value to the clipboard, then shows a check for two seconds. For an ID or a code; ignored by `interactable`, which is a
+   * button itself.
+   */
+  copyValue?: string;
+  /** Accessible name of the copy button. Defaults to "Copy" and the value. */
+  copyLabel?: string;
+  /** Announced to screen readers once the value is copied. */
+  copiedLabel?: string;
   children: React.ReactNode;
 }
 
+/** The copy button inside a badge. The check shows only when the copy worked. */
+function CopyButton({ value, label, copiedLabel }: { value: string; label: string; copiedLabel: string }) {
+  const [copied, setCopied] = React.useState(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      return;
+    }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={label}
+        onClick={copy}
+        className="relative inline-flex size-5 shrink-0 items-center justify-center rounded-xs text-surface-foreground transition-colors after:absolute after:-inset-0.5 hover:bg-accent-soft hover:text-accent-soft-foreground"
+      >
+        {copied ? <Check size={12} aria-hidden /> : <Copy size={12} aria-hidden />}
+      </button>
+      <span role="status" className="sr-only">
+        {copied ? copiedLabel : ''}
+      </span>
+    </>
+  );
+}
+
 export const Badge = React.forwardRef<HTMLElement, BadgeProps>(
-  ({ className, type = 'primary', selected = false, onClick, children, ...props }, ref) => {
+  ({ className, type = 'primary', selected = false, onClick, copyValue, copyLabel, copiedLabel = 'Copied', children, ...props }, ref) => {
     const classes = cn(roleTagVariants({ type, selected: type === 'interactable' ? selected : false }), className);
 
     if (type === 'interactable') {
@@ -65,11 +106,13 @@ export const Badge = React.forwardRef<HTMLElement, BadgeProps>(
       );
     }
 
+    const copyable = copyValue !== undefined;
     return (
-      <span ref={ref as React.Ref<HTMLSpanElement>} className={classes} {...props}>
+      <span ref={ref as React.Ref<HTMLSpanElement>} className={cn(classes, copyable && 'relative gap-1 pr-0.5', className)} {...props}>
         {type === 'question' && <RadioButton size={16} weight="fill" aria-hidden />}
         {type === 'id' && <span className="text-secondary-muted-foreground">ID</span>}
         {children}
+        {copyable && <CopyButton value={copyValue} label={copyLabel ?? `Copy ${copyValue}`} copiedLabel={copiedLabel} />}
       </span>
     );
   },

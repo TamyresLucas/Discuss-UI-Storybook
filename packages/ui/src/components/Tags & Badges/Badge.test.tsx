@@ -39,6 +39,29 @@ describe('Badge', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('copies its value and says so', async () => {
+    const user = userEvent.setup();
+    render(
+      <Badge type="secondary" copyValue="INV-1184">
+        INV-1184
+      </Badge>,
+    );
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    await user.click(screen.getByRole('button', { name: 'Copy INV-1184' }));
+    expect(await navigator.clipboard.readText()).toBe('INV-1184');
+    expect(await screen.findByText('Copied')).toBeInTheDocument();
+  });
+
+  it('does not claim a copy that failed', async () => {
+    const user = userEvent.setup();
+    const write = vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
+    render(<Badge copyValue="1">1</Badge>);
+    await user.click(screen.getByRole('button', { name: 'Copy 1' }));
+    expect(write).toHaveBeenCalled();
+    expect(screen.queryByText('Copied')).not.toBeInTheDocument();
+    write.mockRestore();
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(
       <>
@@ -47,6 +70,9 @@ describe('Badge', () => {
         <Badge type="interactable">Category</Badge>
         <Badge type="id">721347</Badge>
         <Badge type="count">3</Badge>
+        <Badge type="id" copyValue="721347">
+          721347
+        </Badge>
       </>,
     );
     expect(await axe(container)).toHaveNoViolations();
