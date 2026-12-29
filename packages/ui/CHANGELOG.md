@@ -1,5 +1,15 @@
 # @discuss-ds/ui
 
+## 0.65.0
+
+### Minor Changes
+
+- [#300](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/300) [`5d6832f`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/5d6832fb0c6b7590d357402c14e4f0573c7e5f1c) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Question cards fit narrow columns. `QuestionHeader` and `QuestionEditorCard` wrap their tags and actions when they don't fit on one line. `StimulusCard` under 400px wide puts its thumbnail on top, whole, with the text below. `QuestionOptionEditor` has a new optional `wrap` that shows a long label on several lines until it is edited. Wider cards, and options without `wrap`, are unchanged.
+
+### Patch Changes
+
+- [#299](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/299) [`281c2ce`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/281c2ce763b993307105d7e2e305c1df41014909) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - DataTable `variant="card"`: the built-in search and toolbar buttons are now the small size (32px, was 40px). Pass `size="sm"` to the controls you add with `toolbar` and `toolbarActions` so they match. Tables without `variant="card"` are unchanged.
+
 ## 0.64.0
 
 ### Minor Changes
