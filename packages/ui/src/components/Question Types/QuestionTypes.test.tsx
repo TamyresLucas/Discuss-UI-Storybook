@@ -251,6 +251,20 @@ describe('QuestionOption', () => {
       expect(buttons).toHaveClass('opacity-0', 'group-hover/option:opacity-100', 'group-focus-within/option:opacity-100');
     });
 
+    it('wraps the label at rest with `wrap`, and hands over to the field while it is edited', async () => {
+      const { container, rerender } = render(<QuestionOptionEditor label="A long answer option" />);
+      expect(container.querySelector('[data-wrapped-label]')).toBeNull();
+      rerender(<QuestionOptionEditor label="A long answer option" wrap />);
+      const wrapped = container.querySelector('[data-wrapped-label]')!;
+      const field = screen.getByRole('textbox', { name: 'Option label' });
+      expect(wrapped).toHaveTextContent('A long answer option');
+      expect(wrapped).not.toHaveClass('invisible');
+      expect(field).toHaveClass('absolute', 'text-transparent');
+      await userEvent.click(field);
+      expect(wrapped).toHaveClass('invisible');
+      expect(field).not.toHaveClass('text-transparent');
+    });
+
     it('uses a square indicator for checkbox and a round one for radio', () => {
       const { container, rerender } = render(<QuestionOptionEditor kind="checkbox" label="A" />);
       expect(container.querySelector('span[aria-hidden] > span')).toHaveClass('rounded-xxs');
@@ -648,6 +662,34 @@ describe('StimulusCard', () => {
       heightOf(500);
       fire();
       expect(thumb).toHaveStyle({ width: '240px', height: '240px' });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('puts the thumbnail on top when the card is narrower than 400px', () => {
+    const callbacks: Array<() => void> = [];
+    class FakeResizeObserver {
+      constructor(callback: () => void) {
+        callbacks.push(callback);
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('ResizeObserver', FakeResizeObserver);
+    try {
+      const { container } = render(<StimulusCard caption="x" />);
+      const card = container.firstElementChild as HTMLElement;
+      const widthOf = (width: number) => {
+        vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({ width } as DOMRect);
+        act(() => callbacks.forEach((callback) => callback()));
+      };
+      widthOf(260);
+      expect(card).toHaveAttribute('data-stacked');
+      expect(container.querySelector('span')).toHaveClass('aspect-video', 'w-full');
+      widthOf(600);
+      expect(card).not.toHaveAttribute('data-stacked');
+      expect(container.querySelector('span')).toHaveStyle({ width: '92px' });
     } finally {
       vi.unstubAllGlobals();
     }

@@ -93,8 +93,9 @@ export const QuestionHeader = React.forwardRef<HTMLDivElement, QuestionHeaderPro
       const long = titleRecommendedMax !== undefined && count > titleRecommendedMax;
       return (
         <div ref={ref} className={cn('group/header flex w-full flex-col gap-2', className)} {...props}>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          {/* Wraps in a narrow card, so the tags and the actions never run off it. */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
             <QuestionNumberTag number={number} active={active} questionType={questionType} showDragHandle={showDragHandle} dragHandleProps={dragHandleProps} />
             {meta}
             </div>
