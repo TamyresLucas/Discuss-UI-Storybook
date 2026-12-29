@@ -1,5 +1,13 @@
 # @discuss-ds/ui
 
+## 0.64.0
+
+### Minor Changes
+
+- [#296](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/296) [`4c4e898`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/4c4e898b0f915f2e0568391e6c97671d9ba158fd) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Avatar: new optional `size`. `sm` is a 24px rounded square, to sit beside a person's name in a table cell or a list; the default stays 40px.
+
+- [#298](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/298) [`c6e2369`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/c6e2369cfe6002775211a217d8efe4aed5d3630d) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Badge: new optional `copyValue`. It adds a ghost button inside the badge that copies the value to the clipboard and shows a check once it worked, for an ID or a code. Badges without it are unchanged.
+
 ## 0.63.5
 
 ### Patch Changes
