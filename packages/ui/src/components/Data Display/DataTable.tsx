@@ -322,7 +322,8 @@ export interface DataTableProps<TData extends RowData>
   toolbarActions?: React.ReactNode;
   /**
    * `card` puts the toolbar, the table and the bottom bar in one bordered card (Figma: Respondents): the toolbar and bottom bar get
-   * padding and a divider, and the table drops its own border so its header row has square corners. `default` stacks them with gaps.
+   * padding and a divider, and the table drops its own border so its header row has square corners. Its search and buttons are the small
+   * size (32px): pass `size="sm"` to the ones you add with `toolbar` and `toolbarActions`. `default` stacks them with gaps.
    */
   variant?: 'default' | 'card';
   /** Content for the left of the bottom bar, e.g. a row count ("Respondents: 30"). Replaces the selected-rows count. */
@@ -1131,6 +1132,8 @@ function DataTableInner<TData extends RowData>(
   );
 
   const card = variant === 'card';
+  // Fields and buttons inside a card table are the small size (32px).
+  const controlSize = card ? 'sm' : 'md';
   const rowsToRender = virtualized ? virtualItems.map((item) => ({ row: bodyRows[item.index]!, index: item.index })) : null;
   const totalRows = topRows.length + bodyRows.length + bottomRows.length;
 
@@ -1142,6 +1145,7 @@ function DataTableInner<TData extends RowData>(
             {enableGlobalFilter && (
               <SearchBar
                 aria-label="Search table"
+                size={controlSize}
                 placeholder={globalFilterPlaceholder}
                 value={globalFilter}
                 onChange={(event) => table.setGlobalFilter(event.target.value)}
@@ -1152,12 +1156,13 @@ function DataTableInner<TData extends RowData>(
             {toolbar}
           </div>
           <div className="flex items-center gap-2">
-            {/* Toolbar buttons are the regular size (40px), the search bar's height. */}
+            {/* Toolbar buttons are the search bar's height: 40px, or 32px in a card. */}
             {toolbarActions}
             {enableDensityToggle && (
               <Button
                 type="button"
                 variant="outline"
+                size={controlSize}
                 aria-pressed={compact}
                 onClick={() => setDensity(compact ? 'default' : 'compact')}
               >
@@ -1168,7 +1173,7 @@ function DataTableInner<TData extends RowData>(
             {enableGrouping && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline">
+                  <Button type="button" variant="outline" size={controlSize}>
                     <Stack size={16} aria-hidden />
                     Group by
                   </Button>
@@ -1191,7 +1196,7 @@ function DataTableInner<TData extends RowData>(
             {enableColumnVisibility && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline">
+                  <Button type="button" variant="outline" size={controlSize}>
                     <Columns size={16} aria-hidden />
                     Columns
                   </Button>
