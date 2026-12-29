@@ -1,5 +1,11 @@
 # @discuss-ds/ui
 
+## 0.65.1
+
+### Patch Changes
+
+- [#302](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/302) [`e0c8856`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/e0c885661dbbfea4710900eefd0ad4e2e7ee1ea2) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - `SheetTitle`: a one-line title now lines up with the sheet's corner close button (it sat 4px higher). The title is at least 32px tall, so a sheet's header is 8px taller.
+
 ## 0.65.0
 
 ### Minor Changes
