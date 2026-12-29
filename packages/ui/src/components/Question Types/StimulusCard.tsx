@@ -39,6 +39,8 @@ export interface StimulusCardProps extends Omit<React.HTMLAttributes<HTMLDivElem
 // so the card keeps the same height with or without the counter (it shows only when the caption is over the maximum).
 const MIN_THUMBNAIL = 92;
 const MAX_THUMBNAIL = 240;
+// Under this card width the thumbnail would squeeze the text to a word per line, so it goes on top, as wide as the card.
+const STACK_BELOW = 400;
 
 // Figma: Stimulus card (605:3462) — a stimulus (image or video) with what the AI moderator says about it, and a remove button.
 export const StimulusCard = React.forwardRef<HTMLDivElement, StimulusCardProps>(
@@ -72,6 +74,19 @@ export const StimulusCard = React.forwardRef<HTMLDivElement, StimulusCardProps>(
     // The thumbnail is square and as tall as the text column (92-240px), so it grows when the caption wraps. That is circular in
     // plain CSS (its width narrows the text, which changes its height), so measure the text and size the thumbnail from it.
     const textRef = React.useRef<HTMLDivElement>(null);
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    React.useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const [stacked, setStacked] = React.useState(false);
+    React.useEffect(() => {
+      const el = rootRef.current;
+      if (!el || typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(() => {
+        const width = el.getBoundingClientRect().width;
+        setStacked(width > 0 && width < STACK_BELOW);
+      });
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, []);
     const [thumbnailSize, setThumbnailSize] = React.useState(MIN_THUMBNAIL);
     React.useEffect(() => {
       const el = textRef.current;
@@ -84,32 +99,34 @@ export const StimulusCard = React.forwardRef<HTMLDivElement, StimulusCardProps>(
     }, []);
     return (
       <div
-        ref={ref}
+        ref={rootRef}
+        data-stacked={stacked ? '' : undefined}
         data-status={error ? 'error' : 'default'}
-        className={cn('flex min-h-24.5 w-full items-center gap-4 rounded-md border border-border p-0.5 pr-4', className)}
+        className={cn('flex min-h-24.5 w-full rounded-md border border-border p-0.5', stacked ? 'flex-wrap items-start gap-2' : 'items-center gap-4 pr-4', className)}
         {...props}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-4">
+        <div className={stacked ? 'contents' : 'flex min-w-0 flex-1 items-center gap-4'}>
           <span
-            style={{ width: thumbnailSize, height: thumbnailSize }}
+            style={stacked ? undefined : { width: thumbnailSize, height: thumbnailSize }}
             className={cn(
               'relative flex shrink-0 items-center justify-center overflow-hidden rounded-sm border',
               error
                 ? 'border-destructive-soft-border bg-destructive-soft bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 text-destructive'
                 : 'border-border bg-background bg-linear-to-r from-overlay-dark-5 to-overlay-dark-5 text-surface-foreground',
               showImage && 'bg-none',
+              stacked && 'aspect-video w-full',
             )}
           >
             {showImage ? (
               // Out of flow, so the image's own size never sets the thumbnail's size.
-              <img src={thumbnail} alt={thumbnailAlt} className="absolute inset-0 size-full object-cover" onError={() => setFailedSrc(thumbnail)} />
+              <img src={thumbnail} alt={thumbnailAlt} className={cn('absolute inset-0 size-full', stacked ? 'object-contain' : 'object-cover')} onError={() => setFailedSrc(thumbnail)} />
             ) : error ? (
               <ImageBroken size={24} aria-hidden />
             ) : (
               (icon ?? <ImageIcon size={24} aria-hidden />)
             )}
           </span>
-          <div ref={textRef} className="flex min-w-0 flex-1 flex-col justify-center gap-2 py-2 text-surface-foreground">
+          <div ref={textRef} className={cn('flex min-w-0 flex-1 flex-col justify-center gap-2 py-2 text-surface-foreground', stacked && 'pl-3')}>
             <p className="w-full text-ui-label">{label}</p>
             {onCaptionChange ? (
               <InlineEdit

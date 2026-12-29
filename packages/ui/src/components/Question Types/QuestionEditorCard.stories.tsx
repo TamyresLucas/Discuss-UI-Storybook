@@ -129,3 +129,12 @@ export const LongTitle: Story = {
     titleRecommendedNote: 'Avoid anything longer than 200 characters: it causes cognitive fatigue, so respondents speed through or abandon the survey.',
   },
 };
+
+/** In a narrow card the tags and the actions wrap onto more lines instead of running off it. */
+export const Narrow: Story = {
+  render: () => (
+    <div className="w-70">
+      <Editable hovered meta={<Tag>Select multiple</Tag>} onDuplicate={() => {}} onDelete={() => {}} onPreview={() => {}} actions={<AskAiToggle type="action" aria-label="Edit with AI" />} />
+    </div>
+  ),
+};

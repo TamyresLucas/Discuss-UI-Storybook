@@ -98,6 +98,8 @@ export const QuestionOtherOption = React.forwardRef<HTMLInputElement, QuestionOt
 QuestionOtherOption.displayName = 'QuestionOtherOption';
 
 export interface QuestionOptionEditorProps {
+  /** Wraps the text onto more lines while it isn't being edited, instead of cutting it off at the end of the row (for narrow cards). Editing goes back to one line, in the same height. */
+  wrap?: boolean;
   label: string;
   onLabelChange?: (label: string) => void;
   /** Called by the trash button. */
@@ -171,7 +173,7 @@ function limitsText(min?: number, max?: number) {
   return '';
 }
 
-export function QuestionOptionEditor({ label, onLabelChange, placeholder, placeholderTone = 'muted', minLength, maxLength, onRemove, onAdd, removeDisabled, addDisabled, className, kind, rank, dragHandleProps, lifted, locked, marks, onMarkApply, onMarkDismiss }: QuestionOptionEditorProps) {
+export function QuestionOptionEditor({ label, onLabelChange, placeholder, placeholderTone = 'muted', minLength, maxLength, onRemove, onAdd, removeDisabled, addDisabled, className, kind, rank, dragHandleProps, lifted, locked, wrap = false, marks, onMarkApply, onMarkDismiss }: QuestionOptionEditorProps) {
   const reveal = kind !== undefined;
   const guarded = minLength !== undefined || maxLength !== undefined;
   // Guarded mode: `draft` is the text being typed (null while not editing) and `error` why the last save was refused.
@@ -180,6 +182,8 @@ export function QuestionOptionEditor({ label, onLabelChange, placeholder, placeh
   const helperId = React.useId();
   const [focused, setFocused] = React.useState(false);
   const showMarks = !!marks?.length && !focused && draft === null;
+  // `wrap`: the wrapped copy shows at rest; the field takes over while it is edited, holds a refused draft or shows its placeholder.
+  const showWrapped = wrap && !focused && !error && !showMarks && label !== '';
   const fieldRef = React.useRef<HTMLInputElement>(null);
   // The marks as they stand while the label is edited: carried over keystroke by keystroke (see `remapMarks`).
   const [editMarks, setEditMarks] = React.useState<InlineEditMark[]>([]);
@@ -274,6 +278,12 @@ export function QuestionOptionEditor({ label, onLabelChange, placeholder, placeh
         <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="relative min-w-0">
         {/* Behind the field, which is transparent and painted over it: the highlight and the browser's text selection show together. */}
+        {/* The wrapped text is in the flow and sets the row's height; the field lies over it, its own letters hidden until it is edited. */}
+        {wrap && (
+          <span aria-hidden data-wrapped-label="" className={cn('block min-h-7 text-body-base wrap-anywhere whitespace-pre-wrap text-surface-foreground', !showWrapped && 'invisible')}>
+            {guarded ? (draft ?? label) : label}
+          </span>
+        )}
         {focused && editMarks.length > 0 && <DraftMarks layer="behind" singleLine text={typed} marks={editMarks} scrollLeft={scroll} className="flex items-center whitespace-pre text-body-base" />}
         <input
           ref={fieldRef}
@@ -325,12 +335,13 @@ export function QuestionOptionEditor({ label, onLabelChange, placeholder, placeh
             'relative w-full min-w-0 bg-transparent text-body-base text-surface-foreground outline-none',
             placeholderTone === 'regular' ? 'placeholder:text-surface-foreground' : 'placeholder:text-muted-foreground',
             // The marked text is drawn over the field, so the field's own letters step aside until it is edited.
-            showMarks && 'text-transparent',
+            (showMarks || showWrapped) && 'text-transparent',
+            wrap && 'absolute inset-0',
           )}
         />
         {focused && editMarks.length > 0 && <DraftMarks layer="over" singleLine text={typed} marks={editMarks} scrollLeft={scroll} className="flex items-center whitespace-pre text-body-base" />}
         {showMarks && (
-          <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-body-base text-surface-foreground [&_[data-mark]]:pointer-events-auto">
+          <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', wrap ? 'block wrap-anywhere whitespace-pre-wrap' : 'flex items-center whitespace-pre', 'text-body-base text-surface-foreground [&_[data-mark]]:pointer-events-auto')}>
             {splitMarks(label, marks).map((piece, i) =>
               piece.mark ? <MarkedText key={`${piece.mark.start}:${piece.text}`} mark={piece.mark} text={piece.text} onApply={onMarkApply} onDismiss={onMarkDismiss} /> : <span key={i}>{piece.text}</span>,
             )}

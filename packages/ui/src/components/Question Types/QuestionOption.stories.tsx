@@ -146,3 +146,14 @@ export const Locked: StoryObj<typeof QuestionOptionEditor> = {
     </div>
   ),
 };
+
+/** In a narrow card a long label is cut off at the end of the row. `wrap` shows all of it; editing goes back to one line in the same height. */
+export const WrappedInANarrowCard: StoryObj<typeof QuestionOptionEditor> = {
+  render: () => (
+    <div className="flex w-60 flex-col gap-2">
+      <QuestionOptionEditor kind="checkbox" wrap label="Flexible skipping or pausing" />
+      <QuestionOptionEditor kind="checkbox" wrap label="Easy cancellation" />
+      <QuestionOptionEditor kind="checkbox" label="Flexible skipping or pausing (without wrap)" />
+    </div>
+  ),
+};
