@@ -66,8 +66,9 @@ export const SheetHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes
 ));
 SheetHeader.displayName = 'SheetHeader';
 
+/** As tall as the corner close button (32px) and centred in that height, so a one-line title lines up with the X. */
 export const SheetTitle = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Title>, React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title>>(
-  ({ className, ...props }, ref) => <SheetPrimitive.Title ref={ref} className={cn('text-lg leading-6 font-semibold text-surface-foreground', className)} {...props} />,
+  ({ className, ...props }, ref) => <SheetPrimitive.Title ref={ref} className={cn('min-h-8 content-center text-lg leading-6 font-semibold text-surface-foreground', className)} {...props} />,
 );
 SheetTitle.displayName = 'SheetTitle';
 
