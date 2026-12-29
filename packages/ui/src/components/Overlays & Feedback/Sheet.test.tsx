@@ -34,6 +34,13 @@ describe('Sheet', () => {
     expect(sheet.className).toContain('right-0');
   });
 
+  it('keeps a one-line title as tall as the close button, so the two line up', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('heading', { name: 'Questions' })).toHaveClass('min-h-8', 'content-center');
+  });
+
   it('slides in from the left when asked', async () => {
     const user = userEvent.setup();
     render(<Example side="left" />);
