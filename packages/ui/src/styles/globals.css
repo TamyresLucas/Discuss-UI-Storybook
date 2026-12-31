@@ -125,6 +125,7 @@
   --color-media-accent: var(--sys-color-media-accent);
   --color-media-primary: var(--sys-color-media-primary);
   --color-media-indicator: var(--sys-color-media-indicator);
+  --color-media-control: var(--sys-color-media-control);
   --color-media-border: var(--sys-color-media-border);
   --color-media-muted: var(--sys-color-media-muted);
 

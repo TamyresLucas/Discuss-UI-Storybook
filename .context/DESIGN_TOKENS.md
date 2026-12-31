@@ -192,14 +192,15 @@ check.
 
 | Token | Light | Dark | Used for | Contrast |
 | --- | --- | --- | --- | --- |
-| `media` | `plum-950` | `plum-gray-950` | the control bar's gradient (`/90` at the bottom, `/85` at the seek bar) and the large centre play button (`/60`, hover `/80`) | n/a |
+| `media` | `plum-950` | `plum-gray-950` | the control bar's gradient (`/90` at the bottom, `/85` at the seek bar) | n/a |
+| `media-control` | `plum-gray-950` | same | the large centre play button (`/80`, hover `/90`) | white icon on it over a white frame: 10.7 (needs 3) |
 | `media-foreground` | `white` | same | icons, the current time, the slider handles | time 12.8 |
 | `media-muted-foreground` | `white` at 60% | same | secondary text: the total time | 5.6 (needs 4.5) |
 | `media-accent` | `orchid-100` | same | button fills (Play `/12`, hover `/20`, pressed `/28`; others hover `/12`, pressed `/20`) and slider tracks (`/20`) | icons on `/28`: 5.9 |
 | `media-primary` | `orchid-300` | same | the played part of the seek bar and the volume level | vs track 3.7 (needs 3) |
 | `media-indicator` | `orchid-600` | same | the slim progress line while the bar is hidden (straight on the video) | vs its track 3.6 |
 | `media-muted` | `plum-muted-200` | same | that line's track | n/a |
-| `media-border` | transparent | `white` at 24% | the edge of the large centre play button, so it shows on near-black | n/a (the white icon identifies it) |
+| `media-border` | `white` at 24% | same | the edge of the large centre play button, so it shows on a dark frame | n/a (the white icon identifies it) |
 
 
 `--sys-color-table-*` holds every background of `Table` and `DataTable`, so a
