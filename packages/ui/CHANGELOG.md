@@ -1,5 +1,17 @@
 # @discuss-ds/ui
 
+## 0.65.3
+
+### Patch Changes
+
+- [#308](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/308) [`6d70da4`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/6d70da467528ac0395c8a1f66a81ab332a939d81) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - Button `link`: the primary colour at rest in light mode (was the text's own near-black), so a link reads as one beside the text around it. Dark mode and hover don't change. New token `--sys-color-link` (`text-link`).
+
+- [#306](https://github.com/TamyresLucas/Discuss-UI-Storybook/pull/306) [`78b9207`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/78b9207c5f1bef984b60b75dbfb5e75bc353f68b) Thanks [@TamyresLucas](https://github.com/TamyresLucas)! - VideoPlayer: the large play button is near-black in light mode too, and denser (80%, was 60%), so its white icon keeps over 10:1 on any video frame and it no longer looks washed-out purple on a light one. It has the thin light edge in both modes. New token `--sys-color-media-control`; `--sys-color-media-border` is no longer transparent in light mode.
+  
+  VideoPlayer: one tap on the large play button plays the video on touch screens. With `controls="hover"` it did nothing, and with `"auto"` it only brought up the controls, because the press hid the button before the tap counted.
+- Updated dependencies [[`6d70da4`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/6d70da467528ac0395c8a1f66a81ab332a939d81), [`78b9207`](https://github.com/TamyresLucas/Discuss-UI-Storybook/commit/78b9207c5f1bef984b60b75dbfb5e75bc353f68b)]:
+  - @discuss-ds/tokens@0.10.2
+
 ## 0.65.2
 
 ### Patch Changes
