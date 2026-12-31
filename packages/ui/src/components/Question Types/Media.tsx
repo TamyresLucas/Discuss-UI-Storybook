@@ -455,6 +455,9 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                 tabIndex={-1}
                 title={labels.play}
                 data-slot="video-big-play"
+                // The press neither wakes the bar nor takes the focus: either hid this button before the click landed, so a tap on a touch screen didn't play.
+                onPointerDown={(event) => event.stopPropagation()}
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={() => {
                   wake();
                   toggle();

@@ -41,6 +41,17 @@ describe('VideoPlayer controls', () => {
     expect(document.querySelector('[data-slot="video-big-play"]')).toHaveClass('border', 'border-media-border', 'bg-media-control/80', 'text-media-foreground');
   });
 
+  it.each(['hover', 'auto'] as const)('plays from the large button with one tap (controls="%s"): the press neither hides it nor takes the focus', (controls) => {
+    render(<VideoPlayer name="Clip" controls={controls} initialDuration={10} />);
+    const big = () => document.querySelector('[data-slot="video-big-play"]') as HTMLElement | null;
+    fireEvent.pointerDown(big()!, { pointerType: 'touch' });
+    // False: the default (moving the focus) was prevented.
+    expect(fireEvent.mouseDown(big()!)).toBe(false);
+    expect(big()).not.toBeNull();
+    fireEvent.click(big()!);
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+  });
+
   it('keeps the control bar on screen by default, laid over the video on a scrim', () => {
     render(<VideoPlayer name="Clip" />);
     expect(bar()).not.toHaveClass('opacity-0');
