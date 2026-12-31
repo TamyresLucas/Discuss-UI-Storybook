@@ -459,7 +459,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
                   wake();
                   toggle();
                 }}
-                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-media/60 text-media-foreground shadow-sm transition-colors hover:bg-media/80"
+                className="pointer-events-auto inline-flex size-14 items-center justify-center rounded-full border border-media-border bg-media/60 text-media-foreground shadow-sm transition-colors hover:bg-media/80"
               >
                 <Play size={24} weight="fill" aria-hidden />
               </button>

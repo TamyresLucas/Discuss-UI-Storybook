@@ -106,7 +106,7 @@ lists them until it does).
 - **Accents get lighter and softer:** `primary` is orchid-400 with plum-950 text (7.5:1), hover orchid-300; destructive is coral-400, hover coral-300 (hovered fills lighten); ring and checked controls orchid-400; status colours move to their 300–400 steps.
 - **Soft fills are the hue mixed into the surface** (`color-mix`, 14–22%, borders 45%) with a 200 text step, instead of the hue's darkest step.
 - **Overlays lighten:** `overlay-dark-*` become white at 4/6/10% (a black overlay vanishes on a dark fill); the modal `scrim` is black at 60%.
-- **Media controls don't change:** they sit on a dark scrim over the video in both themes.
+- **Media controls keep a dark scrim in both themes:** plum-950 in light, `plum-gray-950` in dark (no purple on near-black surfaces; Tamy, 2026-12-30). What sits on the scrim doesn't change.
 - Every text pairing keeps 4.5:1 and every control 3:1 on background, card and popover. Field borders (`input-muted`) are 2.1:1, as in light mode (1.9:1); the field's fill and label identify it.
 
 ## CSS variable syntax rules
@@ -188,17 +188,18 @@ check.
 
 ### Media
 
-`--sys-color-media-*` holds every colour of the `VideoPlayer` controls. They sit on the media scrim over any video frame, so each value is chosen to pass contrast on the scrim in **both** modes (worst case: a pure white frame under the scrim). The controls look the same in light and dark mode: a video player's controls sit on a dark scrim over the video in both themes. Components never colour the controls with a general token (`surface`, `primary`, `accent-*`), and never with a palette value directly. Names follow shadcn's `X` / `X-foreground` pattern, like the `sidebar-*` family: `media` is the surface (the scrim) and `media-foreground` what sits on it; `media-primary`, `media-accent` and `media-muted` mirror `primary`, `accent` and `muted` (shadcn's Progress is a fill on a muted track).
+`--sys-color-media-*` holds every colour of the `VideoPlayer` controls. They sit on the media scrim over any video frame, so each value is chosen to pass contrast on the scrim in **both** modes (worst case: a pure white frame under the scrim). The controls sit on a dark scrim over the video in both themes; in dark mode it is near-black instead of purple, which is darker, so every contrast below is at least as high. Components never colour the controls with a general token (`surface`, `primary`, `accent-*`), and never with a palette value directly. Names follow shadcn's `X` / `X-foreground` pattern, like the `sidebar-*` family: `media` is the surface (the scrim) and `media-foreground` what sits on it; `media-primary`, `media-accent` and `media-muted` mirror `primary`, `accent` and `muted` (shadcn's Progress is a fill on a muted track).
 
 | Token | Light | Dark | Used for | Contrast |
 | --- | --- | --- | --- | --- |
-| `media` | `plum-950` | same | the control bar's gradient (`/90` at the bottom, `/85` at the seek bar) and the large centre play button (`/60`, hover `/80`) | n/a |
+| `media` | `plum-950` | `plum-gray-950` | the control bar's gradient (`/90` at the bottom, `/85` at the seek bar) and the large centre play button (`/60`, hover `/80`) | n/a |
 | `media-foreground` | `white` | same | icons, the current time, the slider handles | time 12.8 |
 | `media-muted-foreground` | `white` at 60% | same | secondary text: the total time | 5.6 (needs 4.5) |
 | `media-accent` | `orchid-100` | same | button fills (Play `/12`, hover `/20`, pressed `/28`; others hover `/12`, pressed `/20`) and slider tracks (`/20`) | icons on `/28`: 5.9 |
 | `media-primary` | `orchid-300` | same | the played part of the seek bar and the volume level | vs track 3.7 (needs 3) |
 | `media-indicator` | `orchid-600` | same | the slim progress line while the bar is hidden (straight on the video) | vs its track 3.6 |
 | `media-muted` | `plum-muted-200` | same | that line's track | n/a |
+| `media-border` | transparent | `white` at 24% | the edge of the large centre play button, so it shows on near-black | n/a (the white icon identifies it) |
 
 
 `--sys-color-table-*` holds every background of `Table` and `DataTable`, so a
