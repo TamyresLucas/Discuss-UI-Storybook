@@ -30,6 +30,17 @@ function playTo(seconds: number) {
 }
 
 describe('VideoPlayer controls', () => {
+  it('fills the area behind the video with the page background', () => {
+    render(<VideoPlayer name="Clip" />);
+    expect(area()).toHaveClass('bg-background');
+    expect(area()).not.toHaveClass('bg-accent-soft');
+  });
+
+  it('gives the large play button the media edge, so it shows on near-black in dark mode', () => {
+    render(<VideoPlayer name="Clip" controls="hover" />);
+    expect(document.querySelector('[data-slot="video-big-play"]')).toHaveClass('border', 'border-media-border', 'bg-media/60');
+  });
+
   it('keeps the control bar on screen by default, laid over the video on a scrim', () => {
     render(<VideoPlayer name="Clip" />);
     expect(bar()).not.toHaveClass('opacity-0');

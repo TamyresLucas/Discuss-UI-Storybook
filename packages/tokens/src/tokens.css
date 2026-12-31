@@ -255,6 +255,8 @@
   /* The slim progress line shown while the control bar is hidden (drawn straight on the video, no scrim). */
   --sys-color-media-indicator: var(--sys-color-orchid-600);
   --sys-color-media-muted: var(--sys-color-plum-muted-200);
+  /* The edge of the large centre play button. None in light mode, where its fill already stands out. */
+  --sys-color-media-border: transparent;
 
   /* sys.color — Charts */
   --sys-color-chart-1: var(--sys-color-orchid-500);
@@ -582,6 +584,10 @@
   --sys-color-overlay-dark-5: color-mix(in srgb, var(--sys-color-white) 6%, transparent);
   --sys-color-overlay-dark-10: color-mix(in srgb, var(--sys-color-white) 10%, transparent);
   --sys-color-overlay-oat-5: color-mix(in srgb, var(--sys-color-white) 3%, transparent);
+  /* Media controls sit on near-black in dark mode, not on the brand purple; the large play button gets a thin edge so it still
+     shows on the page background. */
+  --sys-color-media: var(--sys-color-plum-gray-950);
+  --sys-color-media-border: color-mix(in srgb, var(--sys-color-white) 24%, transparent);
   /* The modal scrim is darker in dark mode, so the dialog still stands apart. */
   --sys-color-scrim: color-mix(in srgb, var(--sys-color-black-950) 60%, transparent);
 

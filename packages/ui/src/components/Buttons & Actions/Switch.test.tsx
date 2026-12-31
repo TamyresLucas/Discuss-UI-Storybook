@@ -11,6 +11,11 @@ describe('Switch', () => {
     expect(screen.getByRole('switch', { name: 'Autotranslate' })).not.toBeChecked();
   });
 
+  it('fills the off track with `input`, which keeps 3:1 against the surface and the thumb', () => {
+    render(<Switch aria-label="Autotranslate" />);
+    expect(screen.getByRole('switch', { name: 'Autotranslate' })).toHaveClass('data-[state=unchecked]:bg-input');
+  });
+
   it('toggles on click and calls onCheckedChange', async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
