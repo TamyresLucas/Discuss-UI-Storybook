@@ -277,7 +277,7 @@ export const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
         <div
           data-slot="video-area"
           data-controls={shown ? 'shown' : 'hidden'}
-          className={cn('group/player relative flex w-full items-end bg-accent-soft', aspect === 'video' ? 'aspect-video' : 'h-60.5', playing && !shown && 'cursor-none')}
+          className={cn('group/player relative flex w-full items-end bg-background', aspect === 'video' ? 'aspect-video' : 'h-60.5', playing && !shown && 'cursor-none')}
           onPointerMove={(event) => {
             if (event.pointerType === 'mouse') wake();
           }}

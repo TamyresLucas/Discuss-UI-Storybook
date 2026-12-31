@@ -30,6 +30,12 @@ function playTo(seconds: number) {
 }
 
 describe('VideoPlayer controls', () => {
+  it('fills the area behind the video with the page background', () => {
+    render(<VideoPlayer name="Clip" />);
+    expect(area()).toHaveClass('bg-background');
+    expect(area()).not.toHaveClass('bg-accent-soft');
+  });
+
   it('keeps the control bar on screen by default, laid over the video on a scrim', () => {
     render(<VideoPlayer name="Clip" />);
     expect(bar()).not.toHaveClass('opacity-0');
