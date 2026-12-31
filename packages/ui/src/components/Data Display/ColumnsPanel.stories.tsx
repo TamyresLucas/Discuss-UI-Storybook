@@ -35,7 +35,7 @@ function useColumns(initial: ColumnsPanelColumn[]) {
 const meta = {
   title: 'Components/Data Display/Columns Panel',
   component: ColumnsPanel,
-  tags: ['autodocs', 'status:review', 'source-custom'],
+  tags: ['autodocs', 'status:stable', 'source-custom'],
   parameters: {
     layout: 'fullscreen',
     docs: {

@@ -51,7 +51,7 @@ recorded rationale.
 | 8 | Tab Item | shadcn | Stable |
 | 9 | Collapsible | shadcn | Planned |
 | 10 | Command Palette | shadcn | Planned |
-| 11 | Sheet (Side drawer, left and right) | shadcn | Review |
+| 11 | Sheet (Side drawer, left and right) | shadcn | Stable |
 | 12 | Scroll Area | shadcn | Planned |
 
 ## Components / Actions
@@ -95,7 +95,7 @@ recorded rationale.
 | 37 | Hover Card | shadcn | Planned |
 | 38 | Skeleton (block and line) | shadcn | Planned |
 | 39 | Aspect Ratio | shadcn | Planned |
-| 39a | Columns Panel | Custom | Review |
+| 39a | Columns Panel | Custom | Stable |
 
 ## Components / Tags & Badges
 
