@@ -87,6 +87,7 @@
   --color-surface: var(--sys-color-surface-background);
   --color-label: var(--sys-color-label);
   --color-primary-hover: var(--sys-color-primary-hover);
+  --color-link: var(--sys-color-link);
   --color-destructive-hover: var(--sys-color-destructive-hover);
   --color-destructive-soft-hover: var(--sys-color-destructive-soft-hover);
   --color-overlay-dark-3: var(--sys-color-overlay-dark-3);

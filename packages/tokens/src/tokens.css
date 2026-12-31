@@ -214,6 +214,8 @@
   --sys-color-scrim: color-mix(in srgb, var(--sys-color-black-950) 20%, transparent);
   /* Hover fills as opaque colours (an overlay on top of the base fill). */
   --sys-color-primary-hover: var(--sys-color-accent-soft-foreground);
+  /* A text link (Button `link`) at rest: the primary colour, so it reads as a link and not only by its underline. */
+  --sys-color-link: var(--sys-color-primary);
   --sys-color-destructive-hover: color-mix(in srgb, var(--sys-color-destructive), var(--sys-color-black-950) 10%);
   --sys-color-destructive-soft-hover: color-mix(in srgb, var(--sys-color-destructive-soft), var(--sys-color-black-950) 3%);
 
@@ -550,6 +552,8 @@
   /* Derived tokens must be redefined here: a var() alias on :root is resolved
      there, so it would not pick up this scope's overrides otherwise. */
   --sys-color-primary-hover: var(--sys-color-orchid-300);
+  /* The text's own colour in dark mode, where primary is the bright fill. */
+  --sys-color-link: var(--sys-color-surface-foreground);
   /* Hovered fills get lighter in dark mode: coral-400 becomes coral-300. */
   --sys-color-destructive-hover: var(--sys-color-coral-300);
   --sys-color-destructive-soft-hover: color-mix(in srgb, var(--sys-color-destructive-soft), var(--sys-color-white) 4%);

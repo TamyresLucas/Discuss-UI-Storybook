@@ -34,7 +34,7 @@ const buttonVariants = cva(
         // Disabled: the same muted text and icon as the disabled outline and icon-only buttons, at full opacity; a ghost has no border or fill.
         ghost:
           'text-surface-foreground hover:bg-accent-soft hover:text-accent-soft-foreground disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-100',
-        link: 'text-surface-foreground underline hover:text-accent-foreground',
+        link: 'text-link underline hover:text-accent-foreground',
       },
       size: {
         md: 'h-10 min-w-10 gap-2.5 rounded-md px-4 py-2',

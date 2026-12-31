@@ -85,6 +85,13 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Delete all' })).not.toHaveAttribute('filled');
   });
 
+  it('colours a link at rest with the link token, and on hover with the accent', () => {
+    render(<Button variant="link">Link</Button>);
+    const link = screen.getByRole('button', { name: 'Link' });
+    expect(link).toHaveClass('text-link', 'text-ui-label', 'hover:text-accent-foreground', 'underline');
+    expect(link).not.toHaveClass('text-surface-foreground');
+  });
+
   it('gives a link no box of its own at any size', () => {
     const { rerender } = render(<Button variant="link">Link</Button>);
     for (const size of ['md', 'sm', 'lg'] as const) {
