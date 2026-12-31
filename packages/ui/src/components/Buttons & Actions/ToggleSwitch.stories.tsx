@@ -11,7 +11,7 @@ const meta = {
     layout: 'centered',
     docs: {
       description: {
-        component: 'Also called: Toggle (Switch). On/off toggle with label (Translate, Autotranslate). 44×24 track. Source: shadcn. Figma: Toggle / Switch (17).',
+        component: 'Also called: Toggle (Switch). On/off toggle with label (Translate, Autotranslate). 44×24 track. Off, the track is `input`, so it keeps 3:1 against the surface in light and dark. Source: shadcn. Figma: Toggle / Switch (17).',
       },
     },
   },
@@ -37,6 +37,7 @@ export const States: Story = {
     <VariantGrid
       args={args}
       variants={[
+        { name: 'Unchecked', args: {} },
         { name: 'Checked', args: { defaultChecked: true } },
         { name: 'Disabled', args: { disabled: true } },
         { name: 'Checked disabled', args: { defaultChecked: true, disabled: true } },
