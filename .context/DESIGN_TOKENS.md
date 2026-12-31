@@ -154,6 +154,9 @@ mirrored as `sys-text-*` tokens + `text-<name>` utilities (the auto-line-height
 - **Hover/selected surfaces** use the *soft* pair (`bg-accent-soft
   text-accent-soft-foreground`); the primary button hover fill is
   `primary-hover` (= Figma `foreground-accent-soft`).
+- **Text links** (Button `link`) are `text-link`: `primary` in Light (17.6:1 on
+  white), `surface-foreground` in Dark (14.4:1 on `surface`), underlined in
+  both; hover is `accent-foreground`.
 - **Field backgrounds** are `bg-surface` (Figma `surface-background`, white
   in Light), which is what border (≥3:1) and placeholder (≥4.5:1) contrast
   are measured against. Helper text uses `secondary-muted-foreground`;
