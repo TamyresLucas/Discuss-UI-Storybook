@@ -36,9 +36,9 @@ describe('VideoPlayer controls', () => {
     expect(area()).not.toHaveClass('bg-accent-soft');
   });
 
-  it('gives the large play button the media edge, so it shows on near-black in dark mode', () => {
+  it('gives the large play button a near-black fill dense enough for its icon on any frame, and an edge for dark ones', () => {
     render(<VideoPlayer name="Clip" controls="hover" />);
-    expect(document.querySelector('[data-slot="video-big-play"]')).toHaveClass('border', 'border-media-border', 'bg-media/60');
+    expect(document.querySelector('[data-slot="video-big-play"]')).toHaveClass('border', 'border-media-border', 'bg-media-control/80', 'text-media-foreground');
   });
 
   it('keeps the control bar on screen by default, laid over the video on a scrim', () => {

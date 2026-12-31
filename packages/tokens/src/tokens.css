@@ -242,7 +242,7 @@
 
   /* sys.color — Media controls (VideoPlayer). Everything drawn over a video sits on the media scrim, so each value is picked to pass
      contrast on it over any frame, in light and dark mode (see DESIGN_TOKENS.md, "Media"). */
-  /* The control scrim, used as a gradient (90% at the bottom, 85% at the seek bar) and for the large centre play button. */
+  /* The control scrim, used as a gradient (90% at the bottom, 85% at the seek bar). */
   --sys-color-media: var(--sys-color-plum-950);
   /* Icons, the current time and the slider handles. */
   --sys-color-media-foreground: var(--sys-color-white);
@@ -255,8 +255,10 @@
   /* The slim progress line shown while the control bar is hidden (drawn straight on the video, no scrim). */
   --sys-color-media-indicator: var(--sys-color-orchid-600);
   --sys-color-media-muted: var(--sys-color-plum-muted-200);
-  /* The edge of the large centre play button. None in light mode, where its fill already stands out. */
-  --sys-color-media-border: transparent;
+  /* The large centre play button (80%, hover 90%): near-black in both modes, so its white icon keeps over 10:1 on any frame, a white one included. */
+  --sys-color-media-control: var(--sys-color-plum-gray-950);
+  /* Its thin edge, so it still shows on a dark frame. */
+  --sys-color-media-border: color-mix(in srgb, var(--sys-color-white) 24%, transparent);
 
   /* sys.color — Charts */
   --sys-color-chart-1: var(--sys-color-orchid-500);
@@ -584,10 +586,8 @@
   --sys-color-overlay-dark-5: color-mix(in srgb, var(--sys-color-white) 6%, transparent);
   --sys-color-overlay-dark-10: color-mix(in srgb, var(--sys-color-white) 10%, transparent);
   --sys-color-overlay-oat-5: color-mix(in srgb, var(--sys-color-white) 3%, transparent);
-  /* Media controls sit on near-black in dark mode, not on the brand purple; the large play button gets a thin edge so it still
-     shows on the page background. */
+  /* Media controls sit on near-black in dark mode, not on the brand purple. */
   --sys-color-media: var(--sys-color-plum-gray-950);
-  --sys-color-media-border: color-mix(in srgb, var(--sys-color-white) 24%, transparent);
   /* The modal scrim is darker in dark mode, so the dialog still stands apart. */
   --sys-color-scrim: color-mix(in srgb, var(--sys-color-black-950) 60%, transparent);
 
